@@ -153,7 +153,10 @@
                     <a class="cell-title__name title-link" [routerLink]="['/documents', doc.id]">{{
                       doc.title
                     }}</a>
-                    <app-sensitivity-badge size="sm" [level]="doc.sensitivityLevel" />
+                    <span class="cell-title__badges">
+                      <app-workflow-status-badge size="sm" [status]="doc.workflowStatus" />
+                      <app-sensitivity-badge size="sm" [level]="doc.sensitivityLevel" />
+                    </span>
                   </div>
                   <span class="cell-title__meta" i18n="@@dashboard.recent.uploadedOn"
                     >Cargado el {{ doc.createdAt | date: dateTimeFormat }}</span
@@ -206,6 +209,7 @@
           </div>
         </div>
         <div class="doc-card__meta">
+          <app-workflow-status-badge size="sm" [status]="doc.workflowStatus" />
           <app-sensitivity-badge size="sm" [level]="doc.sensitivityLevel" />
           <span class="doc-card__meta-item">
             <mat-icon aria-hidden="true">business</mat-icon>

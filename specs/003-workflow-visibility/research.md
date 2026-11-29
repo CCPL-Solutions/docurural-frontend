@@ -89,6 +89,12 @@ Clarifications de la spec (sesión 2026-11-29); aquí solo se resuelve cómo lle
 - **Riesgo**: 6 campos a 1280 px con menú lateral quedan estrechos (el ADMIN). Se valida con la
   captura E2E de escritorio; si no cabe, a partir de 6 campos se pasa a dos filas de 3 (decisión de
   implementación, sin cambiar el orden).
+- **Resultado de la implementación**: a 1280 px, 6 campos desbordan el panel y con 5 (EDITOR y
+  READER) los desplegables cortan su texto ("Todas las…"). Desde 5 campos el grid pasa a dos filas
+  de 3, con `repeat(var(--filters-cols), minmax(0, 1fr))`; con 4 (servidor sin estados) sigue en
+  una fila. En la tabla del listado, con dos insignias el título se quedaba sin ancho: las
+  insignias se agrupan (`.cell-title__badges`) y la fila del título pasa a dos líneas solo si hay
+  insignia de estado (`:has(.workflow-badge)`), así las filas Sin flujo no cambian (SC-004).
 
 ## R8 — Chip de filtro activo
 

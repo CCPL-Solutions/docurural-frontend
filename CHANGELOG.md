@@ -30,9 +30,22 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   en lugar de reemplazarlo; un toast posterior sin la opción lo descarta.
 - Añadida la función `isActiveApprover` en `core/auth/permissions.ts` y el estilo `.app-switch`
   para `mat-slide-toggle` con los tokens del sistema de diseño.
+- Añadida la **visibilidad de documentos según el estado del flujo** (HU-42): la insignia de estado
+  (Borrador, En revisión, Aprobado, Archivado; nada para los documentos sin flujo) junto al título
+  en el listado y la búsqueda, en la fila de datos de las tarjetas y en la cabecera de la ficha.
+- Añadido el filtro "Estado del flujo" en el panel de filtros avanzados (segundo campo, también en
+  móvil), con las opciones que permite el servidor según el usuario ("Sin aprobación" para los
+  documentos sin flujo), su etiqueta de filtro activo y el parámetro `workflowStatus` del listado.
+- Añadida la pantalla de acceso denegado en la ficha del documento cuando el servidor responde 403
+  al cargarla o al cargar su vista previa, y el aviso "No tiene permisos para acceder a este
+  documento." al descargar un documento sin permiso.
+- Añadido el componente compartido `app-workflow-status-badge` y el contenido proyectado
+  `[titleAddon]` de `app-page-header`.
 
 ### Changed
 
+- El panel de filtros avanzados reparte sus campos en dos filas de 3 cuando tiene 5 o más (con el
+  filtro de estado del flujo), para que los desplegables no corten su texto.
 - Un 400 sin errores de campo al guardar un usuario muestra el mensaje del backend en lugar del
   genérico.
 - El formulario de usuario usa la estructura de diálogo con scroll (`.dialog-form` y

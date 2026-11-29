@@ -73,6 +73,15 @@ describe('servicios de la API', () => {
       expect(req.request.params.get('page')).toBe('2');
     });
 
+    it('list envía el estado del flujo solo si se filtra por él (HU-42)', () => {
+      const base = { page: 1, size: 10, sortBy: 'createdAt' as const, sortDir: 'desc' as const };
+      service.list({ ...base, workflowStatus: 'IN_REVIEW' }).subscribe();
+      service.list({ ...base, workflowStatus: undefined }).subscribe();
+      const [withStatus, withoutStatus] = http.match((r) => r.url === `${API}/documents`);
+      expect(withStatus.request.params.get('workflowStatus')).toBe('IN_REVIEW');
+      expect(withoutStatus.request.params.has('workflowStatus')).toBe(false);
+    });
+
     it('list recorta la búsqueda y el área, e incluye los filtros con valor', () => {
       service
         .list({

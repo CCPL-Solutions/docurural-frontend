@@ -57,7 +57,7 @@ compartido nuevo, un slot en `app-page-header`, unos 12 textos nuevos y sus spec
 | ARQ-02/05 | Cambios de UI dentro de `features/documents/`; la insignia en `shared/workflow/` sin lógica de negocio; imports con alias | ✅ |
 | CMP-01…12 | `app-workflow-status-badge`: OnPush, `input()`, plantilla inline < 40 líneas, `@if`; slot del page header con `ng-content` | ✅ |
 | EST-01/03/04/05 | Filtro dentro del flujo `Subject` + `switchMap` existente del listado; el 403 de la vista previa revoca el object URL; `computed()` para opciones y columnas, sin `effect()` | ✅ |
-| API-01/04/05/08 | Sin `err.error`; el 403 usa textos del cliente sin leer el cuerpo; descarga solo por `DocumentDownloadService`; toasts por `NotificationService`. El 403 de la ficha no lanza toast, como el 404 actual (R9) | ✅ |
+| API-01/04/05/08 | Sin `err.error`; el 403 usa textos del cliente sin leer el cuerpo; descarga solo por `DocumentDownloadService`; toasts por `NotificationService`. El 403 de la ficha no lanza toast, como el 404 actual: API-04 se aplica a errores técnicos de carga y el 403 es un estado de negocio (R9; interpretación revisada en `/speckit-analyze`, C1) | ✅ |
 | API-07 | `DocumentListParams.workflowStatus` tipado | ✅ |
 | RUT-01/05 | "Volver a documentos" con `<app-button link>`; ningún query param nuevo | ✅ |
 | RUT-02 | La interfaz no deduce visibilidad ni compara roles: las opciones del filtro vienen del servidor (FR-011) | ✅ |

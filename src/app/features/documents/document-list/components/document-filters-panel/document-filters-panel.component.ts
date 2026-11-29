@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { MatDatepickerModule, MatDatepickerInputEvent } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,6 +6,11 @@ import { ButtonComponent } from '@shared/components/button/button.component';
 import { MatSelectModule } from '@angular/material/select';
 import { DocumentFilters, EMPTY_FILTERS } from '../../document-filters.model';
 import { FilterOptionsResponse } from '@core/models/filter-options.model';
+import {
+  WORKFLOW_STATUSES,
+  WORKFLOW_STATUS_LABELS,
+  WorkflowStatus,
+} from '@core/models/workflow-status.model';
 import { formatYmd } from '@shared/utils/format-ymd';
 import { parseYmd } from '@shared/utils/parse-date';
 
@@ -35,8 +40,30 @@ export class DocumentFiltersPanelComponent {
   readonly resetFilters = output<void>();
   readonly closePanel = output<void>();
 
+  /** Estados que ofrece el servidor, en el orden canónico y sin valores desconocidos (FR-004). */
+  protected readonly workflowStatusOptions = computed(() => {
+    const offered = this.options()?.workflowStatuses ?? [];
+    return WORKFLOW_STATUSES.filter((status) => offered.includes(status));
+  });
+  /** Sin opciones de estado (servidor anterior a HU-42), el filtro no se muestra (FR-007). */
+  protected readonly showWorkflowStatus = computed(() => this.workflowStatusOptions().length > 0);
+  /**
+   * Columnas del grid de escritorio: 4 campos fijos + estado del flujo + subido por. Con 5 o 6
+   * campos, a 1280 px con el menú lateral los desplegables cortan su texto: pasan a dos filas de
+   * 3 (research R7).
+   */
+  protected readonly gridColumns = computed(() => {
+    const fields = 4 + (this.showWorkflowStatus() ? 1 : 0) + (this.canSeeUploadedBy() ? 1 : 0);
+    return fields >= 5 ? 3 : fields;
+  });
+  protected readonly workflowStatusLabels = WORKFLOW_STATUS_LABELS;
+
   onCategoryChange(value: number | null): void {
     this.draftChange.emit({ ...this.draft(), categoryId: value });
+  }
+
+  onWorkflowStatusChange(value: WorkflowStatus | null): void {
+    this.draftChange.emit({ ...this.draft(), workflowStatus: value });
   }
 
   onResponsibleAreaInput(event: Event): void {

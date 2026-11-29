@@ -251,7 +251,7 @@ nuevo campo del panel de filtros.
   presentarlo como error de conexión ni redirigir.
 - **FR-009**: Cuando el servidor rechace por falta de permisos la vista previa del archivo, la ficha
   DEBE pasar a la pantalla de acceso denegado de FR-008 y dejar de mostrar los datos ya cargados.
-  Cuando rechace la descarga (desde la ficha o desde el listado), la interfaz DEBE mostrar un aviso
+  Cuando rechace la descarga (desde la ficha, el listado o el dashboard), la interfaz DEBE mostrar un aviso
   emergente de error con "No tiene permisos para acceder a este documento." sin cambiar la pantalla.
   Ninguno de los dos casos DEBE presentarse como error de red.
 

@@ -24,6 +24,8 @@ export const DOCUMENTS = Array.from({ length: 12 }, (_, i) => {
     uploadedById: 1,
     createdAt: '2026-09-01T10:00:00-05:00',
     sensitivityLevel: 'INTERNAL',
+    // Todos Sin flujo: las capturas no cambian (HU-42, SC-004).
+    workflowStatus: 'NOT_REQUIRED',
   };
 });
 
@@ -61,7 +63,11 @@ const PNG_1PX = Buffer.from(
 const json = (route: Route, body: unknown, status = 200) =>
   route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) });
 
-/** Simula la API del backend con datos deterministas. */
+/**
+ * Simula la API del backend con datos deterministas. Un test que necesite otra respuesta (un
+ * estado del flujo distinto o un 403) registra su propio `page.route` después de este: en
+ * Playwright gana la última ruta registrada.
+ */
 async function mockApi(page: Page): Promise<void> {
   await page.route('**/api/**', async (route) => {
     const url = new URL(route.request().url());
@@ -102,13 +108,19 @@ async function mockApi(page: Page): Promise<void> {
       return json(route, {
         categories: CATEGORIES.map(({ id, name }) => ({ id, name })),
         users: [{ id: 1, fullName: 'Ana Pérez' }],
+        workflowStatuses: ['NOT_REQUIRED', 'DRAFT', 'IN_REVIEW', 'APPROVED', 'ARCHIVED'],
       });
     }
     if (path === '/documents' && method === 'GET') {
       const q = url.searchParams.get('q')?.toLowerCase();
       const page = Number(url.searchParams.get('page') ?? 1);
       const size = Number(url.searchParams.get('size') ?? 10);
-      const found = q ? DOCUMENTS.filter((d) => d.title.toLowerCase().includes(q)) : DOCUMENTS;
+      const workflowStatus = url.searchParams.get('workflowStatus');
+      const found = DOCUMENTS.filter(
+        (d) =>
+          (!q || d.title.toLowerCase().includes(q)) &&
+          (!workflowStatus || d.workflowStatus === workflowStatus),
+      );
       return json(route, {
         totalDocuments: found.length,
         totalPages: Math.max(1, Math.ceil(found.length / size)),
@@ -116,7 +128,17 @@ async function mockApi(page: Page): Promise<void> {
         pageSize: size,
         documents: found.slice((page - 1) * size, page * size),
         searchTerm: q ?? null,
-        activeFilters: null,
+        activeFilters: workflowStatus
+          ? {
+              categoryId: null,
+              categoryName: null,
+              responsibleArea: null,
+              dateFrom: null,
+              dateTo: null,
+              uploadedByName: null,
+              workflowStatus,
+            }
+          : null,
       });
     }
     const view = path.match(/^\/documents\/(\d+)\/view$/);

@@ -1,5 +1,6 @@
 import { DocumentFormat } from './document-format.model';
 import { SensitivityLevel } from './sensitivity-level.model';
+import { WorkflowStatus } from './workflow-status.model';
 
 export interface CategoryRef {
   id: number;
@@ -24,6 +25,7 @@ export interface DocumentDetailResponse {
   uploadedBy: UploadedByRef;
   createdAt: string;
   sensitivityLevel: SensitivityLevel;
+  workflowStatus: WorkflowStatus;
 }
 
 export function isPreviewableFormat(fmt: DocumentFormat): boolean {

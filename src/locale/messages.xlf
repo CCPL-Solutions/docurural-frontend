@@ -198,6 +198,41 @@
           <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="workflow.status.notRequired" datatype="html">
+        <source>Sin aprobación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.draft" datatype="html">
+        <source>Borrador</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.inReview" datatype="html">
+        <source>En revisión</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.approved" datatype="html">
+        <source>Aprobado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.archived" datatype="html">
+        <source>Archivado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="auth.sessionExpired.title" datatype="html">
         <source>Sesión expirada</source>
         <context-group purpose="location">
@@ -226,22 +261,33 @@
           <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="documents.access.forbidden" datatype="html">
+        <source>No tiene permisos para acceder a este documento.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="download.error.notFound" datatype="html">
         <source>El archivo no está disponible. Contacte al administrador.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">70</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">98,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="download.error.network" datatype="html">
         <source>Verifique su conexión e intente nuevamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="app.name" datatype="html">
@@ -493,11 +539,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">181,183</context>
+          <context context-type="linenumber">195,197</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">34,36</context>
+          <context context-type="linenumber">31,33</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
@@ -509,7 +555,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">696</context>
+          <context context-type="linenumber">700</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.description" datatype="html">
@@ -532,7 +578,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">176,177</context>
+          <context context-type="linenumber">190,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.field.defaultSensitivity" datatype="html">
@@ -565,7 +611,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">3,4</context>
+          <context context-type="linenumber">2</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -661,7 +707,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">110</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
@@ -676,7 +722,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">116</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
@@ -691,7 +737,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">353</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
@@ -710,19 +756,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">65,66</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">242</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">267</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">350</context>
+          <context context-type="linenumber">354</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
@@ -1189,7 +1235,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">253,254</context>
+          <context context-type="linenumber">257,258</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/components/user-row-actions.component.ts</context>
@@ -1492,7 +1538,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">171,172</context>
+          <context context-type="linenumber">185,186</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -1515,11 +1561,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">193,194</context>
+          <context context-type="linenumber">207,208</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">86,88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
@@ -1538,7 +1584,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">223,224</context>
+          <context context-type="linenumber">237,238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.recent.uploadedOn" datatype="html">
@@ -1549,7 +1595,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">159,160</context>
+          <context context-type="linenumber">162,163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.view" datatype="html">
@@ -1851,7 +1897,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.edit.fileMeta" datatype="html">
@@ -1940,7 +1986,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">197,198</context>
+          <context context-type="linenumber">211,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.date.placeholder" datatype="html">
@@ -1955,11 +2001,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">89,90</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">120,121</context>
+          <context context-type="linenumber">147,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.date.openCalendar" datatype="html">
@@ -2203,22 +2249,22 @@
         <source>Volver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">6,8</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">53,54</context>
+          <context context-type="linenumber">50,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="download.button.downloading" datatype="html">
         <source>Descargando…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">26,28</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">154,156</context>
+          <context context-type="linenumber">168,170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/i18n/download-labels.ts</context>
@@ -2229,7 +2275,7 @@
         <source>Descargar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">28,31</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/i18n/download-labels.ts</context>
@@ -2240,139 +2286,157 @@
         <source>Cargando documento…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">38,41</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="linenumber">112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.notFound.title" datatype="html">
         <source>Documento no encontrado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">563</context>
+          <context context-type="linenumber">567</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.notFound.description" datatype="html">
         <source>El documento que intenta abrir no existe o fue eliminado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.forbidden.title" datatype="html">
+        <source>Acceso denegado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.backToDocuments" datatype="html">
+        <source>Volver a documentos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">67,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.loadError.title" datatype="html">
         <source>No se pudo cargar el documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">77,78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.loadingFile" datatype="html">
         <source>Cargando archivo…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">90,92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fileMissing.title" datatype="html">
         <source>Archivo no disponible</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">82,83</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.pdfViewer" datatype="html">
         <source>Visor de documento PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">92,93</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.zoomOut" datatype="html">
         <source>Reducir zoom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">101,102</context>
+          <context context-type="linenumber">115,116</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">117,118</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.zoomIn" datatype="html">
         <source>Aumentar zoom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">112,113</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">114,115</context>
+          <context context-type="linenumber">128,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fullscreen" datatype="html">
         <source>Tamaño completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">122,123</context>
+          <context context-type="linenumber">136,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fullscreenAriaLabel" datatype="html">
         <source>Ver a tamaño completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">124,125</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.noPreview.title" datatype="html">
         <source>Vista previa no disponible</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">160,161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.downloadToView" datatype="html">
         <source>Descargar para ver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">156,158</context>
+          <context context-type="linenumber">170,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.info" datatype="html">
         <source> Información del documento </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">181,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.sensitivity" datatype="html">
         <source>Sensibilidad</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">187,189</context>
+          <context context-type="linenumber">201,203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.format" datatype="html">
         <source>Formato</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">201,202</context>
+          <context context-type="linenumber">215,216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.size" datatype="html">
         <source>Tamaño</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">222,223</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -2383,11 +2447,11 @@
         <source>Subido por</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">212,214</context>
+          <context context-type="linenumber">226,228</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">144,146</context>
+          <context context-type="linenumber">171,173</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -2395,35 +2459,35 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">724</context>
+          <context context-type="linenumber">735</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.noPreview.description" datatype="html">
         <source>Los archivos <x id="format" equiv-text="this.formatLabel()"/> se pueden descargar pero no se previsualizan en el navegador.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.invalidId.title" datatype="html">
         <source>Documento inválido</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.invalidId.description" datatype="html">
         <source>El identificador del documento no es válido.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fileLoadError.title" datatype="html">
         <source>No se pudo cargar el archivo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.delete.title" datatype="html">
@@ -2613,7 +2677,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">671</context>
+          <context context-type="linenumber">675</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.advanced" datatype="html">
@@ -2641,78 +2705,100 @@
         <source>Todas las categorías</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.workflowStatus" datatype="html">
+        <source>Estado del flujo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
+          <context context-type="linenumber">707</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.filters.allWorkflowStatuses" datatype="html">
+        <source>Todos los estados</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.area.placeholder" datatype="html">
         <source>Ej. Rectoría</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateFrom" datatype="html">
         <source>Fecha desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">80,82</context>
+          <context context-type="linenumber">107,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateFrom.openCalendar" datatype="html">
         <source>Abrir calendario fecha desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">99,100</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateTo" datatype="html">
         <source>Fecha hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">111,113</context>
+          <context context-type="linenumber">138,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateTo.openCalendar" datatype="html">
         <source>Abrir calendario fecha hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">157,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.adminOnly" datatype="html">
         <source>Solo ADMIN</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">146,148</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.anyUser" datatype="html">
         <source>Cualquier usuario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">154,155</context>
+          <context context-type="linenumber">181,182</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">159,161</context>
+          <context context-type="linenumber">186,188</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.reset" datatype="html">
         <source>Restablecer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">183,185</context>
+          <context context-type="linenumber">210,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.apply" datatype="html">
         <source>Aplicar filtros</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">187,190</context>
+          <context context-type="linenumber">214,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.row.view" datatype="html">
@@ -2741,7 +2827,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">258,259</context>
+          <context context-type="linenumber">262,263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.row.deleteAriaLabel" datatype="html">
@@ -3096,224 +3182,224 @@
         <source>Ver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">226,228</context>
+          <context context-type="linenumber">230,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.moreOptions" datatype="html">
         <source>Más opciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">245,246</context>
+          <context context-type="linenumber">249,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.first" datatype="html">
         <source>Primera página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">274,275</context>
+          <context context-type="linenumber">278,279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.firstAriaLabel" datatype="html">
         <source>Ir a la primera página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">276,277</context>
+          <context context-type="linenumber">280,281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.previous" datatype="html">
         <source>Página anterior</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">284,285</context>
+          <context context-type="linenumber">288,289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.previousAriaLabel" datatype="html">
         <source>Ir a la página anterior</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">290,291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.next" datatype="html">
         <source>Página siguiente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">312,313</context>
+          <context context-type="linenumber">316,317</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.nextAriaLabel" datatype="html">
         <source>Ir a la página siguiente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">314,315</context>
+          <context context-type="linenumber">318,319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.last" datatype="html">
         <source>Última página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">322,323</context>
+          <context context-type="linenumber">326,327</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.lastAriaLabel" datatype="html">
         <source>Ir a la última página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">324,325</context>
+          <context context-type="linenumber">328,329</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.titleAsc" datatype="html">
         <source>Título A–Z</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.titleDesc" datatype="html">
         <source>Título Z–A</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.documentDateDesc" datatype="html">
         <source>Fecha doc. más reciente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.documentDateAsc" datatype="html">
         <source>Fecha doc. más antigua</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">138</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.termAndFilters.one" datatype="html">
         <source>Se encontró 1 documento para &quot;<x id="term" equiv-text="term"/>&quot; con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.termAndFilters.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos para &quot;<x id="term" equiv-text="term"/>&quot; con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.term.one" datatype="html">
         <source>Se encontró 1 documento para &quot;<x id="term" equiv-text="term"/>&quot;</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">262</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.term.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos para &quot;<x id="term" equiv-text="term"/>&quot;</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">263</context>
+          <context context-type="linenumber">266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.filters.one" datatype="html">
         <source>Se encontró 1 documento con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">267</context>
+          <context context-type="linenumber">270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.filters.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">268</context>
+          <context context-type="linenumber">271</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.range" datatype="html">
         <source>Mostrando <x id="from" equiv-text="from"/>–<x id="to" equiv-text="to"/> de <x id="total" equiv-text="total"/> documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.search.error.minLength" datatype="html">
         <source>Ingrese al menos 2 caracteres para buscar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">384</context>
+          <context context-type="linenumber">388</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.search.error.maxLength" datatype="html">
         <source>El texto de búsqueda no puede superar los 100 caracteres.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">390</context>
+          <context context-type="linenumber">394</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.editNotFound" datatype="html">
         <source>El documento ya no existe o fue eliminado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">564</context>
+          <context context-type="linenumber">568</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.openEditor.title" datatype="html">
         <source>Error al abrir el editor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">570</context>
+          <context context-type="linenumber">574</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.openEditor.description" datatype="html">
         <source>No fue posible cargar los datos del documento. Intente nuevamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">571</context>
+          <context context-type="linenumber">575</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.delete.toast.title" datatype="html">
         <source>Documento eliminado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">593</context>
+          <context context-type="linenumber">597</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.pageAriaLabel" datatype="html">
         <source>Página <x id="page" equiv-text="page"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">649</context>
+          <context context-type="linenumber">653</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.search" datatype="html">
         <source>Búsqueda</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">688</context>
+          <context context-type="linenumber">692</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.area" datatype="html">
         <source>Área</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">703</context>
+          <context context-type="linenumber">714</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.from" datatype="html">
         <source>Desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">710</context>
+          <context context-type="linenumber">721</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.to" datatype="html">
         <source>Hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">717</context>
+          <context context-type="linenumber">728</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFound.title" datatype="html">

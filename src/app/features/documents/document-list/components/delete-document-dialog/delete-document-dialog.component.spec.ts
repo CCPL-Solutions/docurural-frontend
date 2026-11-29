@@ -18,6 +18,7 @@ const doc: Document = {
   uploadedById: 2,
   createdAt: '2026-01-01T00:00:00Z',
   sensitivityLevel: 'INTERNAL',
+  workflowStatus: 'NOT_REQUIRED',
 };
 
 describe('DeleteDocumentDialogComponent', () => {

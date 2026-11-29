@@ -12,6 +12,13 @@ describe('document-filters', () => {
     expect(countActiveFilters(filters)).toBe(2);
   });
 
+  it('cuenta el estado del flujo (HU-42)', () => {
+    expect(EMPTY_FILTERS.workflowStatus).toBeNull();
+    const filters = { ...EMPTY_FILTERS, workflowStatus: 'DRAFT' as const };
+    expect(hasAnyFilter(filters)).toBe(true);
+    expect(countActiveFilters(filters)).toBe(1);
+  });
+
   it('ignora las cadenas vacías', () => {
     const filters = { ...EMPTY_FILTERS, responsibleArea: '' };
     expect(hasAnyFilter(filters)).toBe(false);

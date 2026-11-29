@@ -1,4 +1,4 @@
-import { expect, test } from './support/fixtures';
+import { DOCUMENTS, expect, test } from './support/fixtures';
 
 test.describe('Documentos', () => {
   test.beforeEach(async ({ page, loginAs }) => {
@@ -77,5 +77,106 @@ test.describe('Documentos', () => {
   test('R11: muestra la fecha del documento sin desfase horario', async ({ page }) => {
     await page.locator('table').getByRole('link', { name: 'Ver documento' }).first().click();
     await expect(page.getByText('01/03/2026')).toBeVisible({ timeout: 2000 });
+  });
+});
+
+// HU-42: estado del flujo en el listado, filtro y acceso denegado. Las respuestas que difieren del
+// simulador general se registran en cada test con `page.route` (gana la última ruta registrada).
+test.describe('Documentos: estado del flujo (HU-42)', () => {
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('ADMIN');
+  });
+
+  test('muestra la etiqueta de estado del flujo', async ({ page }) => {
+    await page.route(
+      (url) => url.pathname.endsWith('/api/documents'),
+      (route) =>
+        route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            totalDocuments: 2,
+            totalPages: 1,
+            currentPage: 1,
+            pageSize: 10,
+            searchTerm: null,
+            activeFilters: null,
+            documents: [
+              { ...DOCUMENTS[0], workflowStatus: 'IN_REVIEW' },
+              { ...DOCUMENTS[1], workflowStatus: 'NOT_REQUIRED' },
+            ],
+          }),
+        }),
+    );
+    await page.goto('/documents');
+
+    const rows = page.locator('table tbody tr');
+    await expect(rows.nth(0).getByText('En revisión')).toBeVisible();
+    await expect(rows.nth(1).locator('app-workflow-status-badge .workflow-badge')).toHaveCount(0);
+  });
+
+  test('filtra por estado del flujo', async ({ page }) => {
+    await page.goto('/documents');
+    await expect(page.getByText('Mostrando 1–10 de 12 documentos')).toBeVisible();
+
+    await page.getByRole('button', { name: /Filtros/ }).click();
+    await page.getByRole('combobox', { name: 'Estado del flujo' }).click();
+    await page.getByRole('option', { name: 'En revisión' }).click();
+
+    const filtered = page.waitForRequest(
+      (r) => new URL(r.url()).searchParams.get('workflowStatus') === 'IN_REVIEW',
+    );
+    await page.getByRole('button', { name: 'Aplicar filtros' }).click();
+    await filtered;
+
+    const chips = page.getByRole('region', { name: 'Filtros activos' });
+    await expect(chips.getByText('Estado del flujo:')).toBeVisible();
+    await expect(chips.getByText('En revisión')).toBeVisible();
+
+    const unfiltered = page.waitForRequest(
+      (r) =>
+        new URL(r.url()).pathname.endsWith('/api/documents') &&
+        !new URL(r.url()).searchParams.has('workflowStatus'),
+    );
+    await chips.getByRole('button', { name: 'Eliminar filtro Estado del flujo' }).click();
+    await unfiltered;
+  });
+
+  test('muestra acceso denegado al abrir un documento sin permiso', async ({ page }) => {
+    await page.route('**/api/documents/3', (route) =>
+      route.fulfill({
+        status: 403,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'No tiene permisos para acceder a este documento' }),
+      }),
+    );
+    await page.goto('/documents/3');
+
+    await expect(page.getByRole('heading', { name: 'Acceso denegado', level: 1 })).toBeVisible();
+    await expect(page.getByText('No tiene permisos para acceder a este documento.')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Volver a documentos' })).toHaveAttribute(
+      'href',
+      '/documents',
+    );
+    await expect(page.getByText('Verifique su conexión')).toHaveCount(0);
+  });
+
+  test('avisa si la descarga se rechaza por permisos', async ({ page }) => {
+    await page.route('**/api/documents/*/download', (route) =>
+      route.fulfill({
+        status: 403,
+        contentType: 'application/json',
+        body: JSON.stringify({ message: 'No tiene permisos para acceder a este documento' }),
+      }),
+    );
+    await page.goto('/documents');
+    await page
+      .locator('table')
+      .getByRole('button', { name: 'Descargar documento Documento 1', exact: true })
+      .click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudo descargar el documento')).toBeVisible();
+    await expect(toast.getByText('No tiene permisos para acceder a este documento.')).toBeVisible();
   });
 });

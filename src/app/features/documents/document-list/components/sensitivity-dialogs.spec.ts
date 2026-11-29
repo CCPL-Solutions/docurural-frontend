@@ -136,6 +136,7 @@ describe('EditDocumentMetadataDialogComponent — sensibilidad', () => {
       uploadedBy: { id: 1, fullName: 'Ana Pérez' },
       createdAt: '2026-03-01T10:00:00Z',
       sensitivityLevel,
+      workflowStatus: 'NOT_REQUIRED',
     },
   });
 
