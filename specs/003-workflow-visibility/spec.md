@@ -4,7 +4,7 @@
 
 **Created**: 2026-11-29
 
-**Status**: Draft
+**Status**: Implemented (validada el 2026-11-29)
 
 **Input**: User description: "Con base en @docs/DocuRural_HU_v2.0_FlujoAprobacion_v1_1.md, implementa
 la HU-42. IMPORTANTE: no hay un diseño previo, por lo que cualquier decisión de diseño debe ser
