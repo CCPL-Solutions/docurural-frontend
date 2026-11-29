@@ -31,6 +31,7 @@ export class DocumentsService {
 
     httpParams = this.appendOptional(httpParams, 'q', params.q?.trim());
     httpParams = this.appendOptional(httpParams, 'categoryId', params.categoryId);
+    httpParams = this.appendOptional(httpParams, 'workflowStatus', params.workflowStatus);
     httpParams = this.appendOptional(httpParams, 'responsibleArea', params.responsibleArea?.trim());
     httpParams = this.appendOptional(httpParams, 'dateFrom', params.dateFrom);
     httpParams = this.appendOptional(httpParams, 'dateTo', params.dateTo);

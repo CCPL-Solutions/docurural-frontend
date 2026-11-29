@@ -1,5 +1,8 @@
+import { WorkflowStatus } from '@core/models/workflow-status.model';
+
 export interface DocumentFilters {
   categoryId: number | null;
+  workflowStatus: WorkflowStatus | null;
   responsibleArea: string | null;
   dateFrom: string | null;
   dateTo: string | null;
@@ -8,6 +11,7 @@ export interface DocumentFilters {
 
 export const EMPTY_FILTERS: DocumentFilters = {
   categoryId: null,
+  workflowStatus: null,
   responsibleArea: null,
   dateFrom: null,
   dateTo: null,

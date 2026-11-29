@@ -1,0 +1,60 @@
+@use 'icons' as icon;
+
+:host {
+  display: inline-flex;
+}
+
+// Misma forma y tamaños que app-sensitivity-badge (FR-003); colores de la convención de HU-41.
+.workflow-badge {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  line-height: var(--lh-snug);
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  &--md {
+    gap: var(--space-1-5);
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2-5);
+
+    .workflow-badge__icon {
+      @include icon.size(12px);
+    }
+  }
+
+  &--sm {
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    padding: var(--space-0-5) var(--space-2);
+
+    .workflow-badge__icon {
+      @include icon.size(11px);
+    }
+  }
+
+  &--DRAFT {
+    background: var(--color-neutral-light);
+    color: var(--color-neutral-text);
+  }
+
+  &--IN_REVIEW {
+    background: var(--color-warning-light);
+    color: var(--color-warning-text);
+  }
+
+  &--APPROVED {
+    background: var(--color-success-light);
+    color: var(--color-success-text);
+  }
+
+  &--ARCHIVED {
+    background: var(--color-info-light);
+    color: var(--color-info-text);
+  }
+}

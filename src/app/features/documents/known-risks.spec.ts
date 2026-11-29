@@ -43,6 +43,7 @@ describe('R2 — listado de documentos', () => {
     uploadedById: 1,
     createdAt: '2026-01-01T00:00:00Z',
     sensitivityLevel: 'INTERNAL',
+    workflowStatus: 'NOT_REQUIRED',
   });
   const page = (n: number): DocumentListResponse => ({
     totalDocuments: 50,
@@ -96,6 +97,7 @@ describe('R3 — detalle de documento', () => {
     uploadedBy: { id: 1, fullName: 'Ana Pérez' },
     createdAt: '2026-01-01T00:00:00Z',
     sensitivityLevel: 'INTERNAL',
+    workflowStatus: 'NOT_REQUIRED',
   };
   const originalCreate = URL.createObjectURL;
   const originalRevoke = URL.revokeObjectURL;

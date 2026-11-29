@@ -4509,6 +4509,102 @@
           <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="workflow.status.notRequired" datatype="html">
+        <source>Sin aprobación</source>
+        <target state="final">No approval</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.draft" datatype="html">
+        <source>Borrador</source>
+        <target state="final">Draft</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.inReview" datatype="html">
+        <source>En revisión</source>
+        <target state="final">In review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.approved" datatype="html">
+        <source>Aprobado</source>
+        <target state="final">Approved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.archived" datatype="html">
+        <source>Archivado</source>
+        <target state="final">Archived</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.access.forbidden" datatype="html">
+        <source>No tiene permisos para acceder a este documento.</source>
+        <target state="final">You do not have permission to access this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.forbidden.title" datatype="html">
+        <source>Acceso denegado</source>
+        <target state="final">Access denied</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.backToDocuments" datatype="html">
+        <source>Volver a documentos</source>
+        <target state="final">Back to documents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">67,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.workflowStatus" datatype="html">
+        <source>Estado del flujo</source>
+        <target state="final">Workflow status</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
+          <context context-type="linenumber">707</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.filters.allWorkflowStatuses" datatype="html">
+        <source>Todos los estados</source>
+        <target state="final">All statuses</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">73,75</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

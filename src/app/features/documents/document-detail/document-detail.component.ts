@@ -39,10 +39,11 @@ import { IconButtonComponent } from '@shared/components/icon-button/icon-button.
 import { DocumentFormatIconComponent } from '@shared/components/document-format-icon/document-format-icon.component';
 import { CategoryPillComponent } from '@shared/components/category-pill/category-pill.component';
 import { SensitivityBadgeComponent } from '@shared/sensitivity/sensitivity-badge.component';
+import { WorkflowStatusBadgeComponent } from '@shared/workflow/workflow-status-badge.component';
 import { DatePipe } from '@angular/common';
 import { DIALOG_LG } from '@shared/ui/dialog-sizes';
 
-type ErrorKind = 'not-found' | 'file-missing' | 'network';
+type ErrorKind = 'not-found' | 'forbidden' | 'file-missing' | 'network';
 
 @Component({
   selector: 'app-document-detail',
@@ -59,6 +60,7 @@ type ErrorKind = 'not-found' | 'file-missing' | 'network';
     DocumentFormatIconComponent,
     CategoryPillComponent,
     SensitivityBadgeComponent,
+    WorkflowStatusBadgeComponent,
   ],
   templateUrl: './document-detail.component.html',
   styleUrl: './document-detail.component.scss',
@@ -108,6 +110,15 @@ export class DocumentDetailComponent implements OnInit {
   );
 
   protected readonly loadingTitle = $localize`:@@documents.detail.loading:Cargando documento…`;
+
+  /** Título de la cabecera: el del documento o, si no se puede ver, "Acceso denegado" (HU-42). */
+  protected readonly headerTitle = computed(() => {
+    const title = this.metadata()?.title;
+    if (title) return title;
+    return this.errorKind() === 'forbidden'
+      ? $localize`:@@documents.detail.forbidden.title:Acceso denegado`
+      : this.loadingTitle;
+  });
 
   protected readonly downloading = computed(() => {
     const meta = this.metadata();
@@ -216,6 +227,10 @@ export class DocumentDetailComponent implements OnInit {
       }),
       catchError((err: HttpErrorResponse) => {
         this.loadingMetadata.set(false);
+        if (err.status === HttpStatusCode.Forbidden) {
+          this.showForbidden();
+          return EMPTY;
+        }
         if (err.status === HttpStatusCode.NotFound) {
           this.errorKind.set('not-found');
           return EMPTY;
@@ -237,6 +252,10 @@ export class DocumentDetailComponent implements OnInit {
     return this.docService.getViewBlob(id).pipe(
       catchError((err: HttpErrorResponse) => {
         this.loadingBlob.set(false);
+        if (err.status === HttpStatusCode.Forbidden) {
+          this.showForbidden();
+          return EMPTY;
+        }
         if (err.status === HttpStatusCode.NotFound) {
           this.errorKind.set('file-missing');
           return EMPTY;
@@ -250,6 +269,18 @@ export class DocumentDetailComponent implements OnInit {
         return EMPTY;
       }),
     );
+  }
+
+  /**
+   * El servidor ya no deja ver el documento (sensibilidad o estado del flujo, HU-42): se ocultan
+   * los datos ya cargados y la ficha muestra la pantalla de acceso denegado, sin toast (como el
+   * 404, es un estado de negocio y no un fallo de carga).
+   */
+  private showForbidden(): void {
+    this.revokeObjectUrl();
+    this.metadata.set(null);
+    this.loadingBlob.set(false);
+    this.errorKind.set('forbidden');
   }
 
   private revokeObjectUrl(): void {

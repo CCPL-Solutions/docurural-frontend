@@ -84,13 +84,11 @@
 
 .filters-panel__grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  // --filters-cols lo fija el componente (gridColumns). minmax(0, 1fr) evita que el ancho mínimo
+  // de un desplegable desborde el panel.
+  grid-template-columns: repeat(var(--filters-cols, 4), minmax(0, 1fr));
   gap: var(--space-3-5);
   align-items: start;
-
-  &--with-uploader {
-    grid-template-columns: repeat(5, 1fr);
-  }
 
   // Quitar margin-bottom del .field dentro del grid
   .field {
@@ -127,8 +125,7 @@
 // ── Responsive ────────────────────────────────────────────────────────
 
 @include bp.md {
-  .filters-panel__grid,
-  .filters-panel__grid--with-uploader {
+  .filters-panel__grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -147,8 +144,7 @@
 }
 
 @include bp.sm {
-  .filters-panel__grid,
-  .filters-panel__grid--with-uploader {
+  .filters-panel__grid {
     grid-template-columns: 1fr;
   }
 
