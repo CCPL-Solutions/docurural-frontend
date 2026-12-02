@@ -33,6 +33,7 @@ const category = (
   createdAt: '2026-01-01T00:00:00Z',
   createdBy: 'Ana Pérez',
   defaultSensitivityLevel,
+  requiresApproval: false,
 });
 
 const INTERNAL_CAT = 1;
@@ -135,6 +136,7 @@ describe('EditDocumentMetadataDialogComponent — sensibilidad', () => {
       uploadedBy: { id: 1, fullName: 'Ana Pérez' },
       createdAt: '2026-03-01T10:00:00Z',
       sensitivityLevel,
+      workflowStatus: 'NOT_REQUIRED',
     },
   });
 

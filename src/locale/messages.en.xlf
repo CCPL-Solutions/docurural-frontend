@@ -610,6 +610,18 @@
           <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="categories.field.requiresApproval" datatype="html">
+        <source>Requiere aprobación</source>
+        <target state="final">Requires approval</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
+          <context context-type="linenumber">92,93</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">217,219</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="layout.nav.documents" datatype="html">
         <source>Documentos</source>
         <target state="final">Documents</target>
@@ -806,6 +818,46 @@
           <context context-type="linenumber">192</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="categories.approval.cardYes" datatype="html">
+        <source>Aprobación: Sí</source>
+        <target state="final">Approval: Yes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.cardNo" datatype="html">
+        <source>Aprobación: No</source>
+        <target state="final">Approval: No</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.yes" datatype="html">
+        <source>Sí</source>
+        <target state="final">Yes</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.no" datatype="html">
+        <source>No</source>
+        <target state="final">No</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">236,238</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="common.closeForm" datatype="html">
         <source>Cerrar formulario</source>
         <target state="final">Close form</target>
@@ -960,6 +1012,22 @@
           <context context-type="linenumber">193,196</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="categories.form.approval.hint" datatype="html">
+        <source>Los documentos de esta categoría pasarán por el flujo de aprobación.</source>
+        <target state="final">Documents in this category will go through the approval workflow.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">224,227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.form.approval.fewApprovers" datatype="html">
+        <source>Hay menos de dos usuarios con permiso de aprobar. Los documentos que cargue un aprobador no podrán ser aprobados por él mismo.</source>
+        <target state="final">There are fewer than two users with approval permission. Documents uploaded by an approver cannot be approved by that same person.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">253,257</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="common.cancel" datatype="html">
         <source>Cancelar</source>
         <target state="final">Cancel</target>
@@ -1102,6 +1170,30 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
           <context context-type="linenumber">243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalOn.title" datatype="html">
+        <source>Aprobación activada</source>
+        <target state="final">Approval enabled</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">305</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalOff.title" datatype="html">
+        <source>Aprobación desactivada</source>
+        <target state="final">Approval disabled</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalScope.description" datatype="html">
+        <source>Este cambio solo afecta a los documentos que se carguen desde ahora. Los documentos existentes conservan su estado actual.</source>
+        <target state="final">This change only affects documents uploaded from now on. Existing documents keep their current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.error.duplicate" datatype="html">
@@ -4307,6 +4399,210 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/utils/date-formats.ts</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.toggle.approverDeactivate" datatype="html">
+        <source>Dejará de contar como aprobador activo de documentos.</source>
+        <target state="final">They will no longer count as an active document approver.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.toggle.approverActivate" datatype="html">
+        <source>Conserva el permiso para aprobar documentos y vuelve a contar como aprobador activo.</source>
+        <target state="final">They keep the permission to approve documents and count as an active approver again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.section" datatype="html">
+        <source>Aprobación de documentos</source>
+        <target state="final">Document approval</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">204,206</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.label" datatype="html">
+        <source>Puede aprobar documentos</source>
+        <target state="final">Can approve documents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">216,218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.revokeTitle" datatype="html">
+        <source>Se retirará el permiso de aprobación.</source>
+        <target state="final">The approval permission will be removed.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">230,231</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.revokeBody" datatype="html">
+        <source>Al cambiar el rol a Lector, <x id="INTERPOLATION" equiv-text="{{ data.user?.fullName }}"/> dejará de poder aprobar documentos cuando guarde los cambios.</source>
+        <target state="final">When the role changes to Reader, <x id="INTERPOLATION" equiv-text="{{ data.user?.fullName }}"/> will no longer be able to approve documents once you save the changes.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintSelf" datatype="html">
+        <source>No puede cambiar su propio permiso de aprobación.</source>
+        <target state="final">You cannot change your own approval permission.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintAdmin" datatype="html">
+        <source>El rol Administrador no incluye este permiso: márquelo solo si esta persona debe aprobar.</source>
+        <target state="final">The Administrator role does not include this permission: check it only if this person must approve.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintEditor" datatype="html">
+        <source>Podrá revisar y aprobar los documentos enviados a aprobación.</source>
+        <target state="final">They will be able to review and approve documents submitted for approval.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintReader" datatype="html">
+        <source>Los lectores no pueden aprobar documentos.</source>
+        <target state="final">Readers cannot approve documents.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">171</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.toast.updated.approvalRevoked" datatype="html">
+        <source>Se retiró el permiso para aprobar documentos.</source>
+        <target state="final">The permission to approve documents was removed.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">245</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.list.approverInactive" datatype="html">
+        <source>Inactivo: no cuenta como aprobador activo</source>
+        <target state="final">Inactive: does not count as an active approver</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">22,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.list.approverBadge" datatype="html">
+        <source>Aprobador</source>
+        <target state="final">Approver</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">19,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.notRequired" datatype="html">
+        <source>Sin aprobación</source>
+        <target state="final">No approval</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.draft" datatype="html">
+        <source>Borrador</source>
+        <target state="final">Draft</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.inReview" datatype="html">
+        <source>En revisión</source>
+        <target state="final">In review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.approved" datatype="html">
+        <source>Aprobado</source>
+        <target state="final">Approved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.archived" datatype="html">
+        <source>Archivado</source>
+        <target state="final">Archived</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.access.forbidden" datatype="html">
+        <source>No tiene permisos para acceder a este documento.</source>
+        <target state="final">You do not have permission to access this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.forbidden.title" datatype="html">
+        <source>Acceso denegado</source>
+        <target state="final">Access denied</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.backToDocuments" datatype="html">
+        <source>Volver a documentos</source>
+        <target state="final">Back to documents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">67,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.workflowStatus" datatype="html">
+        <source>Estado del flujo</source>
+        <target state="final">Workflow status</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
+          <context context-type="linenumber">707</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.filters.allWorkflowStatuses" datatype="html">
+        <source>Todos los estados</source>
+        <target state="final">All statuses</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
     </body>

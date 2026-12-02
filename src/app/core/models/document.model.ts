@@ -1,5 +1,6 @@
 import { DocumentFormat } from './document-format.model';
 import { SensitivityLevel } from './sensitivity-level.model';
+import { WorkflowStatus } from './workflow-status.model';
 
 export interface Document {
   id: number;
@@ -15,4 +16,6 @@ export interface Document {
   uploadedById: number;
   createdAt: string;
   sensitivityLevel: SensitivityLevel;
+  /** Estado del flujo de aprobación (HU-42). */
+  workflowStatus: WorkflowStatus;
 }

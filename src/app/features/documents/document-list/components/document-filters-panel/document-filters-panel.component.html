@@ -24,10 +24,7 @@
 
   <!-- Campos de filtro -->
   <div class="filters-panel__body">
-    <div
-      class="filters-panel__grid"
-      [class.filters-panel__grid--with-uploader]="canSeeUploadedBy()"
-    >
+    <div class="filters-panel__grid" [style.--filters-cols]="gridColumns()">
       <!-- Categoría -->
       <div class="field">
         <span class="field__label" id="filter-category-label" i18n="@@document.field.category"
@@ -52,6 +49,36 @@
           </mat-select>
         </mat-form-field>
       </div>
+
+      <!-- Estado del flujo (HU-42) -->
+      @if (showWorkflowStatus()) {
+        <div class="field">
+          <span
+            class="field__label"
+            id="filter-workflow-status-label"
+            i18n="@@document.field.workflowStatus"
+            >Estado del flujo</span
+          >
+          <mat-form-field class="mat-select-field" appearance="outline" subscriptSizing="dynamic">
+            <mat-icon matPrefix class="select-icon">rule</mat-icon>
+            <mat-select
+              aria-labelledby="filter-workflow-status-label"
+              [value]="draft().workflowStatus"
+              [disabled]="loadingOptions()"
+              placeholder="Todos los estados"
+              i18n-placeholder="@@documents.filters.allWorkflowStatuses"
+              (selectionChange)="onWorkflowStatusChange($event.value)"
+            >
+              <mat-option [value]="null" i18n="@@documents.filters.allWorkflowStatuses"
+                >Todos los estados</mat-option
+              >
+              @for (status of workflowStatusOptions(); track status) {
+                <mat-option [value]="status">{{ workflowStatusLabels[status] }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+      }
 
       <!-- Área responsable -->
       <div class="field">

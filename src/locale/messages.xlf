@@ -198,6 +198,41 @@
           <context context-type="linenumber">5</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="workflow.status.notRequired" datatype="html">
+        <source>Sin aprobación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.draft" datatype="html">
+        <source>Borrador</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.inReview" datatype="html">
+        <source>En revisión</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.approved" datatype="html">
+        <source>Aprobado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.status.archived" datatype="html">
+        <source>Archivado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/models/workflow-status.model.ts</context>
+          <context context-type="linenumber">21</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="auth.sessionExpired.title" datatype="html">
         <source>Sesión expirada</source>
         <context-group purpose="location">
@@ -226,22 +261,33 @@
           <context context-type="linenumber">56</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="documents.access.forbidden" datatype="html">
+        <source>No tiene permisos para acceder a este documento.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="download.error.notFound" datatype="html">
         <source>El archivo no está disponible. Contacte al administrador.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">70</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">98,99</context>
         </context-group>
       </trans-unit>
       <trans-unit id="download.error.network" datatype="html">
         <source>Verifique su conexión e intente nuevamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/services/document-download.service.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">71</context>
         </context-group>
       </trans-unit>
       <trans-unit id="app.name" datatype="html">
@@ -288,7 +334,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">65,66</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
       </trans-unit>
       <trans-unit id="login.password.label" datatype="html">
@@ -327,7 +373,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">102</context>
+          <context context-type="linenumber">114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="login.password.hide" datatype="html">
@@ -338,7 +384,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">103</context>
+          <context context-type="linenumber">115</context>
         </context-group>
       </trans-unit>
       <trans-unit id="login.error.credentials" datatype="html">
@@ -428,7 +474,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">119</context>
+          <context context-type="linenumber">148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.list.counter" datatype="html">
@@ -477,7 +523,7 @@
         <source>Categoría</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">84,85</context>
+          <context context-type="linenumber">85,86</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/dashboard/components/recent-docs-table/recent-docs-table.component.html</context>
@@ -493,11 +539,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">181,183</context>
+          <context context-type="linenumber">195,197</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">34,36</context>
+          <context context-type="linenumber">31,33</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
@@ -509,14 +555,14 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">696</context>
+          <context context-type="linenumber">700</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.description" datatype="html">
         <source>Descripción</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">85,87</context>
+          <context context-type="linenumber">86,88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
@@ -532,29 +578,40 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">176,177</context>
+          <context context-type="linenumber">190,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.field.defaultSensitivity" datatype="html">
         <source>Sensibilidad por defecto</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">88,91</context>
+          <context context-type="linenumber">89,92</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
           <context context-type="linenumber">134,136</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="categories.field.requiresApproval" datatype="html">
+        <source>Requiere aprobación</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
+          <context context-type="linenumber">92,93</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">217,219</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="layout.nav.documents" datatype="html">
         <source>Documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">91,92</context>
+          <context context-type="linenumber">93,94</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">3,4</context>
+          <context context-type="linenumber">2</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -569,7 +626,7 @@
         <source>Estado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">92,93</context>
+          <context context-type="linenumber">94,95</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.html</context>
@@ -580,7 +637,7 @@
         <source>Fecha de creación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">93,94</context>
+          <context context-type="linenumber">95,96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.html</context>
@@ -591,7 +648,7 @@
         <source>Acciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">94,96</context>
+          <context context-type="linenumber">96,98</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/dashboard/components/recent-docs-table/recent-docs-table.component.html</context>
@@ -610,88 +667,88 @@
         <source>Creada por <x id="INTERPOLATION" equiv-text="{{ category.createdBy }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">106,107</context>
+          <context context-type="linenumber">108,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.list.docCountShort" datatype="html">
         <source><x id="INTERPOLATION" equiv-text="{{ category.documentCount }}"/> doc.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.html</context>
-          <context context-type="linenumber">158,159</context>
+          <context context-type="linenumber">171,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.nameAsc" datatype="html">
         <source>Nombre A–Z</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">54</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.nameDesc" datatype="html">
         <source>Nombre Z–A</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">60</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">61</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.newest" datatype="html">
         <source>Más recientes</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="linenumber">66</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">108</context>
+          <context context-type="linenumber">110</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">67</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.oldest" datatype="html">
         <source>Más antiguos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">71</context>
+          <context context-type="linenumber">72</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">114</context>
+          <context context-type="linenumber">116</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.error.listLoad" datatype="html">
         <source>No se pudo cargar el listado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">147</context>
+          <context context-type="linenumber">149</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">349</context>
+          <context context-type="linenumber">353</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">159</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.error.checkConnection" datatype="html">
         <source>Verifique su conexión e intente nuevamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">148</context>
+          <context context-type="linenumber">150</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/dashboard/dashboard.component.ts</context>
@@ -699,34 +756,70 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">65,66</context>
+          <context context-type="linenumber">79,80</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">227</context>
+          <context context-type="linenumber">242</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">267</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">350</context>
+          <context context-type="linenumber">354</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">158</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.toast.statusUpdated" datatype="html">
         <source>Estado actualizado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/category-list.component.ts</context>
-          <context context-type="linenumber">212</context>
+          <context context-type="linenumber">214</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">194</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.cardYes" datatype="html">
+        <source>Aprobación: Sí</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.cardNo" datatype="html">
+        <source>Aprobación: No</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.yes" datatype="html">
+        <source>Sí</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">21,23</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.approval.no" datatype="html">
+        <source>No</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-approval-badge.component.ts</context>
+          <context context-type="linenumber">23,26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">236,238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.closeForm" datatype="html">
@@ -802,7 +895,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">111,113</context>
+          <context context-type="linenumber">115,117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.description.placeholder" datatype="html">
@@ -869,11 +962,25 @@
           <context context-type="linenumber">193,196</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="categories.form.approval.hint" datatype="html">
+        <source>Los documentos de esta categoría pasarán por el flujo de aprobación.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">224,227</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.form.approval.fewApprovers" datatype="html">
+        <source>Hay menos de dos usuarios con permiso de aprobar. Los documentos que cargue un aprobador no podrán ser aprobados por él mismo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
+          <context context-type="linenumber">253,257</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="common.cancel" datatype="html">
         <source>Cancelar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.html</context>
-          <context context-type="linenumber">214,215</context>
+          <context context-type="linenumber">263,264</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-toggle-status-dialog/category-toggle-status-dialog.component.html</context>
@@ -897,36 +1004,36 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.html</context>
-          <context context-type="linenumber">25,26</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">203,204</context>
+          <context context-type="linenumber">249,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.titleEdit" datatype="html">
         <source>Editar categoría</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">118</context>
+          <context context-type="linenumber">147</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.updating" datatype="html">
         <source>Actualizando…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">123</context>
+          <context context-type="linenumber">152</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">93</context>
+          <context context-type="linenumber">105</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.saving" datatype="html">
         <source>Guardando…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">124</context>
+          <context context-type="linenumber">153</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
@@ -934,21 +1041,21 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">106</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.submitRaise" datatype="html">
         <source>Guardar y actualizar documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">157</context>
+          <context context-type="linenumber">186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.saveChanges" datatype="html">
         <source>Guardar cambios</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">159</context>
+          <context context-type="linenumber">188</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
@@ -956,28 +1063,28 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">88</context>
+          <context context-type="linenumber">100</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.submitCreate" datatype="html">
         <source>Crear categoría</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">160</context>
+          <context context-type="linenumber">189</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.toast.updated.title" datatype="html">
         <source>Categoría actualizada</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">229</context>
+          <context context-type="linenumber">275</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.toast.updated.description" datatype="html">
         <source>Los cambios se guardaron correctamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">230</context>
+          <context context-type="linenumber">276</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
@@ -985,35 +1092,56 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">180</context>
+          <context context-type="linenumber">246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.toast.created.title" datatype="html">
         <source>Categoría creada</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.toast.created.description" datatype="html">
         <source>La categoría está disponible para clasificar documentos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">243</context>
+          <context context-type="linenumber">293</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalOn.title" datatype="html">
+        <source>Aprobación activada</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">305</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalOff.title" datatype="html">
+        <source>Aprobación desactivada</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">306</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="categories.toast.approvalScope.description" datatype="html">
+        <source>Este cambio solo afecta a los documentos que se carguen desde ahora. Los documentos existentes conservan su estado actual.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
+          <context context-type="linenumber">309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.error.duplicate" datatype="html">
         <source>Ya existe una categoría con este nombre.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">256</context>
+          <context context-type="linenumber">321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.error.invalidData" datatype="html">
         <source>Los datos enviados no son válidos. Revise el formulario.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">264</context>
+          <context context-type="linenumber">329</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
@@ -1025,35 +1153,35 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">233</context>
+          <context context-type="linenumber">344</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.error.editForbidden" datatype="html">
         <source>No es posible editar la categoría. Verifique sus permisos o que la categoría siga activa.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">271</context>
+          <context context-type="linenumber">336</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.error.createForbidden" datatype="html">
         <source>No tiene permisos para crear categorías.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">272</context>
+          <context context-type="linenumber">337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.error.notFound" datatype="html">
         <source>La categoría ya no existe. Cierre el formulario y recargue el listado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">277</context>
+          <context context-type="linenumber">342</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.error.saveChanges" datatype="html">
         <source>No fue posible guardar los cambios. Intente de nuevo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">283</context>
+          <context context-type="linenumber">348</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
@@ -1064,7 +1192,7 @@
         <source>No fue posible crear la categoría. Intente de nuevo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/categories/category-list/components/category-form-dialog/category-form-dialog.component.ts</context>
-          <context context-type="linenumber">284</context>
+          <context context-type="linenumber">349</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.form.name.length" datatype="html">
@@ -1107,7 +1235,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">253,254</context>
+          <context context-type="linenumber">257,258</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/components/user-row-actions.component.ts</context>
@@ -1133,7 +1261,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
-          <context context-type="linenumber">63</context>
+          <context context-type="linenumber">71</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/components/user-row-actions.component.ts</context>
@@ -1155,7 +1283,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
-          <context context-type="linenumber">64</context>
+          <context context-type="linenumber">72</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/components/user-row-actions.component.ts</context>
@@ -1247,7 +1375,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">248</context>
+          <context context-type="linenumber">359</context>
         </context-group>
       </trans-unit>
       <trans-unit id="categories.toggle.error.notFound" datatype="html">
@@ -1410,7 +1538,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">171,172</context>
+          <context context-type="linenumber">185,186</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -1433,11 +1561,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">193,194</context>
+          <context context-type="linenumber">207,208</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">59,61</context>
+          <context context-type="linenumber">86,88</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
@@ -1456,7 +1584,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">223,224</context>
+          <context context-type="linenumber">237,238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.recent.uploadedOn" datatype="html">
@@ -1467,7 +1595,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">159,160</context>
+          <context context-type="linenumber">162,163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.view" datatype="html">
@@ -1769,7 +1897,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">15,17</context>
+          <context context-type="linenumber">12,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.edit.fileMeta" datatype="html">
@@ -1858,7 +1986,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">197,198</context>
+          <context context-type="linenumber">211,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.date.placeholder" datatype="html">
@@ -1873,11 +2001,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">89,90</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">120,121</context>
+          <context context-type="linenumber">147,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.date.openCalendar" datatype="html">
@@ -2121,22 +2249,22 @@
         <source>Volver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">9,11</context>
+          <context context-type="linenumber">6,8</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">53,54</context>
+          <context context-type="linenumber">50,51</context>
         </context-group>
       </trans-unit>
       <trans-unit id="download.button.downloading" datatype="html">
         <source>Descargando…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">26,28</context>
+          <context context-type="linenumber">23,25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">154,156</context>
+          <context context-type="linenumber">168,170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/i18n/download-labels.ts</context>
@@ -2147,7 +2275,7 @@
         <source>Descargar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">28,31</context>
+          <context context-type="linenumber">25,28</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/i18n/download-labels.ts</context>
@@ -2158,139 +2286,157 @@
         <source>Cargando documento…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">38,41</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="linenumber">112</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.notFound.title" datatype="html">
         <source>Documento no encontrado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">43,44</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">563</context>
+          <context context-type="linenumber">567</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.notFound.description" datatype="html">
         <source>El documento que intenta abrir no existe o fue eliminado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">48,49</context>
+          <context context-type="linenumber">45,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.forbidden.title" datatype="html">
+        <source>Acceso denegado</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.detail.backToDocuments" datatype="html">
+        <source>Volver a documentos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">67,70</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.loadError.title" datatype="html">
         <source>No se pudo cargar el documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">77,78</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">241</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.loadingFile" datatype="html">
         <source>Cargando archivo…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">76,78</context>
+          <context context-type="linenumber">90,92</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fileMissing.title" datatype="html">
         <source>Archivo no disponible</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">82,83</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.pdfViewer" datatype="html">
         <source>Visor de documento PDF</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">92,93</context>
+          <context context-type="linenumber">106,107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.zoomOut" datatype="html">
         <source>Reducir zoom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">101,102</context>
+          <context context-type="linenumber">115,116</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">103,104</context>
+          <context context-type="linenumber">117,118</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.zoomIn" datatype="html">
         <source>Aumentar zoom</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">112,113</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">114,115</context>
+          <context context-type="linenumber">128,129</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fullscreen" datatype="html">
         <source>Tamaño completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">122,123</context>
+          <context context-type="linenumber">136,137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fullscreenAriaLabel" datatype="html">
         <source>Ver a tamaño completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">124,125</context>
+          <context context-type="linenumber">138,139</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.noPreview.title" datatype="html">
         <source>Vista previa no disponible</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">146,147</context>
+          <context context-type="linenumber">160,161</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.downloadToView" datatype="html">
         <source>Descargar para ver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">156,158</context>
+          <context context-type="linenumber">170,172</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.info" datatype="html">
         <source> Información del documento </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">181,183</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.sensitivity" datatype="html">
         <source>Sensibilidad</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">187,189</context>
+          <context context-type="linenumber">201,203</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.format" datatype="html">
         <source>Formato</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">201,202</context>
+          <context context-type="linenumber">215,216</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.size" datatype="html">
         <source>Tamaño</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">208,209</context>
+          <context context-type="linenumber">222,223</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -2301,11 +2447,11 @@
         <source>Subido por</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
-          <context context-type="linenumber">212,214</context>
+          <context context-type="linenumber">226,228</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">144,146</context>
+          <context context-type="linenumber">171,173</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -2313,35 +2459,35 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">724</context>
+          <context context-type="linenumber">735</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.noPreview.description" datatype="html">
         <source>Los archivos <x id="format" equiv-text="this.formatLabel()"/> se pueden descargar pero no se previsualizan en el navegador.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">107</context>
+          <context context-type="linenumber">109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.invalidId.title" datatype="html">
         <source>Documento inválido</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">141</context>
+          <context context-type="linenumber">152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.invalidId.description" datatype="html">
         <source>El identificador del documento no es válido.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">142</context>
+          <context context-type="linenumber">153</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.detail.fileLoadError.title" datatype="html">
         <source>No se pudo cargar el archivo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
-          <context context-type="linenumber">247</context>
+          <context context-type="linenumber">266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.delete.title" datatype="html">
@@ -2531,7 +2677,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">671</context>
+          <context context-type="linenumber">675</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.advanced" datatype="html">
@@ -2559,78 +2705,100 @@
         <source>Todas las categorías</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">42,43</context>
+          <context context-type="linenumber">39,40</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">47,49</context>
+          <context context-type="linenumber">44,46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.workflowStatus" datatype="html">
+        <source>Estado del flujo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
+          <context context-type="linenumber">707</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.filters.allWorkflowStatuses" datatype="html">
+        <source>Todos los estados</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
+          <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.area.placeholder" datatype="html">
         <source>Ej. Rectoría</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">69,70</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateFrom" datatype="html">
         <source>Fecha desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">80,82</context>
+          <context context-type="linenumber">107,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateFrom.openCalendar" datatype="html">
         <source>Abrir calendario fecha desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">99,100</context>
+          <context context-type="linenumber">126,127</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateTo" datatype="html">
         <source>Fecha hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">111,113</context>
+          <context context-type="linenumber">138,140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.dateTo.openCalendar" datatype="html">
         <source>Abrir calendario fecha hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">130,131</context>
+          <context context-type="linenumber">157,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.adminOnly" datatype="html">
         <source>Solo ADMIN</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">146,148</context>
+          <context context-type="linenumber">173,175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.anyUser" datatype="html">
         <source>Cualquier usuario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">154,155</context>
+          <context context-type="linenumber">181,182</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">159,161</context>
+          <context context-type="linenumber">186,188</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.reset" datatype="html">
         <source>Restablecer</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">183,185</context>
+          <context context-type="linenumber">210,212</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.filters.apply" datatype="html">
         <source>Aplicar filtros</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
-          <context context-type="linenumber">187,190</context>
+          <context context-type="linenumber">214,217</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.row.view" datatype="html">
@@ -2659,7 +2827,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">258,259</context>
+          <context context-type="linenumber">262,263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.row.deleteAriaLabel" datatype="html">
@@ -3014,224 +3182,224 @@
         <source>Ver</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">226,228</context>
+          <context context-type="linenumber">230,232</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.moreOptions" datatype="html">
         <source>Más opciones</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">245,246</context>
+          <context context-type="linenumber">249,250</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.first" datatype="html">
         <source>Primera página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">274,275</context>
+          <context context-type="linenumber">278,279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.firstAriaLabel" datatype="html">
         <source>Ir a la primera página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">276,277</context>
+          <context context-type="linenumber">280,281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.previous" datatype="html">
         <source>Página anterior</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">284,285</context>
+          <context context-type="linenumber">288,289</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.previousAriaLabel" datatype="html">
         <source>Ir a la página anterior</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">290,291</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.next" datatype="html">
         <source>Página siguiente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">312,313</context>
+          <context context-type="linenumber">316,317</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.nextAriaLabel" datatype="html">
         <source>Ir a la página siguiente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">314,315</context>
+          <context context-type="linenumber">318,319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.last" datatype="html">
         <source>Última página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">322,323</context>
+          <context context-type="linenumber">326,327</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.lastAriaLabel" datatype="html">
         <source>Ir a la última página</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
-          <context context-type="linenumber">324,325</context>
+          <context context-type="linenumber">328,329</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.titleAsc" datatype="html">
         <source>Título A–Z</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">120</context>
+          <context context-type="linenumber">122</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.titleDesc" datatype="html">
         <source>Título Z–A</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">126</context>
+          <context context-type="linenumber">128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.documentDateDesc" datatype="html">
         <source>Fecha doc. más reciente</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sort.documentDateAsc" datatype="html">
         <source>Fecha doc. más antigua</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">138</context>
+          <context context-type="linenumber">140</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.termAndFilters.one" datatype="html">
         <source>Se encontró 1 documento para &quot;<x id="term" equiv-text="term"/>&quot; con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">257</context>
+          <context context-type="linenumber">260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.termAndFilters.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos para &quot;<x id="term" equiv-text="term"/>&quot; con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.term.one" datatype="html">
         <source>Se encontró 1 documento para &quot;<x id="term" equiv-text="term"/>&quot;</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">262</context>
+          <context context-type="linenumber">265</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.term.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos para &quot;<x id="term" equiv-text="term"/>&quot;</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">263</context>
+          <context context-type="linenumber">266</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.filters.one" datatype="html">
         <source>Se encontró 1 documento con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">267</context>
+          <context context-type="linenumber">270</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.result.filters.other" datatype="html">
         <source>Se encontraron <x id="count" equiv-text="total"/> documentos con los filtros aplicados</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">268</context>
+          <context context-type="linenumber">271</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.range" datatype="html">
         <source>Mostrando <x id="from" equiv-text="from"/>–<x id="to" equiv-text="to"/> de <x id="total" equiv-text="total"/> documentos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">278</context>
+          <context context-type="linenumber">281</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.search.error.minLength" datatype="html">
         <source>Ingrese al menos 2 caracteres para buscar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">384</context>
+          <context context-type="linenumber">388</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.search.error.maxLength" datatype="html">
         <source>El texto de búsqueda no puede superar los 100 caracteres.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">390</context>
+          <context context-type="linenumber">394</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.editNotFound" datatype="html">
         <source>El documento ya no existe o fue eliminado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">564</context>
+          <context context-type="linenumber">568</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.openEditor.title" datatype="html">
         <source>Error al abrir el editor</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">570</context>
+          <context context-type="linenumber">574</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.error.openEditor.description" datatype="html">
         <source>No fue posible cargar los datos del documento. Intente nuevamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">571</context>
+          <context context-type="linenumber">575</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.delete.toast.title" datatype="html">
         <source>Documento eliminado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">593</context>
+          <context context-type="linenumber">597</context>
         </context-group>
       </trans-unit>
       <trans-unit id="pagination.pageAriaLabel" datatype="html">
         <source>Página <x id="page" equiv-text="page"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">649</context>
+          <context context-type="linenumber">653</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.search" datatype="html">
         <source>Búsqueda</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">688</context>
+          <context context-type="linenumber">692</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.area" datatype="html">
         <source>Área</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">703</context>
+          <context context-type="linenumber">714</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.from" datatype="html">
         <source>Desde</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">710</context>
+          <context context-type="linenumber">721</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.chips.to" datatype="html">
         <source>Hasta</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.ts</context>
-          <context context-type="linenumber">717</context>
+          <context context-type="linenumber">728</context>
         </context-group>
       </trans-unit>
       <trans-unit id="notFound.title" datatype="html">
@@ -3299,50 +3467,64 @@
           <context context-type="linenumber">58</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="users.toggle.approverDeactivate" datatype="html">
+        <source>Dejará de contar como aprobador activo de documentos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.toggle.approverActivate" datatype="html">
+        <source>Conserva el permiso para aprobar documentos y vuelve a contar como aprobador activo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
+          <context context-type="linenumber">66</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="users.toggle.errorSelf" datatype="html">
         <source>No puede desactivar su propia cuenta.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
-          <context context-type="linenumber">99</context>
+          <context context-type="linenumber">107</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.error.unexpected" datatype="html">
         <source>Ocurrió un error inesperado. Por favor, inténtelo de nuevo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">112</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">253</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.fullName" datatype="html">
         <source>Nombre completo</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">23,24</context>
+          <context context-type="linenumber">25,26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.fullName.placeholder" datatype="html">
         <source>Nombre y apellidos</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">38,39</context>
+          <context context-type="linenumber">40,41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.email" datatype="html">
         <source>Correo electrónico</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">52,53</context>
+          <context context-type="linenumber">54,55</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.role" datatype="html">
         <source>Rol</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">77,78</context>
+          <context context-type="linenumber">81,82</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.html</context>
@@ -3353,56 +3535,84 @@
         <source>No puede cambiar su propio rol</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">83,84</context>
+          <context context-type="linenumber">87,88</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.role.placeholder" datatype="html">
         <source> Seleccione un rol </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">96,98</context>
+          <context context-type="linenumber">100,102</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.password" datatype="html">
         <source>Contraseña</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">109,110</context>
+          <context context-type="linenumber">113,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.password.keepHint" datatype="html">
         <source>Déjelo en blanco para mantener la contraseña actual.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">145,148</context>
+          <context context-type="linenumber">149,152</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.password.rulesHint" datatype="html">
         <source>Mínimo 12 caracteres, con una mayúscula, una minúscula, un número y un símbolo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">149,151</context>
+          <context context-type="linenumber">153,155</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.confirmPassword" datatype="html">
         <source>Confirmar contraseña</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
-          <context context-type="linenumber">157,158</context>
+          <context context-type="linenumber">161,162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.section" datatype="html">
+        <source>Aprobación de documentos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">208,210</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.label" datatype="html">
+        <source>Puede aprobar documentos</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">220,222</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.revokeTitle" datatype="html">
+        <source>Se retirará el permiso de aprobación.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">234,235</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.revokeBody" datatype="html">
+        <source>Al cambiar el rol a Lector, <x id="INTERPOLATION" equiv-text="{{ data.user?.fullName }}"/> dejará de poder aprobar documentos cuando guarde los cambios.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
+          <context context-type="linenumber">238,239</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.titleEdit" datatype="html">
         <source>Editar usuario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.titleCreate" datatype="html">
         <source>Nuevo usuario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">84</context>
+          <context context-type="linenumber">96</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.html</context>
@@ -3417,56 +3627,91 @@
         <source>Crear usuario</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">89</context>
+          <context context-type="linenumber">101</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.confirmPassword.show" datatype="html">
         <source>Mostrar confirmación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">104</context>
+          <context context-type="linenumber">116</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.confirmPassword.hide" datatype="html">
         <source>Ocultar confirmación</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">105</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintSelf" datatype="html">
+        <source>No puede cambiar su propio permiso de aprobación.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintAdmin" datatype="html">
+        <source>El rol Administrador no incluye este permiso: márquelo solo si esta persona debe aprobar.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">165</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintEditor" datatype="html">
+        <source>Podrá revisar y aprobar los documentos enviados a aprobación.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">168</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.form.approval.hintReader" datatype="html">
+        <source>Los lectores no pueden aprobar documentos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.toast.updated.title" datatype="html">
         <source>Usuario actualizado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">179</context>
+          <context context-type="linenumber">243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.toast.updated.approvalRevoked" datatype="html">
+        <source>Se retiró el permiso para aprobar documentos.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.toast.created.title" datatype="html">
         <source>Usuario creado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">205</context>
+          <context context-type="linenumber">273</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.toast.created.description" datatype="html">
         <source>Ya puede iniciar sesión con sus credenciales.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.error.emailConflict" datatype="html">
         <source>Ya existe un usuario registrado con este correo electrónico.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">239</context>
+          <context context-type="linenumber">350</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.error.emailTaken" datatype="html">
         <source>Este correo ya está registrado.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
-          <context context-type="linenumber">242</context>
+          <context context-type="linenumber">353</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.form.password.minLength" datatype="html">
@@ -3572,6 +3817,24 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form.messages.ts</context>
           <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.list.approverInactive" datatype="html">
+        <source>Inactivo: no cuenta como aprobador activo</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">14,15</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">22,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="users.list.approverBadge" datatype="html">
+        <source>Aprobador</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/users/user-list/components/approver-badge.component.ts</context>
+          <context context-type="linenumber">19,20</context>
         </context-group>
       </trans-unit>
       <trans-unit id="users.row.editAriaLabel" datatype="html">
@@ -3680,7 +3943,7 @@
         <source>Nunca</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-list/user-list.component.html</context>
-          <context context-type="linenumber">115,117</context>
+          <context context-type="linenumber">119,121</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sortTrigger.ariaLabel" datatype="html">

@@ -36,6 +36,7 @@ import {
   hasAnyFilter,
 } from './document-filters.model';
 import { FilterOptionsResponse } from '@core/models/filter-options.model';
+import { WORKFLOW_STATUS_LABELS } from '@core/models/workflow-status.model';
 import {
   canDeleteDocument,
   canEditDocument,
@@ -83,6 +84,7 @@ import { ButtonComponent } from '@shared/components/button/button.component';
 import { IconButtonComponent } from '@shared/components/icon-button/icon-button.component';
 import { SortTriggerComponent } from '@shared/components/sort-trigger/sort-trigger.component';
 import { SensitivityBadgeComponent } from '@shared/sensitivity/sensitivity-badge.component';
+import { WorkflowStatusBadgeComponent } from '@shared/workflow/workflow-status-badge.component';
 import { DatePipe, formatDate } from '@angular/common';
 import { BREAKPOINT_MD } from '@shared/ui/breakpoints';
 import { DIALOG_LG, DIALOG_MD, DIALOG_XL } from '@shared/ui/dialog-sizes';
@@ -166,6 +168,7 @@ const PAGE_SIZE = 10;
     IconButtonComponent,
     SortTriggerComponent,
     SensitivityBadgeComponent,
+    WorkflowStatusBadgeComponent,
     RouterLink,
   ],
   templateUrl: './document-list.component.html',
@@ -336,6 +339,7 @@ export class DocumentListComponent implements OnInit {
         sortDir: opt.sortDir,
         q: this.appliedSearchTerm() ?? undefined,
         categoryId: filters.categoryId ?? undefined,
+        workflowStatus: filters.workflowStatus ?? undefined,
         responsibleArea: filters.responsibleArea ?? undefined,
         dateFrom: filters.dateFrom ?? undefined,
         dateTo: filters.dateTo ?? undefined,
@@ -695,6 +699,13 @@ export class DocumentListComponent implements OnInit {
         key: 'categoryId',
         label: $localize`:@@document.field.category:Categoría`,
         value: meta?.categoryName ?? `#${filters.categoryId}`,
+      });
+    }
+    if (filters.workflowStatus !== null) {
+      chips.push({
+        key: 'workflowStatus',
+        label: $localize`:@@document.field.workflowStatus:Estado del flujo`,
+        value: WORKFLOW_STATUS_LABELS[filters.workflowStatus],
       });
     }
     if (filters.responsibleArea) {

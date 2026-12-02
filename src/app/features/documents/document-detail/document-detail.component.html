@@ -1,9 +1,6 @@
 <!-- Cabecera de página -->
-<app-page-header
-  kicker="Documentos"
-  i18n-kicker="@@layout.nav.documents"
-  [title]="metadata()?.title ?? loadingTitle"
->
+<app-page-header kicker="Documentos" i18n-kicker="@@layout.nav.documents" [title]="headerTitle()">
+  <app-workflow-status-badge titleAddon [status]="metadata()?.workflowStatus" />
   <div actions class="header-actions">
     <app-button class="header-actions-buttons" variant="secondary" link="/documents">
       <span i18n="@@common.back">Volver</span>
@@ -51,6 +48,23 @@
     <div actions>
       <app-button variant="secondary" link="/documents">
         <span i18n="@@common.back">Volver</span>
+      </app-button>
+    </div>
+  </app-empty-state>
+
+  <!-- Estado: sin permiso para ver el documento (HU-42) -->
+} @else if (errorKind() === 'forbidden') {
+  <app-empty-state
+    variant="empty"
+    icon="lock"
+    title="Acceso denegado"
+    i18n-title="@@documents.detail.forbidden.title"
+    description="No tiene permisos para acceder a este documento."
+    i18n-description="@@documents.access.forbidden"
+  >
+    <div actions>
+      <app-button variant="secondary" link="/documents">
+        <span i18n="@@documents.detail.backToDocuments">Volver a documentos</span>
       </app-button>
     </div>
   </app-empty-state>

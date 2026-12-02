@@ -7,7 +7,7 @@ import { NotificationService } from './notification.service';
 
 describe('DocumentDownloadService', () => {
   const doc: DownloadableDocument = { id: 7, title: 'Acta 1', fileFormat: 'PDF' };
-  const notifications = { success: vi.fn(), httpError: vi.fn() };
+  const notifications = { success: vi.fn(), error: vi.fn(), httpError: vi.fn() };
   let response$: Subject<HttpResponse<Blob>>;
   let documents: { download: ReturnType<typeof vi.fn> };
   let service: DocumentDownloadService;
@@ -18,6 +18,7 @@ describe('DocumentDownloadService', () => {
 
   beforeEach(() => {
     notifications.success.mockReset();
+    notifications.error.mockReset();
     notifications.httpError.mockReset();
     response$ = new Subject();
     documents = { download: vi.fn(() => response$) };
@@ -93,6 +94,21 @@ describe('DocumentDownloadService', () => {
       'No se pudo descargar el documento',
       'El archivo no está disponible. Contacte al administrador.',
     );
+    expect(service.isDownloading(7)).toBe(false);
+  });
+
+  it('con 403 avisa con el texto de permisos del cliente, sin leer el cuerpo (HU-42)', () => {
+    service.download(doc);
+    const body = new Blob([JSON.stringify({ message: 'Mensaje del servidor' })], {
+      type: 'application/json',
+    });
+    response$.error(new HttpErrorResponse({ status: 403, error: body }));
+
+    expect(notifications.error).toHaveBeenCalledWith(
+      'No se pudo descargar el documento',
+      'No tiene permisos para acceder a este documento.',
+    );
+    expect(notifications.httpError).not.toHaveBeenCalled();
     expect(service.isDownloading(7)).toBe(false);
   });
 });

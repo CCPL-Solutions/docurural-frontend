@@ -9,7 +9,10 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         @if (kicker()) {
           <p class="page-header__kicker">{{ kicker() }}</p>
         }
-        <h1 class="page-header__title">{{ title() }}</h1>
+        <div class="page-header__title-row">
+          <h1 class="page-header__title">{{ title() }}</h1>
+          <ng-content select="[titleAddon]" />
+        </div>
         @if (subtitle()) {
           <p class="page-header__subtitle">{{ subtitle() }}</p>
         }

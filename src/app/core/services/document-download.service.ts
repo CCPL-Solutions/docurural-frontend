@@ -56,6 +56,15 @@ export class DocumentDownloadService {
           this.notifications.success($localize`:@@download.started:Descarga iniciada`, filename);
         },
         error: (err: HttpErrorResponse) => {
+          // 403 (sensibilidad o estado del flujo, HU-42): texto traducido del cliente, no el del
+          // servidor, que solo está en español.
+          if (err.status === HttpStatusCode.Forbidden) {
+            this.notifications.error(
+              DOWNLOAD_ERROR_TITLE,
+              $localize`:@@documents.access.forbidden:No tiene permisos para acceder a este documento.`,
+            );
+            return;
+          }
           const fallback =
             err.status === HttpStatusCode.NotFound
               ? $localize`:@@download.error.notFound:El archivo no está disponible. Contacte al administrador.`

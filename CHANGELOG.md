@@ -7,6 +7,58 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
+### Added
+
+- Añadido el **permiso para aprobar documentos** (HU-32): la casilla "Puede aprobar documentos" en
+  los formularios de crear y editar usuario, con una ayuda según el rol. Se bloquea para los
+  lectores y en la autoedición (el formulario no envía el propio permiso). Al cambiar a Lector a un
+  aprobador, avisa antes de guardar, recupera el valor si se vuelve a otro rol y confirma la
+  retirada en el toast.
+- Añadida la etiqueta "Aprobador" en el listado de usuarios (tabla y tarjetas), atenuada y
+  explicada para lectores de pantalla si el usuario está inactivo.
+- Añadida una nota sobre la aprobación en la confirmación de activar y desactivar a un aprobador.
+- Añadida la variante `accent` de `<app-badge>` y la utilidad global `.visually-hidden`
+  (`src/styles/_a11y.scss`).
+- Añadida la **configuración de aprobación por categoría** (HU-31): el interruptor "Requiere
+  aprobación" (Sí/No) en los formularios de crear y editar categoría, en No por defecto. Al
+  activarlo con menos de dos aprobadores activos, una advertencia no bloqueante bajo el
+  interruptor. Tras guardar una edición que cambia el valor, un toast informativo con el alcance
+  del cambio, detrás del toast de éxito.
+- Añadida la columna "Requiere aprobación" en el listado de categorías (Sí/No) y la etiqueta
+  "Aprobación: Sí/No" en las tarjetas, atenuadas en las categorías inactivas.
+- Añadida la opción `queue` de `NotificationService`: el toast espera a que se cierre el visible
+  en lugar de reemplazarlo; un toast posterior sin la opción lo descarta.
+- Añadida la función `isActiveApprover` en `core/auth/permissions.ts` y el estilo `.app-switch`
+  para `mat-slide-toggle` con los tokens del sistema de diseño.
+- Añadida la **visibilidad de documentos según el estado del flujo** (HU-42): la insignia de estado
+  (Borrador, En revisión, Aprobado, Archivado; nada para los documentos sin flujo) junto al título
+  en el listado y la búsqueda, en la fila de datos de las tarjetas y en la cabecera de la ficha.
+- Añadido el filtro "Estado del flujo" en el panel de filtros avanzados (segundo campo, también en
+  móvil), con las opciones que permite el servidor según el usuario ("Sin aprobación" para los
+  documentos sin flujo), su etiqueta de filtro activo y el parámetro `workflowStatus` del listado.
+- Añadida la pantalla de acceso denegado en la ficha del documento cuando el servidor responde 403
+  al cargarla o al cargar su vista previa, y el aviso "No tiene permisos para acceder a este
+  documento." al descargar un documento sin permiso.
+- Añadido el componente compartido `app-workflow-status-badge` y el contenido proyectado
+  `[titleAddon]` de `app-page-header`.
+
+### Changed
+
+- El panel de filtros avanzados reparte sus campos en dos filas de 3 cuando tiene 5 o más (con el
+  filtro de estado del flujo), para que los desplegables no corten su texto.
+- Un 400 sin errores de campo al guardar un usuario muestra el mensaje del backend en lugar del
+  genérico.
+- El formulario de usuario usa la estructura de diálogo con scroll (`.dialog-form` y
+  `.dialog-fields`): en móvil los campos se desplazan y los botones quedan siempre visibles.
+
+### Fixed
+
+- La altura máxima de los diálogos (`.dialog-container`) usa `dvh`, con `vh` como alternativa: en
+  los navegadores móviles, `vh` incluía las barras del navegador y el pie del diálogo quedaba
+  tapado.
+
 ## [1.0.1] - 2026-09-23
 
 ### Added

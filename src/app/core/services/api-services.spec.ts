@@ -38,6 +38,7 @@ describe('servicios de la API', () => {
         name: 'Actas',
         description: null,
         defaultSensitivityLevel: 'INTERNAL' as const,
+        requiresApproval: false,
       };
       service.create(payload).subscribe();
       service.update(7, payload).subscribe();
@@ -70,6 +71,15 @@ describe('servicios de la API', () => {
       const req = http.expectOne((r) => r.url === `${API}/documents`);
       expect(req.request.params.keys().sort()).toEqual(['page', 'size', 'sortBy', 'sortDir']);
       expect(req.request.params.get('page')).toBe('2');
+    });
+
+    it('list envía el estado del flujo solo si se filtra por él (HU-42)', () => {
+      const base = { page: 1, size: 10, sortBy: 'createdAt' as const, sortDir: 'desc' as const };
+      service.list({ ...base, workflowStatus: 'IN_REVIEW' }).subscribe();
+      service.list({ ...base, workflowStatus: undefined }).subscribe();
+      const [withStatus, withoutStatus] = http.match((r) => r.url === `${API}/documents`);
+      expect(withStatus.request.params.get('workflowStatus')).toBe('IN_REVIEW');
+      expect(withoutStatus.request.params.has('workflowStatus')).toBe(false);
     });
 
     it('list recorta la búsqueda y el área, e incluye los filtros con valor', () => {
@@ -166,6 +176,7 @@ describe('servicios de la API', () => {
           password: 'x',
           confirmPassword: 'x',
           role: 'READER',
+          canApprove: false,
         })
         .subscribe();
       service.update(3, { fullName: 'Ana', email: 'a@b.co', role: 'EDITOR' }).subscribe();
