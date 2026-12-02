@@ -7,6 +7,8 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-11-30
+
 ### Added
 
 - Añadido el **permiso para aprobar documentos** (HU-32): la casilla "Puede aprobar documentos" en
