@@ -41,6 +41,7 @@ import {
   canDeleteDocument,
   canEditDocument,
   canSeeUploadedByFilter,
+  canSubmitForReview,
   canUploadDocument,
 } from '@core/auth/permissions';
 import { DATE_FORMAT, DATE_TIME_FORMAT } from '@shared/utils/date-formats';
@@ -62,6 +63,12 @@ import {
   EditDocumentMetadataDialogData,
   EditDocumentMetadataDialogResult,
 } from '../dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component';
+import {
+  SubmitForReviewDialogComponent,
+  SubmitForReviewDialogData,
+  SubmitForReviewDialogResult,
+} from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
+import { sendToReviewAriaLabel } from '../dialogs/submit-for-review-dialog/submit-for-review-labels';
 import {
   DeleteDocumentDialogComponent,
   DeleteDocumentDialogData,
@@ -597,7 +604,37 @@ export class DocumentListComponent implements OnInit {
           $localize`:@@documents.delete.toast.title:Documento eliminado`,
           result.message,
         );
-        this.reloadAfterDelete();
+        this.reloadAfterRemoval();
+      });
+  }
+
+  /**
+   * Envío a revisión (HU-35). Con cualquier resultado (enviado o conflicto) se recarga el listado
+   * conservando página, búsqueda y filtros; el diálogo ya mostró el aviso.
+   */
+  protected onSendToReview(doc: Document): void {
+    const ref = this.dialog.open<
+      SubmitForReviewDialogComponent,
+      SubmitForReviewDialogData,
+      SubmitForReviewDialogResult
+    >(SubmitForReviewDialogComponent, {
+      ...DIALOG_MD,
+      data: {
+        document: {
+          id: doc.id,
+          title: doc.title,
+          fileFormat: doc.fileFormat,
+          fileSizeBytes: doc.fileSizeBytes,
+          uploadedByName: doc.uploadedBy,
+        },
+      },
+    });
+
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result) this.reloadAfterSubmit();
       });
   }
 
@@ -649,6 +686,17 @@ export class DocumentListComponent implements OnInit {
     return canEditDocument(this.role(), this.currentUser()?.id, doc.uploadedById);
   }
 
+  protected canSubmit(doc: Document): boolean {
+    return canSubmitForReview(
+      this.role(),
+      this.currentUser()?.id,
+      doc.uploadedById,
+      doc.workflowStatus,
+    );
+  }
+
+  protected readonly sendToReviewAriaLabel = sendToReviewAriaLabel;
+
   protected pageAriaLabel(page: number): string {
     return $localize`:@@pagination.pageAriaLabel:Página ${page}:page:`;
   }
@@ -661,7 +709,21 @@ export class DocumentListComponent implements OnInit {
     return SORT_OPTIONS.find((o) => o.value === this.selectedSort()) ?? SORT_OPTIONS[0];
   }
 
-  private reloadAfterDelete(): void {
+  /**
+   * Tras un envío, el documento pasa a En revisión. Si el filtro de estado aplicado lo excluye
+   * (p. ej. Borrador), sale del resultado como tras eliminarlo (HU-35, research R8).
+   */
+  private reloadAfterSubmit(): void {
+    const status = this.appliedFilters().workflowStatus;
+    if (status !== null && status !== 'IN_REVIEW') {
+      this.reloadAfterRemoval();
+    } else {
+      this.loadDocuments();
+    }
+  }
+
+  /** Recarga tras quitar un documento del resultado: si era el único de la página, retrocede. */
+  private reloadAfterRemoval(): void {
     const isLastItemOnPage = this.documents().length === 1;
     if (isLastItemOnPage && this.currentPage() > 1) {
       this.currentPage.update((page) => page - 1);

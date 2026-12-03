@@ -8,6 +8,13 @@ import { WorkflowStatus } from '@core/models/workflow-status.model';
 import { AuthService } from '@core/services/auth.service';
 import { DocumentsService } from '@core/services/documents.service';
 import { NotificationService } from '@core/services/notification.service';
+import { MatDialog } from '@angular/material/dialog';
+import { Role } from '@core/models/role.model';
+import { DIALOG_MD } from '@shared/ui/dialog-sizes';
+import {
+  SubmitForReviewDialogComponent,
+  SubmitForReviewDialogResult,
+} from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
 import { DocumentDetailComponent } from './document-detail.component';
 
 const user = { id: 1, fullName: 'Ana Pérez', email: 'a@b.co', role: 'ADMIN' as const };
@@ -112,5 +119,210 @@ describe('DocumentDetailComponent (HU-42)', () => {
     const el = await render(() => of(detail('NOT_REQUIRED')));
     expect(el.querySelector('app-page-header .workflow-badge')).toBeNull();
     expect(heading(el)).toBe('Acta de consejo');
+  });
+});
+
+describe('DocumentDetailComponent: envío a revisión (HU-35)', () => {
+  const originalCreate = URL.createObjectURL;
+  const originalRevoke = URL.revokeObjectURL;
+  const submitted: SubmitForReviewDialogResult = {
+    kind: 'submitted',
+    response: {
+      id: 5,
+      workflowStatus: 'IN_REVIEW',
+      cycleNumber: 1,
+      submittedAt: '2026-11-29T10:15:30',
+      message: 'Documento enviado a revisión',
+    },
+  };
+
+  let getById: ReturnType<typeof vi.fn>;
+  let getViewBlob: ReturnType<typeof vi.fn>;
+  let open: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:preview');
+    URL.revokeObjectURL = vi.fn();
+    getViewBlob = vi.fn(() => of(new Blob(['x'])));
+    open = vi.fn(() => ({ afterClosed: () => of(undefined) }));
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreate;
+    URL.revokeObjectURL = originalRevoke;
+  });
+
+  async function render(
+    doc: DocumentDetailResponse,
+    currentUser: { id: number; fullName: string; role: Role } = user,
+  ) {
+    getById = vi.fn(() => of(doc));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: DocumentsService, useValue: { getById, getViewBlob } },
+        { provide: AuthService, useValue: { currentUser: signal(currentUser) } },
+        {
+          provide: NotificationService,
+          useValue: { error: vi.fn(), success: vi.fn(), httpError: vi.fn() },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } },
+        },
+      ],
+    });
+    // El componente importa MatDialogModule, cuyo MatDialog tapa al de TestBed: se sustituye en el
+    // inyector del propio componente.
+    TestBed.overrideComponent(DocumentDetailComponent, {
+      add: { providers: [{ provide: MatDialog, useValue: { open } }] },
+    });
+    const fixture = TestBed.createComponent(DocumentDetailComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const headerButtons = () =>
+      Array.from(el.querySelectorAll<HTMLButtonElement>('app-page-header .header-actions button'));
+    const submitButton = () =>
+      headerButtons().find((b) => b.textContent?.includes('Enviar a revisión'));
+    const downloadButton = () => headerButtons().find((b) => b.textContent?.includes('Descargar'));
+    const metaText = () => el.querySelector('.meta-list')?.textContent ?? '';
+    return { fixture, el, submitButton, downloadButton, metaText };
+  }
+
+  const editor = { id: 1, fullName: 'Ana Pérez', role: 'EDITOR' as const };
+  const reader = { id: 1, fullName: 'Ana Pérez', role: 'READER' as const };
+  const withUploader = (doc: DocumentDetailResponse, id: number, fullName = 'Ana Pérez') => ({
+    ...doc,
+    uploadedBy: { id, fullName },
+  });
+
+  describe('acción en la cabecera (US1)', () => {
+    it('ADMIN ve "Enviar a revisión" en un borrador y Descargar pasa a secundario', async () => {
+      const { submitButton, downloadButton } = await render(detail('DRAFT'));
+
+      expect(submitButton()).toBeDefined();
+      expect(submitButton()?.className).toContain('btn--primary');
+      expect(downloadButton()?.className).toContain('btn--secondary');
+    });
+
+    it('sin flujo no hay acción y Descargar sigue siendo primario', async () => {
+      const { submitButton, downloadButton } = await render(detail('NOT_REQUIRED'));
+
+      expect(submitButton()).toBeUndefined();
+      expect(downloadButton()?.className).toContain('btn--primary');
+    });
+
+    it('abre el diálogo con los datos mínimos del documento', async () => {
+      const { fixture, submitButton } = await render(detail('DRAFT'));
+
+      submitButton()!.click();
+      await fixture.whenStable();
+
+      expect(open).toHaveBeenCalledWith(
+        SubmitForReviewDialogComponent,
+        expect.objectContaining({
+          ...DIALOG_MD,
+          data: {
+            document: {
+              id: 5,
+              title: 'Acta de consejo',
+              fileFormat: 'PNG',
+              fileSizeBytes: 100,
+              uploadedByName: 'Ana Pérez',
+            },
+          },
+        }),
+      );
+    });
+
+    it('tras el envío muestra En revisión y la fecha, sin recargar el archivo', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of(submitted) }));
+      const { fixture, el, submitButton, metaText } = await render(detail('DRAFT'));
+
+      submitButton()!.click();
+      await fixture.whenStable();
+
+      expect(el.querySelector('app-workflow-status-badge')?.textContent).toContain('En revisión');
+      expect(metaText()).toContain('Enviado a revisión');
+      expect(metaText()).toContain('29/11/2026');
+      expect(submitButton()).toBeUndefined();
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(getViewBlob).toHaveBeenCalledTimes(1);
+    });
+
+    it('al cancelar no cambia nada', async () => {
+      const { fixture, submitButton } = await render(detail('DRAFT'));
+
+      submitButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(submitButton()).toBeDefined();
+    });
+  });
+
+  describe('fecha de envío en la ficha (US1)', () => {
+    it('En revisión con fecha muestra "Enviado a revisión"', async () => {
+      const { metaText } = await render({
+        ...detail('IN_REVIEW'),
+        submittedAt: '2026-11-29T10:15:30',
+      });
+      expect(metaText()).toContain('Enviado a revisión');
+    });
+
+    it('sin fecha (servidor anterior o null) no muestra el dato', async () => {
+      const { metaText } = await render({ ...detail('IN_REVIEW'), submittedAt: null });
+      expect(metaText()).not.toContain('Enviado a revisión');
+    });
+
+    it('fuera de En revisión no muestra el dato aunque venga informado', async () => {
+      const { metaText } = await render({
+        ...detail('DRAFT'),
+        submittedAt: '2026-11-29T10:15:30',
+      });
+      expect(metaText()).not.toContain('Enviado a revisión');
+    });
+  });
+
+  describe('quién ve la acción (US3)', () => {
+    it('EDITOR autor la ve', async () => {
+      const { submitButton } = await render(detail('DRAFT'), editor);
+      expect(submitButton()).toBeDefined();
+    });
+
+    it('EDITOR no autor no la ve, aunque se llame igual que el autor', async () => {
+      const { submitButton } = await render(withUploader(detail('DRAFT'), 2), editor);
+      expect(submitButton()).toBeUndefined();
+    });
+
+    it('ADMIN no autor la ve', async () => {
+      const { submitButton } = await render(withUploader(detail('DRAFT'), 2, 'Otro'));
+      expect(submitButton()).toBeDefined();
+    });
+
+    it('READER no la ve', async () => {
+      const { submitButton } = await render(detail('DRAFT'), reader);
+      expect(submitButton()).toBeUndefined();
+    });
+
+    it.each(['IN_REVIEW', 'APPROVED', 'ARCHIVED'] as const)('ADMIN no la ve en %s', async (s) => {
+      const { submitButton } = await render(detail(s));
+      expect(submitButton()).toBeUndefined();
+    });
+  });
+
+  describe('conflicto (US4)', () => {
+    it('si el documento ya no está en borrador recarga la ficha con su estado real', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of({ kind: 'conflict' }) }));
+      const { fixture, el, submitButton } = await render(detail('DRAFT'));
+      getById.mockReturnValue(of(detail('IN_REVIEW')));
+
+      submitButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(2);
+      expect(el.querySelector('app-workflow-status-badge')?.textContent).toContain('En revisión');
+      expect(submitButton()).toBeUndefined();
+    });
   });
 });

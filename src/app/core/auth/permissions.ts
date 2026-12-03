@@ -1,5 +1,6 @@
 import { Role } from '@core/models/role.model';
 import { User } from '@core/models/user.model';
+import { WorkflowStatus } from '@core/models/workflow-status.model';
 
 // Único punto donde se decide qué puede hacer cada rol. Las comparaciones con 'ADMIN' o 'EDITOR'
 // fuera de este archivo están prohibidas (D33).
@@ -26,6 +27,19 @@ export function canEditDocument(
   return (
     isAdmin(role) || (isEditor(role) && currentUserId != null && uploadedById === currentUserId)
   );
+}
+
+/**
+ * Solo el autor (ADMIN o EDITOR) o cualquier ADMIN envía a revisión, y solo en Borrador (HU-35).
+ * Compara ids (D34).
+ */
+export function canSubmitForReview(
+  role: Role,
+  currentUserId: number | null | undefined,
+  uploadedById: number,
+  workflowStatus: WorkflowStatus,
+): boolean {
+  return workflowStatus === 'DRAFT' && canEditDocument(role, currentUserId, uploadedById);
 }
 
 export function canDeleteDocument(role: Role): boolean {

@@ -154,6 +154,14 @@ describe('servicios de la API', () => {
       });
       expect(headers).toBe('attachment; filename="a.pdf"');
     });
+
+    it('submitForReview hace POST a /documents/{id}/submit con la nota (HU-35)', () => {
+      service.submitForReview(5, { note: 'Revisar' }).subscribe();
+
+      const req = http.expectOne(`${API}/documents/5/submit`);
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual({ note: 'Revisar' });
+    });
   });
 
   describe('UsersService', () => {

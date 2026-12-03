@@ -20,10 +20,10 @@ const doc: Document = {
 };
 
 describe('DocumentRowActionsComponent', () => {
-  async function render(role: Role, currentUserId: number | null) {
+  async function render(role: Role, currentUserId: number | null, document: Document = doc) {
     TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(DocumentRowActionsComponent);
-    fixture.componentRef.setInput('doc', doc);
+    fixture.componentRef.setInput('doc', document);
     fixture.componentRef.setInput('role', role);
     fixture.componentRef.setInput('currentUserId', currentUserId);
     await fixture.whenStable();
@@ -48,5 +48,51 @@ describe('DocumentRowActionsComponent', () => {
     const host = await render('EDITOR', 1);
 
     expect(host.querySelector('[aria-label="Editar documento"]')).toBeNull();
+  });
+
+  describe('Enviar a revisión (HU-35)', () => {
+    const draft: Document = { ...doc, workflowStatus: 'DRAFT' };
+    const label = '[aria-label="Enviar a revisión: Acta 7"]';
+
+    it('ADMIN lo ve en un borrador, después de Descargar, y emite el documento', async () => {
+      TestBed.configureTestingModule({ providers: [provideRouter([])] });
+      const fixture = TestBed.createComponent(DocumentRowActionsComponent);
+      fixture.componentRef.setInput('doc', draft);
+      fixture.componentRef.setInput('role', 'ADMIN');
+      fixture.componentRef.setInput('currentUserId', 1);
+      const emitted: Document[] = [];
+      fixture.componentInstance.sendToReview.subscribe((d) => emitted.push(d));
+      await fixture.whenStable();
+      const host = fixture.nativeElement as HTMLElement;
+
+      const buttons = Array.from(host.querySelectorAll('[aria-label]')).map((b) =>
+        b.getAttribute('aria-label'),
+      );
+      const downloadIndex = buttons.findIndex((l) => l?.startsWith('Descargar'));
+      expect(buttons[downloadIndex + 1]).toBe('Enviar a revisión: Acta 7');
+
+      host.querySelector<HTMLButtonElement>(label)!.click();
+      expect(emitted).toEqual([draft]);
+    });
+
+    it.each(['NOT_REQUIRED', 'IN_REVIEW'] as const)('no aparece en %s', async (status) => {
+      const host = await render('ADMIN', 1, { ...doc, workflowStatus: status });
+      expect(host.querySelector(label)).toBeNull();
+    });
+
+    it('un EDITOR lo ve en su propio borrador (ids iguales)', async () => {
+      const host = await render('EDITOR', 2, draft);
+      expect(host.querySelector(label)).not.toBeNull();
+    });
+
+    it('un EDITOR no lo ve en un borrador ajeno, aunque tenga el mismo nombre', async () => {
+      const host = await render('EDITOR', 1, draft);
+      expect(host.querySelector(label)).toBeNull();
+    });
+
+    it('un READER no lo ve', async () => {
+      const host = await render('READER', 2, draft);
+      expect(host.querySelector(label)).toBeNull();
+    });
   });
 });

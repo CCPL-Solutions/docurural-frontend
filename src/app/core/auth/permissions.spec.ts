@@ -3,6 +3,7 @@ import {
   canHoldApprovalPermission,
   canEditDocument,
   canSeeUploadedByFilter,
+  canSubmitForReview,
   canUploadDocument,
   isActiveApprover,
   isAdmin,
@@ -60,6 +61,28 @@ describe('permissions', () => {
 
     it('no permite a READER editar', () => {
       expect(canEditDocument('READER', 1, 1)).toBe(false);
+    });
+  });
+
+  describe('canSubmitForReview (HU-35)', () => {
+    it('ADMIN envía cualquier borrador; EDITOR solo los suyos', () => {
+      expect(canSubmitForReview('ADMIN', 1, 2, 'DRAFT')).toBe(true);
+      expect(canSubmitForReview('EDITOR', 3, 3, 'DRAFT')).toBe(true);
+      expect(canSubmitForReview('EDITOR', 3, 4, 'DRAFT')).toBe(false);
+    });
+
+    it('READER nunca envía, aunque sea el autor', () => {
+      expect(canSubmitForReview('READER', 3, 3, 'DRAFT')).toBe(false);
+    });
+
+    it('solo los documentos en Borrador se envían', () => {
+      for (const status of ['NOT_REQUIRED', 'IN_REVIEW', 'APPROVED', 'ARCHIVED'] as const) {
+        expect(canSubmitForReview('ADMIN', 1, 1, status)).toBe(false);
+      }
+    });
+
+    it('sin usuario un EDITOR no envía', () => {
+      expect(canSubmitForReview('EDITOR', null, 3, 'DRAFT')).toBe(false);
     });
   });
 

@@ -17,6 +17,7 @@ import {
   UpdateDocumentMetadataResponse,
 } from '../models/update-document.model';
 import { FilterOptionsResponse } from '../models/filter-options.model';
+import { SubmitDocumentRequest, SubmitDocumentResponse } from '../models/submit-document.model';
 
 @Injectable({ providedIn: 'root' })
 export class DocumentsService {
@@ -97,5 +98,13 @@ export class DocumentsService {
 
   deleteLogical(id: number): Observable<DeleteDocumentResponse> {
     return this.http.delete<DeleteDocumentResponse>(`${environment.apiBaseUrl}/documents/${id}`);
+  }
+
+  /** Envía un documento en Borrador a revisión (HU-35). */
+  submitForReview(id: number, body: SubmitDocumentRequest): Observable<SubmitDocumentResponse> {
+    return this.http.post<SubmitDocumentResponse>(
+      `${environment.apiBaseUrl}/documents/${id}/submit`,
+      body,
+    );
   }
 }

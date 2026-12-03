@@ -24,7 +24,8 @@ import { NotificationService } from '@core/services/notification.service';
 import { DocumentDetailResponse, isPreviewableFormat } from '@core/models/document-detail.model';
 import { DOCUMENT_FORMAT_LABELS } from '@core/models/document-format.model';
 import { formatFileSize } from '@shared/utils/file-size';
-import { canEditDocument } from '@core/auth/permissions';
+import { canEditDocument, canSubmitForReview } from '@core/auth/permissions';
+import { ButtonVariant } from '@shared/components/button/button.component';
 import { DATE_FORMAT, DATE_TIME_FORMAT } from '@shared/utils/date-formats';
 import { userInitials } from '@shared/utils/user-initials';
 import {
@@ -32,6 +33,11 @@ import {
   EditDocumentMetadataDialogData,
   EditDocumentMetadataDialogResult,
 } from '../dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component';
+import {
+  SubmitForReviewDialogComponent,
+  SubmitForReviewDialogData,
+  SubmitForReviewDialogResult,
+} from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
@@ -41,7 +47,7 @@ import { CategoryPillComponent } from '@shared/components/category-pill/category
 import { SensitivityBadgeComponent } from '@shared/sensitivity/sensitivity-badge.component';
 import { WorkflowStatusBadgeComponent } from '@shared/workflow/workflow-status-badge.component';
 import { DatePipe } from '@angular/common';
-import { DIALOG_LG } from '@shared/ui/dialog-sizes';
+import { DIALOG_LG, DIALOG_MD } from '@shared/ui/dialog-sizes';
 
 type ErrorKind = 'not-found' | 'forbidden' | 'file-missing' | 'network';
 
@@ -134,6 +140,25 @@ export class DocumentDetailComponent implements OnInit {
     return canEditDocument(user.role, user.id, meta.uploadedBy.id);
   });
 
+  /** El autor (ADMIN o EDITOR) o un ADMIN envían el borrador a revisión (HU-35). */
+  protected readonly canSubmit = computed(() => {
+    const meta = this.metadata();
+    const user = this.auth.currentUser();
+    if (!meta || !user) return false;
+    return canSubmitForReview(user.role, user.id, meta.uploadedBy.id, meta.workflowStatus);
+  });
+
+  /** Mientras se ofrece el envío, es la acción principal y Descargar pasa a secundario. */
+  protected readonly downloadVariant = computed<ButtonVariant>(() =>
+    this.canSubmit() ? 'secondary' : 'primary',
+  );
+
+  /** Fecha del envío del ciclo en curso; solo En revisión y si el servidor la informa (FR-006). */
+  protected readonly submittedAt = computed(() => {
+    const meta = this.metadata();
+    return meta?.workflowStatus === 'IN_REVIEW' ? (meta.submittedAt ?? null) : null;
+  });
+
   protected readonly formatFileSize = formatFileSize;
   protected readonly userInitials = userInitials;
   protected readonly dateFormat = DATE_FORMAT;
@@ -192,6 +217,43 @@ export class DocumentDetailComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result?.kind === 'updated') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras el envío, la ficha toma el estado y la fecha de la respuesta sin volver a pedir el archivo
+   * (el visor no parpadea). Ante el conflicto se recarga entera: el documento pudo cambiar de
+   * estado, dejar de ser visible o eliminarse (HU-35, research R6).
+   */
+  protected onSendToReview(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      SubmitForReviewDialogComponent,
+      SubmitForReviewDialogData,
+      SubmitForReviewDialogResult
+    >(SubmitForReviewDialogComponent, {
+      ...DIALOG_MD,
+      data: {
+        document: {
+          id: meta.id,
+          title: meta.title,
+          fileFormat: meta.fileFormat,
+          fileSizeBytes: meta.fileSizeBytes,
+          uploadedByName: meta.uploadedBy.fullName,
+        },
+      },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'submitted') {
+          const { workflowStatus, submittedAt } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, submittedAt });
+        } else if (result?.kind === 'conflict') {
           this.load$.next(this.docId);
         }
       });

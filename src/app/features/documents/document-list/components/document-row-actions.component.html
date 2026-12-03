@@ -1,0 +1,56 @@
+<div class="row-actions">
+  <app-icon-button
+    tooltip="Ver documento"
+    i18n-tooltip="@@documents.row.view"
+    ariaLabel="Ver documento"
+    i18n-ariaLabel="@@documents.row.view"
+    [link]="['/documents', doc().id]"
+  >
+    <mat-icon>visibility</mat-icon>
+  </app-icon-button>
+  <app-icon-button
+    [tooltip]="downloadTooltip(downloading())"
+    [ariaLabel]="downloadAriaLabel(doc().title, downloading())"
+    [disabled]="downloading()"
+    (click)="download.emit(doc())"
+  >
+    @if (downloading()) {
+      <mat-progress-spinner diameter="18" mode="indeterminate" />
+    } @else {
+      <mat-icon>download</mat-icon>
+    }
+  </app-icon-button>
+  @if (canSubmit()) {
+    <app-icon-button
+      tooltip="Enviar a revisión"
+      i18n-tooltip="@@documents.submit.action"
+      [ariaLabel]="sendToReviewAriaLabel()"
+      (click)="sendToReview.emit(doc())"
+    >
+      <mat-icon>send</mat-icon>
+    </app-icon-button>
+  }
+  @if (canEdit()) {
+    <app-icon-button
+      tooltip="Editar"
+      i18n-tooltip="@@common.edit"
+      ariaLabel="Editar documento"
+      i18n-ariaLabel="@@documents.row.editAriaLabel"
+      (click)="edit.emit(doc())"
+    >
+      <mat-icon>edit</mat-icon>
+    </app-icon-button>
+  }
+  @if (canDelete()) {
+    <app-icon-button
+      variant="danger"
+      tooltip="Eliminar"
+      i18n-tooltip="@@common.delete"
+      ariaLabel="Eliminar documento"
+      i18n-ariaLabel="@@documents.row.deleteAriaLabel"
+      (click)="delete.emit(doc())"
+    >
+      <mat-icon>delete_outline</mat-icon>
+    </app-icon-button>
+  }
+</div>
