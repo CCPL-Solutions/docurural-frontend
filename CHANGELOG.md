@@ -28,11 +28,23 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   estado real; los errores de permisos, documento inexistente o red se explican en el diálogo, que
   conserva la nota para reintentar. La regla de quién puede enviar vive en `canSubmitForReview`
   (`core/auth/permissions.ts`).
+- Añadida la **aprobación de documentos con visto bueno digital** (HU-37): la ficha de un documento
+  En revisión muestra la acción "Aprobar" en la cabecera (como acción principal; Descargar pasa a
+  secundaria) solo cuando el servidor indica que el usuario actual puede aprobarlo (campo
+  `canApprove` de la ficha, regla en `canApproveDocument`); la interfaz no lo deduce del rol. Un
+  diálogo de confirmación (`app-approve-document-dialog`) avisa de que el documento quedará
+  bloqueado y permite un comentario opcional de hasta 1000 caracteres. Tras aprobar, la ficha
+  muestra "Aprobado" sin recargar el visor; si otro usuario ya lo aprobó o lo devolvió, se avisa y
+  la ficha se recarga sola con el estado real. Los errores de permisos, documento inexistente o red
+  se explican en el diálogo, que conserva el comentario para reintentar. Requiere el backend con el
+  campo `canApprove` en `GET /documents/{id}`.
 
 ### Changed
 
 - `DocumentRowActionsComponent` pasa su plantilla a `templateUrl`: superaba las 40 líneas que admite
   una plantilla inline (CMP-08).
+- La tarjeta del documento de los diálogos del flujo de aprobación se extrae a
+  `app-dialog-document-card`, compartida por "Enviar a revisión" y "Aprobar" (HU-37).
 
 ## [1.1.0] - 2026-11-30
 

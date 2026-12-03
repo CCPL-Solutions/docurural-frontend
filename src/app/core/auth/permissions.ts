@@ -1,6 +1,7 @@
 import { Role } from '@core/models/role.model';
 import { User } from '@core/models/user.model';
 import { WorkflowStatus } from '@core/models/workflow-status.model';
+import { DocumentDetailResponse } from '@core/models/document-detail.model';
 
 // Único punto donde se decide qué puede hacer cada rol. Las comparaciones con 'ADMIN' o 'EDITOR'
 // fuera de este archivo están prohibidas (D33).
@@ -40,6 +41,16 @@ export function canSubmitForReview(
   workflowStatus: WorkflowStatus,
 ): boolean {
   return workflowStatus === 'DRAFT' && canEditDocument(role, currentUserId, uploadedById);
+}
+
+/**
+ * Aprobar lo decide el servidor (permiso vigente, no autor, sensibilidad) con `canApprove`; aquí
+ * solo se obedece y se exige En revisión. El rol no otorga la acción (HU-37).
+ */
+export function canApproveDocument(
+  doc: Pick<DocumentDetailResponse, 'workflowStatus' | 'canApprove'>,
+): boolean {
+  return doc.workflowStatus === 'IN_REVIEW' && doc.canApprove === true;
 }
 
 export function canDeleteDocument(role: Role): boolean {

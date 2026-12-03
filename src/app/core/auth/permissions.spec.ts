@@ -1,4 +1,5 @@
 import {
+  canApproveDocument,
   canDeleteDocument,
   canHoldApprovalPermission,
   canEditDocument,
@@ -61,6 +62,23 @@ describe('permissions', () => {
 
     it('no permite a READER editar', () => {
       expect(canEditDocument('READER', 1, 1)).toBe(false);
+    });
+  });
+
+  describe('canApproveDocument (HU-37)', () => {
+    it('solo En revisión y con la indicación del servidor', () => {
+      expect(canApproveDocument({ workflowStatus: 'IN_REVIEW', canApprove: true })).toBe(true);
+      expect(canApproveDocument({ workflowStatus: 'IN_REVIEW', canApprove: false })).toBe(false);
+    });
+
+    it('sin la indicación (servidor anterior) no se aprueba', () => {
+      expect(canApproveDocument({ workflowStatus: 'IN_REVIEW' })).toBe(false);
+    });
+
+    it('fuera de En revisión no se aprueba aunque el servidor lo indique', () => {
+      for (const status of ['NOT_REQUIRED', 'DRAFT', 'APPROVED', 'ARCHIVED'] as const) {
+        expect(canApproveDocument({ workflowStatus: status, canApprove: true })).toBe(false);
+      }
     });
   });
 

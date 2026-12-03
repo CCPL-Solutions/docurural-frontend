@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { DOCUMENTS, expect, test } from './support/fixtures';
 
 test.describe('Documentos', () => {
@@ -324,5 +325,88 @@ test.describe('Documentos: envío a revisión (HU-35)', () => {
     ).toBeVisible();
     await expect(page.locator('app-page-header').getByText('En revisión')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Enviar a revisión' })).toHaveCount(0);
+  });
+});
+
+// HU-37: aprobación desde la ficha. El servidor indica con `canApprove` si el usuario de la sesión
+// puede aprobar; cada test simula el estado del documento y el POST de aprobación.
+test.describe('Documentos: aprobación (HU-37)', () => {
+  const doc = DOCUMENTS[2];
+  const detailBody = (workflowStatus: string, canApprove: boolean) => ({
+    ...doc,
+    workflowStatus,
+    canApprove,
+    submittedAt: workflowStatus === 'IN_REVIEW' ? '2026-09-23T10:15:30' : null,
+    description: 'Documento de prueba',
+    category: { id: 1, name: doc.category },
+    originalFileName: `${doc.title}.png`,
+    uploadedBy: { id: 99, fullName: 'Luis Rojas' },
+  });
+  const approved = {
+    id: doc.id,
+    workflowStatus: 'APPROVED',
+    cycleNumber: 1,
+    approvedBy: 1,
+    approvedAt: '2026-09-24T09:40:12',
+    comment: 'Conforme con el acta física.',
+    fileHash: null,
+    fileHashNote: 'Sin hash disponible',
+    message: 'Documento aprobado',
+  };
+  const approveButton = (page: Page) => page.getByRole('button', { name: 'Aprobar', exact: true });
+
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('ADMIN');
+  });
+
+  test('aprueba un documento en revisión desde la ficha', async ({ page }) => {
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody('IN_REVIEW', true) }),
+    );
+    let body: unknown;
+    await page.route(`**/api/documents/${doc.id}/approve`, (route) => {
+      body = route.request().postDataJSON();
+      return route.fulfill({ json: approved });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await approveButton(page).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByText('¿Aprobar el documento?')).toBeVisible();
+    await dialog.getByLabel(/Comentario/).fill('Conforme con el acta física.');
+    await dialog.getByRole('button', { name: 'Aprobar', exact: true }).click();
+
+    await expect(page.locator('app-toast').getByText('Documento aprobado')).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('Aprobado')).toBeVisible();
+    await expect(approveButton(page)).toHaveCount(0);
+    expect(body).toEqual({ comment: 'Conforme con el acta física.' });
+  });
+
+  test('recarga la ficha si otro usuario ya procesó el documento', async ({ page }) => {
+    let status = 'IN_REVIEW';
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody(status, status === 'IN_REVIEW') }),
+    );
+    await page.route(`**/api/documents/${doc.id}/approve`, (route) => {
+      status = 'APPROVED';
+      return route.fulfill({
+        status: 409,
+        json: { message: 'El documento ya fue procesado por otro usuario. Actualice la pantalla' },
+      });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await approveButton(page).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Aprobar', exact: true }).click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudo aprobar el documento')).toBeVisible();
+    await expect(
+      toast.getByText(
+        'El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.',
+      ),
+    ).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('Aprobado')).toBeVisible();
+    await expect(approveButton(page)).toHaveCount(0);
   });
 });

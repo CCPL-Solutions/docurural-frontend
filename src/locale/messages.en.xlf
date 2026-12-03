@@ -4711,14 +4711,6 @@
           <context context-type="linenumber">15,17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="documents.submit.dialog.docMeta" datatype="html">
-        <source> <x id="INTERPOLATION" equiv-text="{{ data.document.fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ formatSize(data.document.fileSizeBytes) }}"/> · subido por <x id="INTERPOLATION_2" equiv-text="{{ data.document.uploadedByName }}"/> </source>
-        <target state="final"><x id="INTERPOLATION" equiv-text="{{ data.document.fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ formatSize(data.document.fileSizeBytes) }}"/> · uploaded by <x id="INTERPOLATION_2" equiv-text="{{ data.document.uploadedByName }}"/></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
-          <context context-type="linenumber">29,32</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="documents.submit.dialog.noteLabel" datatype="html">
         <source>Nota para el revisor</source>
         <target state="final">Note for the reviewer</target>
@@ -4789,6 +4781,106 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
           <context context-type="linenumber">248,249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.action" datatype="html">
+        <source>Aprobar</source>
+        <target state="final">Approve</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.title" datatype="html">
+        <source> ¿Aprobar el documento? </source>
+        <target state="final">Approve the document?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.message" datatype="html">
+        <source> Al aprobar, el documento quedará bloqueado y no podrá modificarse. </source>
+        <target state="final">Once approved, the document will be locked and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">15,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.commentLabel" datatype="html">
+        <source>Comentario</source>
+        <target state="final">Comment</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.successTitle" datatype="html">
+        <source>Documento aprobado</source>
+        <target state="final">Document approved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” quedó aprobado.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is now approved.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.conflictTitle" datatype="html">
+        <source>No se pudo aprobar el documento</source>
+        <target state="final">Could not approve the document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.conflictDescription" datatype="html">
+        <source>El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document was already processed by another user. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.forbidden" datatype="html">
+        <source>No tiene permisos para aprobar este documento.</source>
+        <target state="final">You do not have permission to approve this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.generic" datatype="html">
+        <source>No fue posible aprobar el documento. Intente nuevamente.</source>
+        <target state="final">The document could not be approved. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.dialog.docMeta" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ document().fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ size() }}"/> · subido por <x id="INTERPOLATION_2" equiv-text="{{ document().uploadedByName }}"/> </source>
+        <target state="final"><x id="INTERPOLATION" equiv-text="{{ document().fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ size() }}"/> · uploaded by <x id="INTERPOLATION_2" equiv-text="{{ document().uploadedByName }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/dialog-document-card/dialog-document-card.component.ts</context>
+          <context context-type="linenumber">32,34</context>
         </context-group>
       </trans-unit>
     </body>
