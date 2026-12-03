@@ -19,6 +19,10 @@ import {
   ApproveDocumentDialogComponent,
   ApproveDocumentDialogResult,
 } from '../dialogs/approve-document-dialog/approve-document-dialog.component';
+import {
+  ReturnDocumentDialogComponent,
+  ReturnDocumentDialogResult,
+} from '../dialogs/return-document-dialog/return-document-dialog.component';
 import { DocumentDetailComponent } from './document-detail.component';
 
 const user = { id: 1, fullName: 'Ana Pérez', email: 'a@b.co', role: 'ADMIN' as const };
@@ -520,6 +524,224 @@ describe('DocumentDetailComponent: aprobación (HU-37)', () => {
       expect(getById).toHaveBeenCalledTimes(2);
       expect(getById).toHaveBeenLastCalledWith(5);
       expect(badge()).toContain('Aprobado');
+      expect(approveButton()).toBeUndefined();
+    });
+  });
+});
+
+describe('DocumentDetailComponent: devolución con observaciones (HU-38)', () => {
+  const originalCreate = URL.createObjectURL;
+  const originalRevoke = URL.revokeObjectURL;
+  const returned: ReturnDocumentDialogResult = {
+    kind: 'returned',
+    response: {
+      id: 5,
+      workflowStatus: 'DRAFT',
+      cycleNumber: 1,
+      returnedBy: 1,
+      returnedAt: '2026-12-03T10:15:42',
+      comment: 'Falta la firma del rector.',
+      message: 'Documento devuelto al autor con sus observaciones',
+    },
+  };
+
+  let getById: ReturnType<typeof vi.fn>;
+  let getViewBlob: ReturnType<typeof vi.fn>;
+  let open: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:preview');
+    URL.revokeObjectURL = vi.fn();
+    getViewBlob = vi.fn(() => of(new Blob(['x'])));
+    open = vi.fn(() => ({ afterClosed: () => of(undefined) }));
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreate;
+    URL.revokeObjectURL = originalRevoke;
+  });
+
+  /** Documento de otro autor (id 2): el usuario de sesión (id 1) no es el autor. */
+  const reviewable = (
+    workflowStatus: WorkflowStatus = 'IN_REVIEW',
+    canApprove = true,
+  ): DocumentDetailResponse => ({
+    ...detail(workflowStatus),
+    uploadedBy: { id: 2, fullName: 'Luis Rojas' },
+    submittedAt: workflowStatus === 'IN_REVIEW' ? '2026-11-29T10:15:30' : null,
+    canApprove,
+  });
+
+  async function render(doc: DocumentDetailResponse, role: Role = 'ADMIN') {
+    getById = vi.fn(() => of(doc));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: DocumentsService, useValue: { getById, getViewBlob } },
+        { provide: AuthService, useValue: { currentUser: signal({ ...user, role }) } },
+        {
+          provide: NotificationService,
+          useValue: { error: vi.fn(), success: vi.fn(), httpError: vi.fn() },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } },
+        },
+      ],
+    });
+    TestBed.overrideComponent(DocumentDetailComponent, {
+      add: { providers: [{ provide: MatDialog, useValue: { open } }] },
+    });
+    const fixture = TestBed.createComponent(DocumentDetailComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const headerButtons = () =>
+      Array.from(el.querySelectorAll<HTMLButtonElement>('app-page-header .header-actions button'));
+    const find = (text: string) => headerButtons().find((b) => b.textContent?.includes(text));
+    const returnButton = () => find('Devolver con observaciones');
+    const approveButton = () => find('Aprobar');
+    const downloadButton = () => find('Descargar');
+    const submitButton = () => find('Enviar a revisión');
+    const badge = () => el.querySelector('app-workflow-status-badge')?.textContent ?? '';
+    const metaText = () => el.querySelector('.meta-list')?.textContent ?? '';
+    return {
+      fixture,
+      headerButtons,
+      returnButton,
+      approveButton,
+      downloadButton,
+      submitButton,
+      badge,
+      metaText,
+    };
+  }
+
+  describe('acción en la cabecera (US1)', () => {
+    it('muestra "Devolver con observaciones" en secundario, entre Descargar y Aprobar', async () => {
+      const { headerButtons, returnButton, approveButton, downloadButton } =
+        await render(reviewable());
+
+      expect(returnButton()?.className).toContain('btn--secondary');
+      expect(returnButton()?.querySelector('mat-icon')?.textContent).toBe('undo');
+      expect(downloadButton()?.className).toContain('btn--secondary');
+      const buttons = headerButtons();
+      const index = buttons.indexOf(returnButton()!);
+      expect(index).toBeGreaterThan(buttons.indexOf(downloadButton()!));
+      expect(buttons.indexOf(approveButton()!)).toBe(index + 1);
+    });
+
+    it('abre el diálogo con los datos mínimos del documento', async () => {
+      const { fixture, returnButton } = await render(reviewable());
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(open).toHaveBeenCalledWith(
+        ReturnDocumentDialogComponent,
+        expect.objectContaining({
+          ...DIALOG_MD,
+          data: {
+            document: {
+              id: 5,
+              title: 'Acta de consejo',
+              fileFormat: 'PNG',
+              fileSizeBytes: 100,
+              uploadedByName: 'Luis Rojas',
+            },
+          },
+        }),
+      );
+    });
+
+    it('tras devolver muestra Borrador y oculta las acciones y la fecha, sin recargar', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of(returned) }));
+      const { fixture, returnButton, approveButton, badge, metaText } = await render(reviewable());
+      expect(metaText()).toContain('Enviado a revisión');
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(badge()).toContain('Borrador');
+      expect(returnButton()).toBeUndefined();
+      expect(approveButton()).toBeUndefined();
+      expect(metaText()).not.toContain('Enviado a revisión');
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(getViewBlob).toHaveBeenCalledTimes(1);
+    });
+
+    it('al cancelar no cambia nada', async () => {
+      const { fixture, returnButton, badge } = await render(reviewable());
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(returnButton()).toBeDefined();
+      expect(badge()).toContain('En revisión');
+    });
+  });
+
+  describe('quién ve la acción (US3)', () => {
+    it('En revisión sin permiso según el servidor no la ve, aunque sea ADMIN', async () => {
+      const { returnButton, approveButton } = await render(reviewable('IN_REVIEW', false));
+      expect(returnButton()).toBeUndefined();
+      expect(approveButton()).toBeUndefined();
+    });
+
+    it('sin la indicación (servidor anterior) no la ve', async () => {
+      const { returnButton } = await render({ ...reviewable(), canApprove: undefined });
+      expect(returnButton()).toBeUndefined();
+    });
+
+    it.each(['NOT_REQUIRED', 'DRAFT', 'APPROVED', 'ARCHIVED'] as const)(
+      'en %s no la ve aunque el servidor la indique',
+      async (status) => {
+        const { returnButton, approveButton } = await render(reviewable(status, true));
+        expect(returnButton()).toBeUndefined();
+        expect(approveButton()).toBeUndefined();
+      },
+    );
+
+    it('un EDITOR aprobador la ve junto con "Aprobar"', async () => {
+      const { returnButton, approveButton } = await render(reviewable(), 'EDITOR');
+      expect(returnButton()).toBeDefined();
+      expect(approveButton()).toBeDefined();
+    });
+
+    it('tras devolver, un ADMIN puede volver a enviarlo a revisión (regla de HU-35)', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of(returned) }));
+      const { fixture, returnButton, submitButton } = await render(reviewable());
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(submitButton()).toBeDefined();
+    });
+
+    it('tras devolver, un EDITOR que no es el autor no ve "Enviar a revisión"', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of(returned) }));
+      const { fixture, returnButton, submitButton } = await render(reviewable(), 'EDITOR');
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(submitButton()).toBeUndefined();
+    });
+  });
+
+  describe('conflicto (US4)', () => {
+    it('si otro usuario ya lo procesó recarga la ficha con su estado real', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of({ kind: 'conflict' }) }));
+      const { fixture, returnButton, approveButton, badge } = await render(reviewable());
+      getById.mockReturnValue(of(reviewable('APPROVED', false)));
+
+      returnButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(2);
+      expect(getById).toHaveBeenLastCalledWith(5);
+      expect(badge()).toContain('Aprobado');
+      expect(returnButton()).toBeUndefined();
       expect(approveButton()).toBeUndefined();
     });
   });

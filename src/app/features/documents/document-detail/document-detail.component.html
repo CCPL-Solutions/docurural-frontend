@@ -32,6 +32,10 @@
         </app-button>
       }
       @if (canApprove()) {
+        <app-button class="header-actions-buttons" variant="secondary" (click)="onReturn()">
+          <mat-icon>undo</mat-icon>
+          <span i18n="@@documents.return.action">Devolver con observaciones</span>
+        </app-button>
         <app-button class="header-actions-buttons" variant="primary" (click)="onApprove()">
           <mat-icon>task_alt</mat-icon>
           <span i18n="@@documents.approve.action">Aprobar</span>

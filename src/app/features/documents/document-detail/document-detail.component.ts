@@ -43,6 +43,11 @@ import {
   ApproveDocumentDialogData,
   ApproveDocumentDialogResult,
 } from '../dialogs/approve-document-dialog/approve-document-dialog.component';
+import {
+  ReturnDocumentDialogComponent,
+  ReturnDocumentDialogData,
+  ReturnDocumentDialogResult,
+} from '../dialogs/return-document-dialog/return-document-dialog.component';
 import { DialogDocumentSummary } from '../dialogs/dialog-document-card/dialog-document-card.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
@@ -154,7 +159,10 @@ export class DocumentDetailComponent implements OnInit {
     return canSubmitForReview(user.role, user.id, meta.uploadedBy.id, meta.workflowStatus);
   });
 
-  /** Lo decide el servidor (`canApprove`); la ficha solo lo obedece (HU-37, research R1). */
+  /**
+   * Lo decide el servidor (`canApprove`); la ficha solo lo obedece. Controla "Aprobar" (HU-37) y
+   * "Devolver con observaciones" (HU-38): una sola condición para que nunca aparezca una sin la otra.
+   */
   protected readonly canApprove = computed(() => {
     const meta = this.metadata();
     return meta !== null && canApproveDocument(meta);
@@ -287,6 +295,35 @@ export class DocumentDetailComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
         if (result?.kind === 'approved') {
+          const { workflowStatus } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, canApprove: false });
+        } else if (result?.kind === 'conflict') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras devolver, la ficha toma el estado de la respuesta (Borrador) y apaga `canApprove` sin
+   * volver a pedir el archivo. Ante el conflicto se recarga entera: otro usuario lo aprobó o lo
+   * devolvió (HU-38, research R6).
+   */
+  protected onReturn(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      ReturnDocumentDialogComponent,
+      ReturnDocumentDialogData,
+      ReturnDocumentDialogResult
+    >(ReturnDocumentDialogComponent, {
+      ...DIALOG_MD,
+      data: { document: this.dialogSummary(meta) },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'returned') {
           const { workflowStatus } = result.response;
           this.metadata.update((m) => m && { ...m, workflowStatus, canApprove: false });
         } else if (result?.kind === 'conflict') {

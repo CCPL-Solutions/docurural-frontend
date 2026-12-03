@@ -4883,6 +4883,134 @@
           <context context-type="linenumber">32,34</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="documents.return.action" datatype="html">
+        <source>Devolver con observaciones</source>
+        <target state="final">Return with comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.title" datatype="html">
+        <source> ¿Devolver el documento? </source>
+        <target state="final">Return the document?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.message" datatype="html">
+        <source> El documento volverá a borrador para que su autor lo corrija y lo envíe de nuevo. </source>
+        <target state="final">The document will go back to draft so its author can correct it and submit it again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">15,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.commentLabel" datatype="html">
+        <source>Observaciones</source>
+        <target state="final">Comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.commentHint" datatype="html">
+        <source>Indique qué debe corregir el autor (mínimo 10 caracteres).</source>
+        <target state="final">Describe what the author must correct (at least 10 characters).</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">56,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.confirm" datatype="html">
+        <source>Devolver</source>
+        <target state="final">Return</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">72,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.required" datatype="html">
+        <source>Debe indicar el motivo de la devolución.</source>
+        <target state="final">You must state the reason for returning the document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.minLength" datatype="html">
+        <source>Las observaciones deben tener al menos <x id="min" equiv-text="MIN_RETURN_COMMENT_LENGTH"/> caracteres.</source>
+        <target state="final">Comments must be at least <x id="min" equiv-text="MIN_RETURN_COMMENT_LENGTH"/> characters long.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.maxLength" datatype="html">
+        <source>Las observaciones no pueden superar los <x id="max" equiv-text="MAX_RETURN_COMMENT_LENGTH"/> caracteres.</source>
+        <target state="final">Comments cannot exceed <x id="max" equiv-text="MAX_RETURN_COMMENT_LENGTH"/> characters.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.successTitle" datatype="html">
+        <source>Documento devuelto al autor con sus observaciones</source>
+        <target state="final">Document returned to the author with your comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” volvió a borrador.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is back in draft.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.conflictTitle" datatype="html">
+        <source>No se pudo devolver el documento</source>
+        <target state="final">Could not return the document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.conflictDescription" datatype="html">
+        <source>El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document was already processed by another user. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.forbidden" datatype="html">
+        <source>No tiene permisos para devolver este documento.</source>
+        <target state="final">You do not have permission to return this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.generic" datatype="html">
+        <source>No fue posible devolver el documento. Intente nuevamente.</source>
+        <target state="final">The document could not be returned. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

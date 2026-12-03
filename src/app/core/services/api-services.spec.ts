@@ -172,6 +172,13 @@ describe('servicios de la API', () => {
       service.approve(48, { comment: null }).subscribe();
       expect(http.expectOne(`${API}/documents/48/approve`).request.body).toEqual({ comment: null });
     });
+
+    it('returnDocument hace POST a /documents/{id}/return con las observaciones (HU-38)', () => {
+      service.returnDocument(48, { comment: 'Falta la firma del rector.' }).subscribe();
+      const req = http.expectOne(`${API}/documents/48/return`);
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual({ comment: 'Falta la firma del rector.' });
+    });
   });
 
   describe('UsersService', () => {

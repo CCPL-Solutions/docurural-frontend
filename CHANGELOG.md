@@ -38,6 +38,17 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   la ficha se recarga sola con el estado real. Los errores de permisos, documento inexistente o red
   se explican en el diálogo, que conserva el comentario para reintentar. Requiere el backend con el
   campo `canApprove` en `GET /documents/{id}`.
+- Añadida la **devolución de documentos con observaciones** (HU-38): la ficha de un documento En
+  revisión muestra "Devolver con observaciones" (acción secundaria, antes de "Aprobar") exactamente
+  cuando muestra "Aprobar", según el campo `canApprove` del servidor. Un diálogo
+  (`app-return-document-dialog`) pide observaciones obligatorias de 10 a 1000 caracteres, sin contar
+  los espacios al inicio y al final; si faltan o son cortas, el mensaje aparece bajo el campo al
+  salir de él o al confirmar, y no se envía nada. Tras devolver, la ficha muestra "Borrador" sin
+  recargar el visor; si otro usuario ya lo aprobó o lo devolvió, se avisa y la ficha se recarga sola
+  con el estado real. Los errores de permisos, documento inexistente o red se explican en el
+  diálogo, que conserva las observaciones para reintentar.
+- Añadido el validador `trimmedRequired` (`shared/forms/validators.ts`): obligatorio sobre el valor
+  recortado, para que un texto de solo espacios no cuente como respuesta.
 
 ### Changed
 
