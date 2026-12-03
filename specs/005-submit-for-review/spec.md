@@ -133,9 +133,9 @@ de la pantalla.
 **Acceptance Scenarios**:
 
 1. **Given** que el documento ya no está en Borrador cuando se confirma, **When** el servidor
-   responde con conflicto de estado, **Then** se informa "El documento ya no está en borrador.
-   Actualice la pantalla.", la ventana se cierra y la ficha o el listado se recargan
-   automáticamente para mostrar el estado real (sin la acción si el documento ya no está en
+   responde con conflicto de estado, **Then** se informa "El documento ya no está en borrador. La
+   pantalla se actualizó con su estado actual.", la ventana se cierra y la ficha o el listado se
+   recargan automáticamente para mostrar el estado real (sin la acción si el documento ya no está en
    Borrador).
 2. **Given** que el servidor rechaza por permisos ("No tiene permisos para enviar este documento" o
    "No tiene permisos para acceder a este documento"), **When** responde, **Then** se muestra ese
@@ -192,9 +192,10 @@ de la pantalla.
   mostrarlo. La ficha NO DEBE mostrar la nota del autor ni el historial (HU-41).
 - **FR-007**: Tras un envío desde el listado, el listado DEBE actualizarse conservando la página, la
   búsqueda y los filtros vigentes.
-- **FR-008**: Ante un conflicto de estado, la interfaz DEBE informar "El documento ya no está en
-  borrador. Actualice la pantalla.", cerrar la ventana y recargar automáticamente la ficha o el
-  listado (conservando página, búsqueda y filtros).
+- **FR-008**: Ante un conflicto de estado, la interfaz DEBE cerrar la ventana, recargar
+  automáticamente la ficha o el listado (conservando página, búsqueda y filtros) e informar "El
+  documento ya no está en borrador. La pantalla se actualizó con su estado actual." (adapta la frase
+  de la HU, "Actualice la pantalla", a la recarga automática acordada).
 - **FR-009**: Ante un rechazo por permisos, documento no encontrado o error de red, la interfaz DEBE
   mostrar un mensaje comprensible sin alterar el estado mostrado del documento; ante un error de red
   DEBE conservar la nota escrita para reintentar.
