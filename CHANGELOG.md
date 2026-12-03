@@ -7,6 +7,8 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.2.0] - YYYY-MM-DD
+
 ### Added
 
 - Añadida la **carga de documentos en estado Borrador** (HU-33): al elegir una categoría que
