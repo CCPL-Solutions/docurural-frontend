@@ -40,6 +40,7 @@ import { SensitivityLockBannerComponent } from '@shared/sensitivity/sensitivity-
 import { SensitivityInheritedBannerComponent } from '@shared/sensitivity/sensitivity-inherited-banner.component';
 import { SensitivityRadioComponent } from '@shared/sensitivity/sensitivity-radio.component';
 import { SensitivityMobileFieldComponent } from '@shared/sensitivity/sensitivity-mobile-field.component';
+import { ApprovalRequiredBannerComponent } from '@shared/workflow/approval-required-banner.component';
 import { formatFileSize } from '@shared/utils/file-size';
 import { formatYmd } from '@shared/utils/format-ymd';
 import { isEditor } from '@core/auth/permissions';
@@ -71,6 +72,7 @@ export type UploadDocumentDialogResult =
     SensitivityInheritedBannerComponent,
     SensitivityRadioComponent,
     SensitivityMobileFieldComponent,
+    ApprovalRequiredBannerComponent,
   ],
   templateUrl: './upload-document-dialog.component.html',
   styleUrl: './upload-document-dialog.component.scss',
@@ -132,6 +134,10 @@ export class UploadDocumentDialogComponent implements OnInit {
     () => this.selectedCategory()?.defaultSensitivityLevel ?? 'INTERNAL',
   );
   protected readonly sensitivityLocked = computed(() => this.categoryDefault() !== 'INTERNAL');
+  /** La categoría elegida requiere aprobación: el documento quedará en Borrador (HU-33). */
+  protected readonly approvalRequired = computed(
+    () => this.selectedCategory()?.requiresApproval === true,
+  );
   protected readonly editorRole = computed(() => isEditor(this.auth.currentUser()?.role));
   protected readonly minSensitivity = computed(() => this.categoryDefault());
 
@@ -261,10 +267,18 @@ export class UploadDocumentDialogComponent implements OnInit {
   }
 
   private handleSuccess(res: UploadDocumentResponse): void {
-    this.notifications.success(
-      $localize`:@@documents.upload.toast.title:Documento cargado`,
-      $localize`:@@documents.upload.toast.description:"${res.title}:title:" se subió correctamente.`,
-    );
+    // El estado lo decide el servidor: manda la respuesta, no el aviso del formulario (HU-33, R4).
+    if (res.workflowStatus === 'DRAFT') {
+      this.notifications.success(
+        $localize`:@@documents.upload.toast.draftTitle:Documento cargado como borrador`,
+        $localize`:@@documents.upload.toast.draftDescription:"${res.title}:title:" quedó como borrador. Envíelo a revisión cuando esté listo.`,
+      );
+    } else {
+      this.notifications.success(
+        $localize`:@@documents.upload.toast.title:Documento cargado`,
+        $localize`:@@documents.upload.toast.description:"${res.title}:title:" se subió correctamente.`,
+      );
+    }
     this.dialogRef.close({ kind: 'uploaded', document: res });
   }
 

@@ -71,11 +71,32 @@ test.describe('Documentos', () => {
     await expect(dialog.getByText('El título es obligatorio.')).toBeVisible();
   });
 
+  // HU-33: los fixtures tienen Actas con "Requiere aprobación" y Matrículas sin ella.
+  test('el diálogo de subida avisa si la categoría requiere aprobación', async ({ page }) => {
+    await page.getByRole('button', { name: 'Subir documento' }).click();
+    const dialog = page.getByRole('dialog');
+    const notice = dialog.getByText(
+      'Los documentos de esta categoría requieren aprobación. Se guardará como borrador y deberá enviarlo a revisión.',
+    );
+    const category = dialog.getByRole('combobox', { name: 'Categoría' });
+
+    await category.click();
+    await page.getByRole('option', { name: 'Actas' }).click();
+    await expect(notice).toBeVisible();
+
+    await category.click();
+    await page.getByRole('option', { name: 'Matrículas' }).click();
+    await expect(notice).toBeHidden();
+  });
+
   // R11 (corregido en la Fase 3, tarea 3.6): `new Date('YYYY-MM-DD')` se interpretaba en UTC y, en
   // Colombia (UTC-5), la fecha del documento se mostraba un día antes. El pipe `date` la interpreta
   // como fecha local.
   test('R11: muestra la fecha del documento sin desfase horario', async ({ page }) => {
     await page.locator('table').getByRole('link', { name: 'Ver documento' }).first().click();
+    // Esperar a la ficha: el listado muestra la misma fecha en todas sus filas y el `getByText`
+    // fallaba por modo estricto si se evaluaba antes de navegar (test intermitente).
+    await expect(page).toHaveURL(/\/documents\/\d+$/);
     await expect(page.getByText('01/03/2026')).toBeVisible({ timeout: 2000 });
   });
 });

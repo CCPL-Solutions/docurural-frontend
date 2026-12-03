@@ -19,10 +19,12 @@ concretan.
 - **Decision**: componente presentacional nuevo `app-approval-required-banner` en
   `shared/workflow/` (junto a `app-workflow-status-badge`), sin inputs, plantilla inline. Mismo
   aspecto que `app-sensitivity-inherited-banner` (fondo `--color-primary-light`, borde
-  `--color-primary-border`, icono `info`, `--radius-md`), pero con el texto en `--text-base`.
+  `--color-primary-border`, icono `info`, `--radius-md`) y el mismo tamaño de texto
+  (`--text-sm`).
 - **Rationale**: se usa en dos diálogos de `documents`; un único componente evita duplicar texto,
-  estilos e ID de i18n. El texto es una oración de cuerpo, así que UI-08 exige 16 px; el banner de
-  sensibilidad usa `--text-sm` (deuda UI-08) y no se copia ese tamaño. Se ubica en
+  estilos e ID de i18n. El plan proponía `--text-base` por UI-08, pero junto al banner de
+  sensibilidad (`--text-sm`) la diferencia se notaba; el usuario decidió el 2026-12-02 igualarlos
+  en 14 px. Es una excepción a UI-08 registrada en el plan (Complexity Tracking). Se ubica en
   `shared/workflow/` como los banners de sensibilidad en `shared/sensitivity/`.
 - **Accesibilidad**: el texto es contenido normal del formulario (no `role="alert"`): aparece por
   una acción del propio usuario y se lee al recorrer el formulario; el icono lleva

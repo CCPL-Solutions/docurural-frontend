@@ -29,9 +29,9 @@ flujos críticos, y el plan los detalla en research R8. Patrón zoneless: _act �
   etiquetas y botones sin él (CAL-01, CAL-02). Nada de texto en ternarios de bindings.
 - Colores, tamaños, espaciados y radios solo con tokens de `src/styles/_tokens.scss`; iconos con
   `icon.size(Npx)` (UI-01, UI-09).
-- **El texto del banner va en `--text-base` (16 px), como exige UI-08** (decisión confirmada por
-  el usuario al pedir las tareas). Colores, borde, radio, padding e icono, como
-  `app-sensitivity-inherited-banner`.
+- El banner copia el aspecto de `app-sensitivity-inherited-banner`, incluido el texto en
+  `--text-sm` (14 px): excepción a UI-08 decidida por el usuario tras la implementación (plan,
+  Complexity Tracking).
 - La interfaz NO envía ni decide el estado del flujo (FR-006): la confirmación usa el
   `workflowStatus` de la respuesta, nunca el aviso del formulario (R4).
 - El `message` del backend NO se muestra (CAL-02).
@@ -58,7 +58,7 @@ ya existente), sin ID nuevo.
 
 **Purpose**: partir de una base en verde
 
-- [ ] T001 Ejecutar `npm run lint`, `npm run test:ci` y `npm run build` en la rama `feature/hu-33` y anotar cualquier fallo previo antes de tocar código (no corregir fallos ajenos a la HU sin consultarlo)
+- [X] T001 Ejecutar `npm run lint`, `npm run test:ci` y `npm run build` en la rama `feature/hu-33` y anotar cualquier fallo previo antes de tocar código (no corregir fallos ajenos a la HU sin consultarlo)
 
 ---
 
@@ -66,7 +66,7 @@ ya existente), sin ID nuevo.
 
 **Purpose**: tipos que usan US2 y US3
 
-- [ ] T002 Añadir a `UploadDocumentResponse` el campo opcional `workflowStatus?: WorkflowStatus` ("`DRAFT` o `NOT_REQUIRED` en la carga. Ausente con un servidor anterior a HU-33 → se trata como Sin flujo") y a `BatchUploadItemResult` el campo opcional `workflowStatus?: WorkflowStatus | null` ("`null` en los archivos fallidos"), importando `WorkflowStatus` de `./workflow-status.model`, con un comentario en español que cite la HU-33, en `src/app/core/models/upload-document.model.ts`
+- [X] T002 Añadir a `UploadDocumentResponse` el campo opcional `workflowStatus?: WorkflowStatus` ("`DRAFT` o `NOT_REQUIRED` en la carga. Ausente con un servidor anterior a HU-33 → se trata como Sin flujo") y a `BatchUploadItemResult` el campo opcional `workflowStatus?: WorkflowStatus | null` ("`null` en los archivos fallidos"), importando `WorkflowStatus` de `./workflow-status.model`, con un comentario en español que cite la HU-33, en `src/app/core/models/upload-document.model.ts`
 
 **Checkpoint**: `npm run build` compila; nada visible cambia.
 
@@ -82,19 +82,19 @@ ella) y comprobar que el banner aparece solo con Actas, bajo la fila Categoría 
 
 ### Tests for User Story 1
 
-- [ ] T003 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.spec.ts`: renderiza el texto de `@@workflow.approvalRequired.banner`, el icono tiene `aria-hidden="true"` y el contenedor NO tiene `role="alert"`
-- [ ] T004 [P] [US1] Crear `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.spec.ts` con `MatDialogRef` simulado (`close`, `disableClose`), `CategoriesService.list` simulado que devuelve una categoría activa con `requiresApproval: true` y otra con `false`, `DocumentsService` y `NotificationService` simulados y `AuthService` con un usuario EDITOR; casos de US1: sin categoría no hay `app-approval-required-banner`; con la categoría con aprobación aparece; al cambiar a la otra desaparece (cambiar el valor con `form.controls.categoryId.setValue` vía el componente, o seleccionando la opción)
-- [ ] T005 [P] [US1] Crear `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.spec.ts` con los mismos dobles que T004 (`createBatch` simulado); casos de US1: banner oculto sin categoría, visible con la categoría con aprobación y oculto al cambiar a la otra
-- [ ] T006 [P] [US1] Añadir a `e2e/documents.spec.ts` el test "el diálogo de subida avisa si la categoría requiere aprobación": abrir "Subir documento", elegir "Actas" en Categoría y comprobar el texto del aviso; elegir "Matrículas" y comprobar que desaparece (los fixtures ya tienen Actas con `requiresApproval: true` y Matrículas con `false`)
+- [X] T003 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.spec.ts`: renderiza el texto de `@@workflow.approvalRequired.banner`, el icono tiene `aria-hidden="true"` y el contenedor NO tiene `role="alert"`
+- [X] T004 [P] [US1] Crear `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.spec.ts` con `MatDialogRef` simulado (`close`, `disableClose`), `CategoriesService.list` simulado que devuelve una categoría activa con `requiresApproval: true` y otra con `false`, `DocumentsService` y `NotificationService` simulados y `AuthService` con un usuario EDITOR; casos de US1: sin categoría no hay `app-approval-required-banner`; con la categoría con aprobación aparece; al cambiar a la otra desaparece (cambiar el valor con `form.controls.categoryId.setValue` vía el componente, o seleccionando la opción)
+- [X] T005 [P] [US1] Crear `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.spec.ts` con los mismos dobles que T004 (`createBatch` simulado); casos de US1: banner oculto sin categoría, visible con la categoría con aprobación y oculto al cambiar a la otra
+- [X] T006 [P] [US1] Añadir a `e2e/documents.spec.ts` el test "el diálogo de subida avisa si la categoría requiere aprobación": abrir "Subir documento", elegir "Actas" en Categoría y comprobar el texto del aviso; elegir "Matrículas" y comprobar que desaparece (los fixtures ya tienen Actas con `requiresApproval: true` y Matrículas con `false`)
 
 ### Implementation for User Story 1
 
-- [ ] T007 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.ts` (selector `app-approval-required-banner`, OnPush, sin inputs, plantilla inline, `styleUrl`, `MatIconModule`): `<div class="approval-banner">` con `<mat-icon class="approval-banner__icon" aria-hidden="true">info</mat-icon>` y `<p class="approval-banner__text" i18n="@@workflow.approvalRequired.banner">…</p>`; sin `role="alert"` (R2)
-- [ ] T008 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.scss` copiando la estructura de `src/app/shared/sensitivity/sensitivity-inherited-banner.component.scss` (flex, `gap: var(--space-2)`, `padding: var(--space-3) var(--space-3-5)`, `--color-primary-light`, borde `1px solid var(--color-primary-border)`, `--radius-md`, icono `icon.size(16px)` en `--color-primary-dark`) pero con `font-size: var(--text-base)` en el texto (UI-08); si el icono queda desalineado con 16 px, ajustar su `margin-top` con un token
-- [ ] T009 [US1] En `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts` añadir `protected readonly approvalRequired = computed(() => this.selectedCategory()?.requiresApproval === true);` e importar `ApprovalRequiredBannerComponent` (`@shared/workflow/approval-required-banner.component`)
-- [ ] T010 [US1] En `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html` insertar `@if (approvalRequired()) { <app-approval-required-banner /> }` justo después del cierre del `<div class="field-row">` de Categoría / Área responsable y antes del campo "Fecha del documento"
-- [ ] T011 [US1] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts` añadir el mismo `approvalRequired` e importar el banner
-- [ ] T012 [US1] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html` insertar `@if (approvalRequired()) { <app-approval-required-banner /> }` justo después del cierre del `<div class="field-row">` de Categoría / Área responsable; si el `gap` del contenedor no separa el banner de los campos vecinos, añadir el margen con tokens en el `.scss` del diálogo
+- [X] T007 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.ts` (selector `app-approval-required-banner`, OnPush, sin inputs, plantilla inline, `styleUrl`, `MatIconModule`): `<div class="approval-banner">` con `<mat-icon class="approval-banner__icon" aria-hidden="true">info</mat-icon>` y `<p class="approval-banner__text" i18n="@@workflow.approvalRequired.banner">…</p>`; sin `role="alert"` (R2)
+- [X] T008 [P] [US1] Crear `src/app/shared/workflow/approval-required-banner.component.scss` copiando la estructura de `src/app/shared/sensitivity/sensitivity-inherited-banner.component.scss` (flex, `gap: var(--space-2)`, `padding: var(--space-3) var(--space-3-5)`, `--color-primary-light`, borde `1px solid var(--color-primary-border)`, `--radius-md`, icono `icon.size(16px)` en `--color-primary-dark`) con el mismo `font-size: var(--text-sm)` (excepción a UI-08, ver plan)
+- [X] T009 [US1] En `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts` añadir `protected readonly approvalRequired = computed(() => this.selectedCategory()?.requiresApproval === true);` e importar `ApprovalRequiredBannerComponent` (`@shared/workflow/approval-required-banner.component`)
+- [X] T010 [US1] En `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html` insertar `@if (approvalRequired()) { <app-approval-required-banner /> }` justo después del cierre del `<div class="field-row">` de Categoría / Área responsable y antes del campo "Fecha del documento"
+- [X] T011 [US1] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts` añadir el mismo `approvalRequired` e importar el banner
+- [X] T012 [US1] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html` insertar `@if (approvalRequired()) { <app-approval-required-banner /> }` justo después del cierre del `<div class="field-row">` de Categoría / Área responsable; si el `gap` del contenedor no separa el banner de los campos vecinos, añadir el margen con tokens en el `.scss` del diálogo
 
 **Checkpoint**: T003–T006 en verde; el banner se ve en ambos diálogos solo con categorías con aprobación.
 
@@ -110,11 +110,11 @@ el toast de cada una.
 
 ### Tests for User Story 2
 
-- [ ] T013 [US2] Ampliar `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.spec.ts` (depende de T004) con: respuesta `workflowStatus: 'DRAFT'` → `notifications.success` con "Documento cargado como borrador" y "\"[título]\" quedó como borrador. Envíelo a revisión cuando esté listo."; `NOT_REQUIRED` y ausente → "Documento cargado" y "\"[título]\" se subió correctamente."; categoría con aprobación en el formulario pero respuesta `NOT_REQUIRED` → toast actual (US2-3); el `FormData` enviado NO contiene `workflowStatus` (FR-006); en todos los casos se cierra con `{ kind: 'uploaded', document }`
+- [X] T013 [US2] Ampliar `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.spec.ts` (depende de T004) con: respuesta `workflowStatus: 'DRAFT'` → `notifications.success` con "Documento cargado como borrador" y "\"[título]\" quedó como borrador. Envíelo a revisión cuando esté listo."; `NOT_REQUIRED` y ausente → "Documento cargado" y "\"[título]\" se subió correctamente."; categoría con aprobación en el formulario pero respuesta `NOT_REQUIRED` → toast actual (US2-3); el `FormData` enviado NO contiene `workflowStatus` (FR-006); en todos los casos se cierra con `{ kind: 'uploaded', document }`
 
 ### Implementation for User Story 2
 
-- [ ] T014 [US2] En `handleSuccess` de `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts`: si `res.workflowStatus === 'DRAFT'`, llamar a `notifications.success` con `` $localize`:@@documents.upload.toast.draftTitle:Documento cargado como borrador` `` y `` $localize`:@@documents.upload.toast.draftDescription:"${res.title}:title:" quedó como borrador. Envíelo a revisión cuando esté listo.` ``; en otro caso, los textos actuales sin cambios. No usar `res.message` ni `approvalRequired()` (R4)
+- [X] T014 [US2] En `handleSuccess` de `src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts`: si `res.workflowStatus === 'DRAFT'`, llamar a `notifications.success` con `` $localize`:@@documents.upload.toast.draftTitle:Documento cargado como borrador` `` y `` $localize`:@@documents.upload.toast.draftDescription:"${res.title}:title:" quedó como borrador. Envíelo a revisión cuando esté listo.` ``; en otro caso, los textos actuales sin cambios. No usar `res.message` ni `approvalRequired()` (R4)
 
 **Checkpoint**: T013 en verde.
 
@@ -130,14 +130,14 @@ comprobar filas, tarjeta de resumen y toast.
 
 ### Tests for User Story 3
 
-- [ ] T015 [US3] Ampliar `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.spec.ts` (depende de T005), emitiendo desde `createBatch` un `HttpResponse` con el cuerpo del lote, con: (a) 2 de 2 en `DRAFT` → dos filas "Borrador", resumen "2 de 2 archivos cargados como borrador." y toast "Carga finalizada" / "2 de 2 archivos cargados como borrador."; (b) 1 de 1 en `DRAFT` → resumen y toast en singular ("1 de 1 archivo cargado como borrador."); (c) 1 `DRAFT` + 1 fallido (`workflowStatus: null`) → fila "Borrador", fila "Error" con su mensaje y resumen "1 de 2 archivos cargados como borrador. 1 falló."; (d) todos `NOT_REQUIRED` → filas "Cargado" y textos actuales; (e) mixto `DRAFT` + `NOT_REQUIRED` → cada fila con su estado y textos actuales; (f) resultados sin `workflowStatus` → filas "Cargado" y textos actuales
+- [X] T015 [US3] Ampliar `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.spec.ts` (depende de T005), emitiendo desde `createBatch` un `HttpResponse` con el cuerpo del lote, con: (a) 2 de 2 en `DRAFT` → dos filas "Borrador", resumen "2 de 2 archivos cargados como borrador." y toast "Carga finalizada" / "2 de 2 archivos cargados como borrador."; (b) 1 de 1 en `DRAFT` → resumen y toast en singular ("1 de 1 archivo cargado como borrador."); (c) 1 `DRAFT` + 1 fallido (`workflowStatus: null`) → fila "Borrador", fila "Error" con su mensaje y resumen "1 de 2 archivos cargados como borrador. 1 falló."; (d) todos `NOT_REQUIRED` → filas "Cargado" y textos actuales; (e) mixto `DRAFT` + `NOT_REQUIRED` → cada fila con su estado y textos actuales; (f) resultados sin `workflowStatus` → filas "Cargado" y textos actuales
 
 ### Implementation for User Story 3
 
-- [ ] T016 [US3] Añadir `workflowStatus: WorkflowStatus | null;` a `BatchFileItem` en `src/app/features/documents/document-list/components/upload-documents-batch-dialog/batch-file-item.model.ts` ("`null` al añadir el archivo y en los fallidos")
-- [ ] T017 [US3] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts`: inicializar `workflowStatus: null` al crear cada `BatchFileItem` en `onFilesSelected`; copiar `workflowStatus: result.workflowStatus ?? null` en `applyResults` (y `null` en la rama sin resultado); añadir a `summary` `allDraft` = `success > 0 && items.filter(f => f.status === 'success').every(f => f.workflowStatus === 'DRAFT')`; exponer `protected readonly draftLabel = WORKFLOW_STATUS_LABELS.DRAFT`
-- [ ] T018 [US3] En `applyResults` del mismo archivo, cuando `totalSuccessful > 0` y `summary().allDraft` (calcularlo tras actualizar `files`), usar como descripción del toast `` $localize`:@@documents.batch.toast.draftDescription.one:1 de 1 archivo cargado como borrador.` `` si `body.totalReceived === 1`, o `` $localize`:@@documents.batch.toast.draftDescription.other:${body.totalSuccessful}:success: de ${body.totalReceived}:total: archivos cargados como borrador.` `` en otro caso; el título "Carga finalizada" y el caso sin `allDraft` no cambian (R5, R6)
-- [ ] T019 [US3] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html`: dentro de `@case ('success')`, si `file.workflowStatus === 'DRAFT'` mostrar `check_circle` y `{{ draftLabel }}`; si no, el "Cargado" actual. En la tarjeta de resumen, en la rama `summary().failed === 0` usar `@if (summary().allDraft)` con el párrafo ICU `@@documents.batch.summary.allOkDraft` y si no el actual; en la rama parcial, igual con `@@documents.batch.summary.partialDraft` (ICU sobre `summary().failed`, como la variante actual). Iconos y clases de la tarjeta sin cambios
+- [X] T016 [US3] Añadir `workflowStatus: WorkflowStatus | null;` a `BatchFileItem` en `src/app/features/documents/document-list/components/upload-documents-batch-dialog/batch-file-item.model.ts` ("`null` al añadir el archivo y en los fallidos")
+- [X] T017 [US3] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts`: inicializar `workflowStatus: null` al crear cada `BatchFileItem` en `onFilesSelected`; copiar `workflowStatus: result.workflowStatus ?? null` en `applyResults` (y `null` en la rama sin resultado); añadir a `summary` `allDraft` = `success > 0 && items.filter(f => f.status === 'success').every(f => f.workflowStatus === 'DRAFT')`; exponer `protected readonly draftLabel = WORKFLOW_STATUS_LABELS.DRAFT`
+- [X] T018 [US3] En `applyResults` del mismo archivo, cuando `totalSuccessful > 0` y `summary().allDraft` (calcularlo tras actualizar `files`), usar como descripción del toast `` $localize`:@@documents.batch.toast.draftDescription.one:1 de 1 archivo cargado como borrador.` `` si `body.totalReceived === 1`, o `` $localize`:@@documents.batch.toast.draftDescription.other:${body.totalSuccessful}:success: de ${body.totalReceived}:total: archivos cargados como borrador.` `` en otro caso; el título "Carga finalizada" y el caso sin `allDraft` no cambian (R5, R6)
+- [X] T019 [US3] En `src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html`: dentro de `@case ('success')`, si `file.workflowStatus === 'DRAFT'` mostrar `check_circle` y `{{ draftLabel }}`; si no, el "Cargado" actual. En la tarjeta de resumen, en la rama `summary().failed === 0` usar `@if (summary().allDraft)` con el párrafo ICU `@@documents.batch.summary.allOkDraft` y si no el actual; en la rama parcial, igual con `@@documents.batch.summary.partialDraft` (ICU sobre `summary().failed`, como la variante actual). Iconos y clases de la tarjeta sin cambios
 
 **Checkpoint**: T015 en verde.
 
@@ -145,11 +145,11 @@ comprobar filas, tarjeta de resumen y toast.
 
 ## Phase 6: Polish & Cross-Cutting Concerns
 
-- [ ] T020 Ejecutar `npm run extract-i18n` y añadir a `src/locale/messages.en.xlf` las traducciones de la tabla de IDs (con `state="final"`), comprobando que no hay avisos de extracción
-- [ ] T021 [P] Añadir en `CHANGELOG.md`, bajo `## [Unreleased]` → `### Added`, la entrada de la HU-33: aviso "Requiere aprobación" en los formularios de carga individual y múltiple; toast "Documento cargado como borrador"; filas "Borrador" y resumen "cargados como borrador" en la carga múltiple; componente `app-approval-required-banner`
-- [ ] T022 Ejecutar `npm run lint`, `npm run check:styles`, `npm run test:ci`, `npm run build`, `npm run format:check` y `npm run e2e:ci`, y corregir lo que falle sin bajar umbrales
-- [ ] T023 Ejecutar `npm run e2e` (capturas) y confirmar que las capturas existentes no cambian; si cambian, revisar con el usuario antes de regenerarlas
-- [ ] T024 Recorrer los escenarios manuales de `specs/004-draft-document-upload/quickstart.md` (los que dependan del backend real, si está disponible) y anotar el resultado
+- [X] T020 Ejecutar `npm run extract-i18n` y añadir a `src/locale/messages.en.xlf` las traducciones de la tabla de IDs (con `state="final"`), comprobando que no hay avisos de extracción
+- [X] T021 [P] Añadir en `CHANGELOG.md`, bajo `## [Unreleased]` → `### Added`, la entrada de la HU-33: aviso "Requiere aprobación" en los formularios de carga individual y múltiple; toast "Documento cargado como borrador"; filas "Borrador" y resumen "cargados como borrador" en la carga múltiple; componente `app-approval-required-banner`
+- [X] T022 Ejecutar `npm run lint`, `npm run check:styles`, `npm run test:ci`, `npm run build`, `npm run format:check` y `npm run e2e:ci`, y corregir lo que falle sin bajar umbrales
+- [X] T023 Ejecutar `npm run e2e` (capturas) y confirmar que las capturas existentes no cambian; si cambian, revisar con el usuario antes de regenerarlas
+- [X] T024 Recorrer los escenarios manuales de `specs/004-draft-document-upload/quickstart.md` (los que dependan del backend real, si está disponible) y anotar el resultado
 
 ---
 

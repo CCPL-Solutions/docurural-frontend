@@ -547,7 +547,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">260,261</context>
+          <context context-type="linenumber">294,295</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -574,7 +574,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">338,339</context>
+          <context context-type="linenumber">342,343</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
@@ -891,7 +891,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">339,341</context>
+          <context context-type="linenumber">343,345</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.html</context>
@@ -992,7 +992,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">380,381</context>
+          <context context-type="linenumber">384,385</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/delete-document-dialog/delete-document-dialog.component.html</context>
@@ -1000,7 +1000,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">375,376</context>
+          <context context-type="linenumber">413,414</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/toggle-status-dialog/toggle-status-dialog.component.html</context>
@@ -1149,7 +1149,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">289</context>
+          <context context-type="linenumber">303</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/users/user-form-dialog/user-form-dialog.component.ts</context>
@@ -1569,7 +1569,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">301,302</context>
+          <context context-type="linenumber">335,336</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
@@ -1739,7 +1739,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">286,287</context>
+          <context context-type="linenumber">320,321</context>
         </context-group>
       </trans-unit>
       <trans-unit id="dashboard.welcome" datatype="html">
@@ -1945,7 +1945,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">283,285</context>
+          <context context-type="linenumber">317,319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.category.hint" datatype="html">
@@ -1971,7 +1971,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">310,311</context>
+          <context context-type="linenumber">344,345</context>
         </context-group>
       </trans-unit>
       <trans-unit id="document.field.documentDate" datatype="html">
@@ -1982,7 +1982,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">243,244</context>
+          <context context-type="linenumber">247,248</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
@@ -1997,7 +1997,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">258,259</context>
+          <context context-type="linenumber">262,263</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/document-filters-panel/document-filters-panel.component.html</context>
@@ -2016,7 +2016,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">273,274</context>
+          <context context-type="linenumber">277,278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.form.date.hint" datatype="html">
@@ -2027,7 +2027,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">286,288</context>
+          <context context-type="linenumber">290,292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="sensitivity.field.label" datatype="html">
@@ -2038,11 +2038,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">294,295</context>
+          <context context-type="linenumber">298,299</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">329,330</context>
+          <context context-type="linenumber">367,368</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/sensitivity/sensitivity-mobile-field.component.html</context>
@@ -2061,7 +2061,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">361,362</context>
+          <context context-type="linenumber">365,366</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.edit.toast.title" datatype="html">
@@ -2164,85 +2164,99 @@
         <source>Cargando…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">385,387</context>
+          <context context-type="linenumber">389,391</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.submit" datatype="html">
         <source>Cargar documento</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.html</context>
-          <context context-type="linenumber">387,390</context>
+          <context context-type="linenumber">391,394</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.format" datatype="html">
         <source>Formato no permitido. Use PDF, DOCX, XLSX, JPG o PNG.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">154</context>
+          <context context-type="linenumber">160</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.size" datatype="html">
         <source>El archivo supera los 10 MB permitidos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">161</context>
+          <context context-type="linenumber">167</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">305</context>
+          <context context-type="linenumber">319</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.noFile" datatype="html">
         <source>Seleccione un archivo para continuar.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">219</context>
+          <context context-type="linenumber">225</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftTitle" datatype="html">
+        <source>Documento cargado como borrador</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">273</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftDescription" datatype="html">
+        <source>&quot;<x id="title" equiv-text="res.title"/>&quot; quedó como borrador. Envíelo a revisión cuando esté listo.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.toast.title" datatype="html">
         <source>Documento cargado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">265</context>
+          <context context-type="linenumber">278</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.toast.description" datatype="html">
         <source>&quot;<x id="title" equiv-text="res.title"/>&quot; se subió correctamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">266</context>
+          <context context-type="linenumber">279</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.forbidden" datatype="html">
         <source>No tiene permisos para cargar documentos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">295</context>
+          <context context-type="linenumber">309</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">383</context>
+          <context context-type="linenumber">408</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.categoryNotFound" datatype="html">
         <source>La categoría seleccionada ya no existe o está inactiva. Cierre el formulario y vuelva a intentarlo.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">300</context>
+          <context context-type="linenumber">314</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.unsupportedMedia" datatype="html">
         <source>Formato no permitido. Solo se aceptan PDF, DOCX, XLSX, JPG y PNG.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">310</context>
+          <context context-type="linenumber">324</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.upload.error.generic" datatype="html">
         <source>No fue posible cargar el documento. Intente nuevamente en unos momentos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
-          <context context-type="linenumber">315</context>
+          <context context-type="linenumber">329</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.back" datatype="html">
@@ -2932,190 +2946,224 @@
         <source>Cargado</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">176,178</context>
+          <context context-type="linenumber">179,181</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.status.error" datatype="html">
         <source>Error</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">180,182</context>
+          <context context-type="linenumber">184,186</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.status.pending" datatype="html">
         <source>En cola</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">184,186</context>
+          <context context-type="linenumber">188,190</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.allOkDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de 1 archivo cargado como borrador.} other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                    borrador.
+                  }}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">225,229</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.summary.allOk" datatype="html">
         <source> <x id="INTERPOLATION" equiv-text="{{ summary().success }}"/> de <x id="INTERPOLATION_1" equiv-text="{{ summary().total }}"/> archivos cargados correctamente. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">220,222</context>
+          <context context-type="linenumber">235,237</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.summary.allFailed" datatype="html">
         <source> Ningún archivo se cargó correctamente. Revise los errores e intente nuevamente. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">227,229</context>
+          <context context-type="linenumber">243,245</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.partialDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. 1 falló.
+                    } other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. <x id="INTERPOLATION_2"/> fallaron.
+                    }}</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">253,260</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.summary.partial" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados. 1 falló.} other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados. <x id="INTERPOLATION_2"/> fallaron.
-                }}</source>
+                  }}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">234,238</context>
+          <context context-type="linenumber">267,271</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.metadataInfo" datatype="html">
         <source> Los metadatos comunes (<x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>categoría<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/> y <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>área<x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>) se aplican a todos los archivos del lote. Cada archivo conserva su propio título, editable arriba. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">251,253</context>
+          <context context-type="linenumber">285,287</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.sensitivityHint" datatype="html">
         <source>Se aplicará a todos los archivos del lote.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">333,336</context>
+          <context context-type="linenumber">371,374</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.raiseHint" datatype="html">
         <source>Si los documentos contienen datos sensibles, puede subir el nivel.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">346,347</context>
+          <context context-type="linenumber">384,385</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.submit" datatype="html">
         <source>{VAR_PLURAL, plural, =1 {Cargar 1 archivo} other {Cargar <x id="INTERPOLATION"/> archivos}}</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">379,382</context>
+          <context context-type="linenumber">417,420</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.submitting" datatype="html">
         <source>Subiendo…</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">387,389</context>
+          <context context-type="linenumber">425,427</context>
         </context-group>
       </trans-unit>
       <trans-unit id="common.close" datatype="html">
         <source>Cerrar</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
-          <context context-type="linenumber">392,393</context>
+          <context context-type="linenumber">430,431</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.dropzone.ariaLabel" datatype="html">
         <source>Zona de carga. Haga clic o arrastre archivos aquí.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="linenumber">162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.dropzone.addMoreAriaLabel" datatype="html">
         <source>Agregar más archivos. Puede añadir <x id="remaining" equiv-text="remaining"/> más.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">152</context>
+          <context context-type="linenumber">163</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.titleAriaLabel" datatype="html">
         <source>Título para <x id="fileName" equiv-text="fileName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">156</context>
+          <context context-type="linenumber">167</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.progressAriaLabel" datatype="html">
         <source>Progreso de carga de <x id="fileName" equiv-text="fileName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">160</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.removeAriaLabel" datatype="html">
         <source>Quitar <x id="fileName" equiv-text="fileName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">164</context>
+          <context context-type="linenumber">175</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.tooMany" datatype="html">
         <source>Solo puede cargar hasta <x id="max" equiv-text="MAX_BATCH_FILES"/> archivos a la vez.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">185</context>
+          <context context-type="linenumber">196</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.format" datatype="html">
         <source>&quot;<x id="fileName" equiv-text="file.name"/>&quot; tiene un formato no permitido. Use PDF, DOCX, XLSX, JPG o PNG.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">197</context>
+          <context context-type="linenumber">208</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.size" datatype="html">
         <source>&quot;<x id="fileName" equiv-text="file.name"/>&quot; supera los 10 MB permitidos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.noResponse" datatype="html">
         <source>Sin respuesta del servidor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">335</context>
+          <context context-type="linenumber">348</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.toast.title" datatype="html">
         <source>Carga finalizada</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">350</context>
+          <context context-type="linenumber">364</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.toast.description" datatype="html">
         <source><x id="success" equiv-text="body.totalSuccessful"/> de <x id="total" equiv-text="body.totalReceived"/> archivos cargados correctamente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">351</context>
+          <context context-type="linenumber">374</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.one" datatype="html">
+        <source>1 de 1 archivo cargado como borrador.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">378</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.other" datatype="html">
+        <source><x id="success" equiv-text="body.totalSuccessful"/> de <x id="total" equiv-text="body.totalReceived"/> archivos cargados como borrador.</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">379</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.invalidData" datatype="html">
         <source>Los datos del lote no son válidos. Revise el formulario.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">378</context>
+          <context context-type="linenumber">403</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.categoryNotFound" datatype="html">
         <source>La categoría seleccionada no existe o está inactiva.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">388</context>
+          <context context-type="linenumber">413</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.tooLarge" datatype="html">
         <source>El tamaño total del lote excede el límite del servidor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">394</context>
+          <context context-type="linenumber">419</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.batch.error.generic" datatype="html">
         <source>No fue posible cargar los documentos. Intente nuevamente en unos momentos.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
-          <context context-type="linenumber">399</context>
+          <context context-type="linenumber">424</context>
         </context-group>
       </trans-unit>
       <trans-unit id="documents.list.kicker" datatype="html">
@@ -4115,6 +4163,13 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/utils/date-formats.ts</context>
           <context context-type="linenumber">17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="workflow.approvalRequired.banner" datatype="html">
+        <source> Los documentos de esta categoría requieren aprobación. Se guardará como borrador y deberá enviarlo a revisión. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/workflow/approval-required-banner.component.ts</context>
+          <context context-type="linenumber">17,22</context>
         </context-group>
       </trans-unit>
     </body>

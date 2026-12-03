@@ -237,6 +237,10 @@
         </div>
       </div>
 
+      @if (approvalRequired()) {
+        <app-approval-required-banner />
+      }
+
       <!-- Fecha del documento -->
       <div class="field">
         <label class="field__label" for="documentDate">

@@ -57,12 +57,12 @@ campo opcional, unos 8 textos nuevos, tres specs unitarias nuevas y un caso E2E
 | API-01/08 | Sin lectura de `err.error`; toasts por `NotificationService`; manejo de errores intacto | ✅ |
 | FRM-* | Formularios sin campos nuevos; no se envía el estado del flujo (FR-006) | ✅ |
 | UI-01/02/09 | Tokens existentes (`--color-primary-light/border/dark`, `--space-*`, `--radius-md`); icono con `icon.size()` | ✅ |
-| UI-08 | El texto del banner usa `--text-base` (el banner de sensibilidad usa `--text-sm`, deuda que no se copia; R2) | ✅ |
+| UI-08 | **Excepción**: el texto del banner usa `--text-sm`, igual que el banner de sensibilidad, por decisión del usuario (ver Complexity Tracking) | ⚠️ |
 | CAL-01/02 | Textos en usted, con punto en oraciones; IDs `@@workflow.*` y `@@documents.*`; ICU `plural` en plantillas; en TS, dos IDs elegidos por código (R6); `message` del backend no se muestra | ✅ |
 | CAL-07/08 | Specs nuevas del banner y de ambos diálogos; E2E del aviso en el diálogo de subida | ✅ |
 | CAL-14 | Modelos como `interface`; `WorkflowStatus` existente | ✅ |
 
-**Resultado**: pasa sin excepciones. **Re-check tras la fase 1**: el diseño solo añade un
+**Resultado**: pasa con una excepción justificada (UI-08). **Re-check tras la fase 1**: el diseño solo añade un
 componente presentacional, dos campos opcionales y estado derivado local. Sigue pasando.
 
 ## Project Structure
@@ -117,9 +117,11 @@ cambio se concentra en los dos diálogos de carga de `documents`, con un banner 
 |------|---------|------------|
 | Dependencia | Backend con la HU-33 para probar contra la API real | Unitarios y E2E con API simulada no dependen de él; los fixtures ya tienen Actas con `requiresApproval: true` |
 | Texto | El aviso habla de "enviarlo a revisión", que llega con HU-35 en la misma entrega 1.2.0 | Coherente con el plan de entregas; no se despliega 1.2.0 sin HU-35 |
-| Visual | El banner (16 px) junto a los de sensibilidad (14 px) | Mismos colores, icono y forma; la diferencia de tamaño cumple UI-08 |
+| Visual | El banner junto a los de sensibilidad | Mismos colores, icono, forma y tamaño de texto (14 px) |
 | Visual (E2E) | Capturas existentes | No incluyen los diálogos de carga; no deberían cambiar |
 
 ## Complexity Tracking
 
-No hay violaciones de la constitución que justificar.
+| Violación | Por qué se necesita | Alternativa descartada |
+|-----------|---------------------|------------------------|
+| UI-08: el texto del banner (`app-approval-required-banner`) usa `--text-sm` (14 px) en lugar de `--text-base` | Decisión del usuario (2026-12-02): con 16 px se notaba la diferencia con el banner de sensibilidad heredada, que aparece en el mismo formulario | 16 px (cumple UI-08, pero se veía extraño junto al otro banner). **Alcance**: solo este banner. **Retiro**: junto con la deuda UI-08 de los banners de sensibilidad, subiendo ambos a la vez |
