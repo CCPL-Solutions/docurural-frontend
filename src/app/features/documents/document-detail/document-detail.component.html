@@ -31,6 +31,12 @@
           <span i18n="@@documents.submit.action">Enviar a revisión</span>
         </app-button>
       }
+      @if (canApprove()) {
+        <app-button class="header-actions-buttons" variant="primary" (click)="onApprove()">
+          <mat-icon>task_alt</mat-icon>
+          <span i18n="@@documents.approve.action">Aprobar</span>
+        </app-button>
+      }
     }
   </div>
 </app-page-header>

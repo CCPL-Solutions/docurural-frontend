@@ -82,10 +82,8 @@ describe('SubmitForReviewDialogComponent (HU-35)', () => {
       expect(host.querySelector('.dialog__message')?.textContent).toContain(
         '¿Enviar el documento ‘Acta 12’ a revisión? Mientras esté en revisión no podrá modificarlo.',
       );
-      expect(host.querySelector('.dialog__doc-title')?.textContent).toContain('Acta 12');
-      expect(host.querySelector('.dialog__doc-meta')?.textContent).toContain(
-        'subido por Ana Pérez',
-      );
+      expect(host.querySelector('.doc-card__title')?.textContent).toContain('Acta 12');
+      expect(host.querySelector('.doc-card__meta')?.textContent).toContain('subido por Ana Pérez');
     });
 
     it('el contador empieza en 0/500 y el campo limita a 500 caracteres', async () => {

@@ -1,0 +1,79 @@
+@use 'breakpoints' as bp;
+@use 'icons' as icon;
+
+// Tarjeta del documento de los diálogos del flujo (enviar a revisión, aprobar). Extraída del
+// diálogo de HU-35 (HU-37, research R3).
+:host {
+  display: block;
+  margin-top: var(--space-4);
+}
+
+.doc-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-divider);
+  background: var(--color-bg-subtle);
+}
+
+.doc-card__icon {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    @include icon.size(18px);
+  }
+}
+
+.doc-card__badge {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  font-size: var(--text-4xs);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  color: var(--color-text-inverse);
+  background: var(--color-primary);
+  border-radius: var(--radius-xs);
+  padding: 1px var(--space-1);
+  letter-spacing: 0.04em;
+}
+
+.doc-card__copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.doc-card__title {
+  font-size: var(--text-md);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-card__meta {
+  margin-top: var(--space-0-5);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@include bp.sm {
+  .doc-card {
+    gap: var(--space-2-5);
+  }
+}

@@ -162,6 +162,16 @@ describe('servicios de la API', () => {
       expect(req.request.method).toBe('POST');
       expect(req.request.body).toEqual({ note: 'Revisar' });
     });
+
+    it('approve hace POST a /documents/{id}/approve con el comentario tal cual (HU-37)', () => {
+      service.approve(48, { comment: 'Conforme' }).subscribe();
+      const req = http.expectOne(`${API}/documents/48/approve`);
+      expect(req.request.method).toBe('POST');
+      expect(req.request.body).toEqual({ comment: 'Conforme' });
+
+      service.approve(48, { comment: null }).subscribe();
+      expect(http.expectOne(`${API}/documents/48/approve`).request.body).toEqual({ comment: null });
+    });
   });
 
   describe('UsersService', () => {

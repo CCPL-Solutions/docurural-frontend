@@ -18,6 +18,7 @@ import {
 } from '../models/update-document.model';
 import { FilterOptionsResponse } from '../models/filter-options.model';
 import { SubmitDocumentRequest, SubmitDocumentResponse } from '../models/submit-document.model';
+import { ApproveDocumentRequest, ApproveDocumentResponse } from '../models/approve-document.model';
 
 @Injectable({ providedIn: 'root' })
 export class DocumentsService {
@@ -104,6 +105,13 @@ export class DocumentsService {
   submitForReview(id: number, body: SubmitDocumentRequest): Observable<SubmitDocumentResponse> {
     return this.http.post<SubmitDocumentResponse>(
       `${environment.apiBaseUrl}/documents/${id}/submit`,
+      body,
+    );
+  }
+
+  approve(id: number, body: ApproveDocumentRequest): Observable<ApproveDocumentResponse> {
+    return this.http.post<ApproveDocumentResponse>(
+      `${environment.apiBaseUrl}/documents/${id}/approve`,
       body,
     );
   }

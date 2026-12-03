@@ -15,6 +15,10 @@ import {
   SubmitForReviewDialogComponent,
   SubmitForReviewDialogResult,
 } from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
+import {
+  ApproveDocumentDialogComponent,
+  ApproveDocumentDialogResult,
+} from '../dialogs/approve-document-dialog/approve-document-dialog.component';
 import { DocumentDetailComponent } from './document-detail.component';
 
 const user = { id: 1, fullName: 'Ana Pérez', email: 'a@b.co', role: 'ADMIN' as const };
@@ -323,6 +327,200 @@ describe('DocumentDetailComponent: envío a revisión (HU-35)', () => {
       expect(getById).toHaveBeenCalledTimes(2);
       expect(el.querySelector('app-workflow-status-badge')?.textContent).toContain('En revisión');
       expect(submitButton()).toBeUndefined();
+    });
+  });
+});
+
+describe('DocumentDetailComponent: aprobación (HU-37)', () => {
+  const originalCreate = URL.createObjectURL;
+  const originalRevoke = URL.revokeObjectURL;
+  const approved: ApproveDocumentDialogResult = {
+    kind: 'approved',
+    response: {
+      id: 5,
+      workflowStatus: 'APPROVED',
+      cycleNumber: 1,
+      approvedBy: 9,
+      approvedAt: '2026-12-02T09:40:12',
+      comment: null,
+      fileHash: null,
+      fileHashNote: 'Sin hash disponible',
+      message: 'Documento aprobado',
+    },
+  };
+
+  let getById: ReturnType<typeof vi.fn>;
+  let getViewBlob: ReturnType<typeof vi.fn>;
+  let open: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:preview');
+    URL.revokeObjectURL = vi.fn();
+    getViewBlob = vi.fn(() => of(new Blob(['x'])));
+    open = vi.fn(() => ({ afterClosed: () => of(undefined) }));
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreate;
+    URL.revokeObjectURL = originalRevoke;
+  });
+
+  /** Documento de otro autor (id 2): el usuario de sesión (id 1) no es el autor. */
+  const reviewable = (
+    workflowStatus: WorkflowStatus = 'IN_REVIEW',
+    canApprove = true,
+  ): DocumentDetailResponse => ({
+    ...detail(workflowStatus),
+    uploadedBy: { id: 2, fullName: 'Luis Rojas' },
+    submittedAt: workflowStatus === 'IN_REVIEW' ? '2026-11-29T10:15:30' : null,
+    canApprove,
+  });
+
+  async function render(doc: DocumentDetailResponse) {
+    getById = vi.fn(() => of(doc));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: DocumentsService, useValue: { getById, getViewBlob } },
+        { provide: AuthService, useValue: { currentUser: signal(user) } },
+        {
+          provide: NotificationService,
+          useValue: { error: vi.fn(), success: vi.fn(), httpError: vi.fn() },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } },
+        },
+      ],
+    });
+    TestBed.overrideComponent(DocumentDetailComponent, {
+      add: { providers: [{ provide: MatDialog, useValue: { open } }] },
+    });
+    const fixture = TestBed.createComponent(DocumentDetailComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const headerButtons = () =>
+      Array.from(el.querySelectorAll<HTMLButtonElement>('app-page-header .header-actions button'));
+    const approveButton = () => headerButtons().find((b) => b.textContent?.includes('Aprobar'));
+    const downloadButton = () => headerButtons().find((b) => b.textContent?.includes('Descargar'));
+    const badge = () => el.querySelector('app-workflow-status-badge')?.textContent ?? '';
+    const metaText = () => el.querySelector('.meta-list')?.textContent ?? '';
+    return { fixture, headerButtons, approveButton, downloadButton, badge, metaText };
+  }
+
+  describe('acción en la cabecera (US1)', () => {
+    it('con la indicación del servidor muestra "Aprobar" después de Descargar', async () => {
+      const { headerButtons, approveButton, downloadButton } = await render(reviewable());
+
+      expect(approveButton()?.className).toContain('btn--primary');
+      expect(approveButton()?.querySelector('mat-icon')?.textContent).toBe('task_alt');
+      expect(downloadButton()?.className).toContain('btn--secondary');
+      const buttons = headerButtons();
+      expect(buttons.indexOf(approveButton()!)).toBeGreaterThan(buttons.indexOf(downloadButton()!));
+    });
+
+    it('abre el diálogo con los datos mínimos del documento', async () => {
+      const { fixture, approveButton } = await render(reviewable());
+
+      approveButton()!.click();
+      await fixture.whenStable();
+
+      expect(open).toHaveBeenCalledWith(
+        ApproveDocumentDialogComponent,
+        expect.objectContaining({
+          ...DIALOG_MD,
+          data: {
+            document: {
+              id: 5,
+              title: 'Acta de consejo',
+              fileFormat: 'PNG',
+              fileSizeBytes: 100,
+              uploadedByName: 'Luis Rojas',
+            },
+          },
+        }),
+      );
+    });
+
+    it('tras aprobar muestra Aprobado y oculta la acción y la fecha, sin recargar', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of(approved) }));
+      const { fixture, approveButton, downloadButton, badge, metaText } =
+        await render(reviewable());
+      expect(metaText()).toContain('Enviado a revisión');
+
+      approveButton()!.click();
+      await fixture.whenStable();
+
+      expect(badge()).toContain('Aprobado');
+      expect(approveButton()).toBeUndefined();
+      expect(downloadButton()?.className).toContain('btn--primary');
+      expect(metaText()).not.toContain('Enviado a revisión');
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(getViewBlob).toHaveBeenCalledTimes(1);
+    });
+
+    it('al cancelar no cambia nada', async () => {
+      const { fixture, approveButton, badge } = await render(reviewable());
+
+      approveButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(1);
+      expect(approveButton()).toBeDefined();
+      expect(badge()).toContain('En revisión');
+    });
+  });
+
+  describe('quién ve la acción (US2)', () => {
+    it('En revisión sin permiso según el servidor no la ve, aunque sea ADMIN', async () => {
+      const { approveButton, downloadButton } = await render(reviewable('IN_REVIEW', false));
+      expect(approveButton()).toBeUndefined();
+      expect(downloadButton()?.className).toContain('btn--primary');
+    });
+
+    it('sin la indicación (servidor anterior) no la ve', async () => {
+      const { approveButton } = await render({ ...reviewable(), canApprove: undefined });
+      expect(approveButton()).toBeUndefined();
+    });
+
+    it.each(['NOT_REQUIRED', 'APPROVED', 'ARCHIVED'] as const)(
+      'en %s no la ve aunque el servidor la indique',
+      async (status) => {
+        const { approveButton, downloadButton } = await render(reviewable(status, true));
+        expect(approveButton()).toBeUndefined();
+        expect(downloadButton()?.className).toContain('btn--primary');
+      },
+    );
+
+    it('en Borrador solo se ofrece el envío a revisión', async () => {
+      const { approveButton, headerButtons } = await render(reviewable('DRAFT', true));
+      expect(approveButton()).toBeUndefined();
+      expect(headerButtons().some((b) => b.textContent?.includes('Enviar a revisión'))).toBe(true);
+    });
+
+    it('un documento Sin flujo conserva la cabecera de siempre', async () => {
+      const { headerButtons } = await render(detail('NOT_REQUIRED'));
+      // "Volver" es un enlace, no un botón.
+      expect(headerButtons().map((b) => b.textContent?.replace(/\s+/g, '').trim())).toEqual([
+        'editEditarmetadatos',
+        'downloadDescargar',
+      ]);
+    });
+  });
+
+  describe('conflicto (US3)', () => {
+    it('si otro usuario ya lo procesó recarga la ficha con su estado real', async () => {
+      open = vi.fn(() => ({ afterClosed: () => of({ kind: 'conflict' }) }));
+      const { fixture, approveButton, badge } = await render(reviewable());
+      getById.mockReturnValue(of(reviewable('APPROVED', false)));
+
+      approveButton()!.click();
+      await fixture.whenStable();
+
+      expect(getById).toHaveBeenCalledTimes(2);
+      expect(getById).toHaveBeenLastCalledWith(5);
+      expect(badge()).toContain('Aprobado');
+      expect(approveButton()).toBeUndefined();
     });
   });
 });

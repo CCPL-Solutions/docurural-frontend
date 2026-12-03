@@ -10,7 +10,6 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { DocumentFormat } from '@core/models/document-format.model';
 import {
   MAX_SUBMIT_NOTE_LENGTH,
   SubmitDocumentRequest,
@@ -20,20 +19,14 @@ import { DocumentsService } from '@core/services/documents.service';
 import { NotificationService } from '@core/services/notification.service';
 import { AlertComponent } from '@shared/components/alert/alert.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
-import { formatFileSize } from '@shared/utils/file-size';
+import {
+  DialogDocumentCardComponent,
+  DialogDocumentSummary,
+} from '../dialog-document-card/dialog-document-card.component';
 
-/**
- * Datos mínimos del documento: la ficha y el listado tienen modelos distintos y cada uno construye
- * este objeto (HU-35, research R2).
- */
+/** Datos mínimos del documento (HU-35, research R2); la tarjeta es compartida (HU-37). */
 export interface SubmitForReviewDialogData {
-  document: {
-    id: number;
-    title: string;
-    fileFormat: DocumentFormat;
-    fileSizeBytes: number;
-    uploadedByName: string;
-  };
+  document: DialogDocumentSummary;
 }
 
 /** `undefined` al cancelar. Con `conflict` la vista recarga para mostrar el estado real. */
@@ -45,7 +38,13 @@ export type SubmitForReviewDialogResult =
 @Component({
   selector: 'app-submit-for-review-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatDialogModule, MatIconModule, AlertComponent, ButtonComponent],
+  imports: [
+    MatDialogModule,
+    MatIconModule,
+    AlertComponent,
+    ButtonComponent,
+    DialogDocumentCardComponent,
+  ],
   templateUrl: './submit-for-review-dialog.component.html',
   styleUrl: './submit-for-review-dialog.component.scss',
 })
@@ -76,10 +75,6 @@ export class SubmitForReviewDialogComponent {
 
   protected onNoteInput(value: string): void {
     this.note.set(value);
-  }
-
-  protected formatSize(bytes: number): string {
-    return formatFileSize(bytes);
   }
 
   protected confirm(): void {

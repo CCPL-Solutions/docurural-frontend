@@ -18,19 +18,7 @@
     </div>
   </div>
 
-  <div class="dialog__doc-card">
-    <div class="dialog__doc-icon" aria-hidden="true">
-      <mat-icon>description</mat-icon>
-      <span class="dialog__doc-badge">{{ data.document.fileFormat }}</span>
-    </div>
-    <div class="dialog__doc-copy">
-      <div class="dialog__doc-title">{{ data.document.title }}</div>
-      <div class="dialog__doc-meta" i18n="@@documents.submit.dialog.docMeta">
-        {{ data.document.fileFormat }} · {{ formatSize(data.document.fileSizeBytes) }} · subido por
-        {{ data.document.uploadedByName }}
-      </div>
-    </div>
-  </div>
+  <app-dialog-document-card [document]="data.document" />
 
   <div class="field dialog__note">
     <div class="field__label-row">

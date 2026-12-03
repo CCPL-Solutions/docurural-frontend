@@ -24,7 +24,7 @@ import { NotificationService } from '@core/services/notification.service';
 import { DocumentDetailResponse, isPreviewableFormat } from '@core/models/document-detail.model';
 import { DOCUMENT_FORMAT_LABELS } from '@core/models/document-format.model';
 import { formatFileSize } from '@shared/utils/file-size';
-import { canEditDocument, canSubmitForReview } from '@core/auth/permissions';
+import { canApproveDocument, canEditDocument, canSubmitForReview } from '@core/auth/permissions';
 import { ButtonVariant } from '@shared/components/button/button.component';
 import { DATE_FORMAT, DATE_TIME_FORMAT } from '@shared/utils/date-formats';
 import { userInitials } from '@shared/utils/user-initials';
@@ -38,6 +38,12 @@ import {
   SubmitForReviewDialogData,
   SubmitForReviewDialogResult,
 } from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
+import {
+  ApproveDocumentDialogComponent,
+  ApproveDocumentDialogData,
+  ApproveDocumentDialogResult,
+} from '../dialogs/approve-document-dialog/approve-document-dialog.component';
+import { DialogDocumentSummary } from '../dialogs/dialog-document-card/dialog-document-card.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
@@ -148,9 +154,18 @@ export class DocumentDetailComponent implements OnInit {
     return canSubmitForReview(user.role, user.id, meta.uploadedBy.id, meta.workflowStatus);
   });
 
-  /** Mientras se ofrece el envío, es la acción principal y Descargar pasa a secundario. */
+  /** Lo decide el servidor (`canApprove`); la ficha solo lo obedece (HU-37, research R1). */
+  protected readonly canApprove = computed(() => {
+    const meta = this.metadata();
+    return meta !== null && canApproveDocument(meta);
+  });
+
+  /**
+   * Mientras se ofrece enviar o aprobar (nunca a la vez), esa es la acción principal y Descargar
+   * pasa a secundario.
+   */
   protected readonly downloadVariant = computed<ButtonVariant>(() =>
-    this.canSubmit() ? 'secondary' : 'primary',
+    this.canSubmit() || this.canApprove() ? 'secondary' : 'primary',
   );
 
   /** Fecha del envío del ciclo en curso; solo En revisión y si el servidor la informa (FR-006). */
@@ -236,15 +251,7 @@ export class DocumentDetailComponent implements OnInit {
       SubmitForReviewDialogResult
     >(SubmitForReviewDialogComponent, {
       ...DIALOG_MD,
-      data: {
-        document: {
-          id: meta.id,
-          title: meta.title,
-          fileFormat: meta.fileFormat,
-          fileSizeBytes: meta.fileSizeBytes,
-          uploadedByName: meta.uploadedBy.fullName,
-        },
-      },
+      data: { document: this.dialogSummary(meta) },
     });
     ref
       .afterClosed()
@@ -253,6 +260,35 @@ export class DocumentDetailComponent implements OnInit {
         if (result?.kind === 'submitted') {
           const { workflowStatus, submittedAt } = result.response;
           this.metadata.update((m) => m && { ...m, workflowStatus, submittedAt });
+        } else if (result?.kind === 'conflict') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras aprobar, la ficha toma el estado de la respuesta y apaga `canApprove` (la regla del
+   * servidor ya no puede cumplirse fuera de En revisión) sin volver a pedir el archivo. Ante el
+   * conflicto se recarga entera: otro usuario lo aprobó o lo devolvió (HU-37, research R6).
+   */
+  protected onApprove(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      ApproveDocumentDialogComponent,
+      ApproveDocumentDialogData,
+      ApproveDocumentDialogResult
+    >(ApproveDocumentDialogComponent, {
+      ...DIALOG_MD,
+      data: { document: this.dialogSummary(meta) },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'approved') {
+          const { workflowStatus } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, canApprove: false });
         } else if (result?.kind === 'conflict') {
           this.load$.next(this.docId);
         }
@@ -276,6 +312,17 @@ export class DocumentDetailComponent implements OnInit {
     const el = this.imageContainer()?.nativeElement;
     if (!el) return;
     el.requestFullscreen?.().catch(() => {});
+  }
+
+  /** Datos mínimos que muestran los diálogos del flujo (tarjeta del documento). */
+  private dialogSummary(meta: DocumentDetailResponse): DialogDocumentSummary {
+    return {
+      id: meta.id,
+      title: meta.title,
+      fileFormat: meta.fileFormat,
+      fileSizeBytes: meta.fileSizeBytes,
+      uploadedByName: meta.uploadedBy.fullName,
+    };
   }
 
   private fetchMetadata(id: number): Observable<DocumentDetailResponse> {
