@@ -1,0 +1,49 @@
+@use 'breakpoints' as bp;
+@use 'icons' as icon;
+
+// Estilos específicos del diálogo de devolución (HU-38). Sigue el esqueleto del diálogo de
+// aprobar (HU-37). Estructura base (.dialog, .dialog__header, .dialog__icon, .dialog__copy,
+// .dialog__title, .dialog__message, .dialog__actions): globales (_confirmation-dialog.scss).
+// Campo de observaciones: clases globales de _form-field.scss. Tarjeta del documento:
+// `app-dialog-document-card` (HU-37).
+:host {
+  --mat-dialog-with-actions-content-padding: 0;
+  --mat-dialog-actions-padding: 0;
+  --mat-dialog-headline-padding: 0;
+}
+
+.dialog {
+  overflow-x: clip;
+}
+
+// ─── Icono de cabecera en el color primario (acción no destructiva) ──────────
+.dialog__icon {
+  margin-top: var(--space-2);
+
+  &--primary {
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+  }
+}
+
+// ─── Observaciones del revisor ─────────────────────────────────────────────────
+.dialog__comment {
+  margin-top: var(--space-5);
+  min-width: 0;
+}
+
+@include bp.sm {
+  .dialog__icon {
+    width: 40px;
+    height: 40px;
+    margin-top: var(--space-1-5);
+
+    mat-icon {
+      @include icon.size(18px);
+    }
+  }
+
+  .dialog__title {
+    font-size: var(--text-md);
+  }
+}

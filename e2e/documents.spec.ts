@@ -410,3 +410,99 @@ test.describe('Documentos: aprobación (HU-37)', () => {
     await expect(approveButton(page)).toHaveCount(0);
   });
 });
+
+test.describe('Documentos: devolución con observaciones (HU-38)', () => {
+  const doc = DOCUMENTS[2];
+  const detailBody = (workflowStatus: string, canApprove: boolean) => ({
+    ...doc,
+    workflowStatus,
+    canApprove,
+    submittedAt: workflowStatus === 'IN_REVIEW' ? '2026-09-23T10:15:30' : null,
+    description: 'Documento de prueba',
+    category: { id: 1, name: doc.category },
+    originalFileName: `${doc.title}.png`,
+    uploadedBy: { id: 99, fullName: 'Luis Rojas' },
+  });
+  const COMMENT = 'Falta la firma del rector en la página 2.';
+  const returned = {
+    id: doc.id,
+    workflowStatus: 'DRAFT',
+    cycleNumber: 1,
+    returnedBy: 1,
+    returnedAt: '2026-09-24T09:40:12',
+    comment: COMMENT,
+    message: 'Documento devuelto al autor con sus observaciones',
+  };
+  const returnButton = (page: Page) =>
+    page.getByRole('button', { name: 'Devolver con observaciones', exact: true });
+
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('ADMIN');
+  });
+
+  test('devuelve un documento en revisión desde la ficha', async ({ page }) => {
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody('IN_REVIEW', true) }),
+    );
+    const bodies: unknown[] = [];
+    await page.route(`**/api/documents/${doc.id}/return`, (route) => {
+      bodies.push(route.request().postDataJSON());
+      return route.fulfill({ json: returned });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await returnButton(page).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByText('¿Devolver el documento?')).toBeVisible();
+    const field = dialog.getByLabel(/Observaciones/);
+    const confirm = dialog.getByRole('button', { name: 'Devolver', exact: true });
+
+    await field.fill('Revisar');
+    await confirm.click();
+    await expect(
+      dialog.getByText('Las observaciones deben tener al menos 10 caracteres.'),
+    ).toBeVisible();
+    expect(bodies).toHaveLength(0);
+
+    await field.fill(`  ${COMMENT}  `);
+    await confirm.click();
+
+    await expect(
+      page.locator('app-toast').getByText('Documento devuelto al autor con sus observaciones'),
+    ).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('Borrador')).toBeVisible();
+    await expect(returnButton(page)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Aprobar', exact: true })).toHaveCount(0);
+    expect(bodies).toEqual([{ comment: COMMENT }]);
+  });
+
+  test('recarga la ficha si otro usuario ya procesó el documento', async ({ page }) => {
+    let status = 'IN_REVIEW';
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody(status, status === 'IN_REVIEW') }),
+    );
+    await page.route(`**/api/documents/${doc.id}/return`, (route) => {
+      status = 'APPROVED';
+      return route.fulfill({
+        status: 409,
+        json: { message: 'El documento ya fue procesado por otro usuario. Actualice la pantalla' },
+      });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await returnButton(page).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.getByLabel(/Observaciones/).fill(COMMENT);
+    await dialog.getByRole('button', { name: 'Devolver', exact: true }).click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudo devolver el documento')).toBeVisible();
+    await expect(
+      toast.getByText(
+        'El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.',
+      ),
+    ).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('Aprobado')).toBeVisible();
+    await expect(returnButton(page)).toHaveCount(0);
+  });
+});
