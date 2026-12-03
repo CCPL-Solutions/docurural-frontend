@@ -4667,6 +4667,130 @@
           <context context-type="linenumber">379</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="documents.submit.action" datatype="html">
+        <source>Enviar a revisión</source>
+        <target state="final">Submit for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-row-actions.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
+          <context context-type="linenumber">247,248</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.actionAriaLabel" datatype="html">
+        <source>Enviar a revisión: <x id="title" equiv-text="title"/></source>
+        <target state="final">Submit for review: <x id="title" equiv-text="title"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-labels.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.title" datatype="html">
+        <source> ¿Enviar a revisión? </source>
+        <target state="final">Submit for review?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.message" datatype="html">
+        <source> ¿Enviar el documento ‘<x id="INTERPOLATION" equiv-text="{{ data.document.title }}"/>’ a revisión? Mientras esté en revisión no podrá modificarlo. </source>
+        <target state="final">Submit the document ‘<x id="INTERPOLATION" equiv-text="{{ data.document.title }}"/>’ for review? While it is in review you will not be able to modify it.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.docMeta" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ data.document.fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ formatSize(data.document.fileSizeBytes) }}"/> · subido por <x id="INTERPOLATION_2" equiv-text="{{ data.document.uploadedByName }}"/> </source>
+        <target state="final"><x id="INTERPOLATION" equiv-text="{{ data.document.fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ formatSize(data.document.fileSizeBytes) }}"/> · uploaded by <x id="INTERPOLATION_2" equiv-text="{{ data.document.uploadedByName }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">29,32</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.noteLabel" datatype="html">
+        <source>Nota para el revisor</source>
+        <target state="final">Note for the reviewer</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.successTitle" datatype="html">
+        <source>Documento enviado a revisión</source>
+        <target state="final">Document submitted for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” quedó en revisión.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is now in review.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.conflictTitle" datatype="html">
+        <source>No se pudo enviar a revisión</source>
+        <target state="final">Could not submit for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.conflictDescription" datatype="html">
+        <source>El documento ya no está en borrador. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document is no longer a draft. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.forbidden" datatype="html">
+        <source>No tiene permisos para enviar este documento.</source>
+        <target state="final">You do not have permission to submit this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.generic" datatype="html">
+        <source>No fue posible enviar el documento a revisión. Intente nuevamente.</source>
+        <target state="final">The document could not be submitted for review. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.submittedAt" datatype="html">
+        <source>Enviado a revisión</source>
+        <target state="final">Submitted for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">248,249</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

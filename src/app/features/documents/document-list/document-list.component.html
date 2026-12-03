@@ -185,6 +185,7 @@
                 [currentUserId]="currentUser()?.id ?? null"
                 [downloading]="downloadingIds().has(doc.id)"
                 (download)="onDownload($event)"
+                (sendToReview)="onSendToReview($event)"
                 (edit)="onEdit($event)"
                 (delete)="onDelete($event)"
               />
@@ -241,6 +242,16 @@
               <mat-icon>download</mat-icon>
             }
           </app-icon-button>
+          @if (canSubmit(doc)) {
+            <app-icon-button
+              tooltip="Enviar a revisión"
+              i18n-tooltip="@@documents.submit.action"
+              [ariaLabel]="sendToReviewAriaLabel(doc.title)"
+              (click)="onSendToReview(doc)"
+            >
+              <mat-icon>send</mat-icon>
+            </app-icon-button>
+          }
           @if (canEdit(doc)) {
             <button
               type="button"

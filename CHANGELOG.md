@@ -18,6 +18,21 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   el servidor: "Documento cargado como borrador" en la carga individual y, en la múltiple, el estado
   "Borrador" en cada fila y un resumen "cargados como borrador" cuando todos los archivos cargados
   quedaron así. Las cargas en categorías sin aprobación no cambian.
+- Añadido el **envío de documentos a revisión** (HU-35): el autor de un documento en Borrador (ADMIN
+  o EDITOR) o cualquier ADMIN ven la acción "Enviar a revisión" en la cabecera de la ficha (como
+  acción principal; Descargar pasa a secundaria) y como icono en las filas y tarjetas del listado.
+  Un diálogo de confirmación (`app-submit-for-review-dialog`) permite dejar una nota opcional para el
+  revisor de hasta 500 caracteres. Tras el envío, la ficha muestra el estado "En revisión" y la fecha
+  "Enviado a revisión" sin recargar el visor, y el listado se actualiza conservando la página, la
+  búsqueda y los filtros. Si otro usuario ya lo envió, se avisa y la pantalla se recarga sola con el
+  estado real; los errores de permisos, documento inexistente o red se explican en el diálogo, que
+  conserva la nota para reintentar. La regla de quién puede enviar vive en `canSubmitForReview`
+  (`core/auth/permissions.ts`).
+
+### Changed
+
+- `DocumentRowActionsComponent` pasa su plantilla a `templateUrl`: superaba las 40 líneas que admite
+  una plantilla inline (CMP-08).
 
 ## [1.1.0] - 2026-11-30
 

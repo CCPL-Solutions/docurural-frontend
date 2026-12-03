@@ -14,7 +14,7 @@
       }
       <app-button
         class="header-actions-buttons"
-        variant="primary"
+        [variant]="downloadVariant()"
         [loading]="downloading()"
         (click)="onDownload()"
       >
@@ -25,6 +25,12 @@
           <span i18n="@@download.button.download">Descargar</span>
         }
       </app-button>
+      @if (canSubmit()) {
+        <app-button class="header-actions-buttons" variant="primary" (click)="onSendToReview()">
+          <mat-icon>send</mat-icon>
+          <span i18n="@@documents.submit.action">Enviar a revisión</span>
+        </app-button>
+      }
     }
   </div>
 </app-page-header>
@@ -237,6 +243,12 @@
           <dt i18n="@@document.field.uploadDate">Fecha de carga</dt>
           <dd>{{ metadata()!.createdAt | date: dateTimeFormat }}</dd>
         </div>
+        @if (submittedAt(); as submittedAt) {
+          <div class="meta-list__item">
+            <dt i18n="@@document.field.submittedAt">Enviado a revisión</dt>
+            <dd>{{ submittedAt | date: dateTimeFormat }}</dd>
+          </div>
+        }
       </dl>
     </aside>
   </section>

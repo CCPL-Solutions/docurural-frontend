@@ -201,3 +201,128 @@ test.describe('Documentos: estado del flujo (HU-42)', () => {
     await expect(toast.getByText('No tiene permisos para acceder a este documento.')).toBeVisible();
   });
 });
+
+// HU-35: envío a revisión desde la ficha y el listado. El documento 3 (Acta de consejo directivo)
+// lo subió el usuario de la sesión (id 1); cada test simula su estado y el POST de envío.
+test.describe('Documentos: envío a revisión (HU-35)', () => {
+  const doc = DOCUMENTS[2];
+  const detailBody = (workflowStatus: string, submittedAt: string | null = null) => ({
+    ...doc,
+    workflowStatus,
+    submittedAt,
+    description: 'Documento de prueba',
+    category: { id: 1, name: doc.category },
+    originalFileName: `${doc.title}.png`,
+    uploadedBy: { id: doc.uploadedById, fullName: doc.uploadedBy },
+  });
+  const submitted = {
+    id: doc.id,
+    workflowStatus: 'IN_REVIEW',
+    cycleNumber: 1,
+    submittedAt: '2026-09-23T10:15:30',
+    message: 'Documento enviado a revisión',
+  };
+
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('ADMIN');
+  });
+
+  test('envía un borrador a revisión desde la ficha', async ({ page }) => {
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody('DRAFT') }),
+    );
+    let body: unknown;
+    await page.route(`**/api/documents/${doc.id}/submit`, (route) => {
+      body = route.request().postDataJSON();
+      return route.fulfill({ json: submitted });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await page.getByRole('button', { name: 'Enviar a revisión' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog.getByText('¿Enviar a revisión?')).toBeVisible();
+    await dialog.getByLabel(/Nota para el revisor/).fill('Revisar la lista de asistentes.');
+    await dialog.getByRole('button', { name: 'Enviar a revisión' }).click();
+
+    await expect(page.locator('app-toast').getByText('Documento enviado a revisión')).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('En revisión')).toBeVisible();
+    await expect(page.locator('.meta-list').getByText('Enviado a revisión')).toBeVisible();
+    await expect(page.locator('.meta-list').getByText('23/09/2026, 10:15 a. m.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Enviar a revisión' })).toHaveCount(0);
+    expect(body).toEqual({ note: 'Revisar la lista de asistentes.' });
+  });
+
+  test('envía un borrador a revisión desde el listado', async ({ page }) => {
+    let status = 'DRAFT';
+    const listRequests: URL[] = [];
+    await page.route(
+      (url) => url.pathname.endsWith('/api/documents'),
+      (route) => {
+        listRequests.push(new URL(route.request().url()));
+        return route.fulfill({
+          json: {
+            totalDocuments: 1,
+            totalPages: 1,
+            currentPage: 1,
+            pageSize: 10,
+            searchTerm: 'acta',
+            activeFilters: null,
+            documents: [{ ...doc, workflowStatus: status }],
+          },
+        });
+      },
+    );
+    let body: unknown;
+    await page.route(`**/api/documents/${doc.id}/submit`, (route) => {
+      body = route.request().postDataJSON();
+      status = 'IN_REVIEW';
+      return route.fulfill({ json: submitted });
+    });
+    await page.goto('/documents');
+    await page.getByLabel('Campo de búsqueda de documentos').fill('acta');
+    await page.getByLabel('Campo de búsqueda de documentos').press('Enter');
+    await expect.poll(() => listRequests.at(-1)?.searchParams.get('q')).toBe('acta');
+
+    const sendButton = page
+      .locator('table')
+      .getByRole('button', { name: `Enviar a revisión: ${doc.title}` });
+    await sendButton.click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Enviar a revisión' }).click();
+
+    await expect(page.locator('app-toast').getByText('Documento enviado a revisión')).toBeVisible();
+    await expect(page.locator('table tbody tr').getByText('En revisión')).toBeVisible();
+    await expect(sendButton).toHaveCount(0);
+    expect(body).toEqual({ note: null });
+    expect(listRequests.at(-1)?.searchParams.get('q')).toBe('acta');
+  });
+
+  test('recarga la ficha si el documento ya no está en borrador', async ({ page }) => {
+    let status = 'DRAFT';
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({
+        json: detailBody(status, status === 'IN_REVIEW' ? submitted.submittedAt : null),
+      }),
+    );
+    await page.route(`**/api/documents/${doc.id}/submit`, (route) => {
+      status = 'IN_REVIEW';
+      return route.fulfill({
+        status: 409,
+        json: { message: 'El documento ya no está en borrador. Actualice la pantalla' },
+      });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await page.getByRole('button', { name: 'Enviar a revisión' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Enviar a revisión' }).click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudo enviar a revisión')).toBeVisible();
+    await expect(
+      toast.getByText(
+        'El documento ya no está en borrador. La pantalla se actualizó con su estado actual.',
+      ),
+    ).toBeVisible();
+    await expect(page.locator('app-page-header').getByText('En revisión')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Enviar a revisión' })).toHaveCount(0);
+  });
+});
