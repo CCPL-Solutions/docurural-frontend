@@ -7,6 +7,18 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.2.0] - YYYY-MM-DD
+
+### Added
+
+- Añadida la **carga de documentos en estado Borrador** (HU-33): al elegir una categoría que
+  requiere aprobación, los formularios de carga individual y múltiple muestran bajo la fila
+  Categoría / Área un aviso de que el documento se guardará como borrador y deberá enviarse a
+  revisión (componente `app-approval-required-banner`). La confirmación sigue el estado que devuelve
+  el servidor: "Documento cargado como borrador" en la carga individual y, en la múltiple, el estado
+  "Borrador" en cada fila y un resumen "cargados como borrador" cuando todos los archivos cargados
+  quedaron así. Las cargas en categorías sin aprobación no cambian.
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

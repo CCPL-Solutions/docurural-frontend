@@ -1,5 +1,6 @@
 import { DocumentFormat } from './document-format.model';
 import { SensitivityLevel } from './sensitivity-level.model';
+import { WorkflowStatus } from './workflow-status.model';
 
 // Las áreas son valores que se guardan en el backend y nombres propios de la institución: no se
 // traducen (Fase 8).
@@ -41,6 +42,11 @@ export interface UploadDocumentResponse {
   createdAt: string;
   message: string;
   sensitivityLevel: SensitivityLevel;
+  /**
+   * Estado del flujo con que quedó el documento (HU-33): `DRAFT` o `NOT_REQUIRED`. Ausente con un
+   * servidor anterior a HU-33: se trata como Sin flujo.
+   */
+  workflowStatus?: WorkflowStatus;
 }
 
 export const MAX_BATCH_FILES = 5;
@@ -50,6 +56,8 @@ export interface BatchUploadItemResult {
   success: boolean;
   documentId: number | null;
   errorMessage: string | null;
+  /** Estado del flujo del documento creado (HU-33); `null` en los archivos fallidos. */
+  workflowStatus?: WorkflowStatus | null;
 }
 
 export interface BatchUploadDocumentResponse {

@@ -4605,6 +4605,68 @@
           <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="workflow.approvalRequired.banner" datatype="html">
+        <source> Los documentos de esta categoría requieren aprobación. Se guardará como borrador y deberá enviarlo a revisión. </source>
+        <target state="final">Documents in this category require approval. It will be saved as a draft and you will need to submit it for review.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/workflow/approval-required-banner.component.ts</context>
+          <context context-type="linenumber">17,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftTitle" datatype="html">
+        <source>Documento cargado como borrador</source>
+        <target state="final">Document uploaded as a draft</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">273</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftDescription" datatype="html">
+        <source>&quot;<x id="title" equiv-text="res.title"/>&quot; quedó como borrador. Envíelo a revisión cuando esté listo.</source>
+        <target state="final">&quot;<x id="title" equiv-text="res.title"/>&quot; was saved as a draft. Submit it for review when it is ready.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">274</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.allOkDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de 1 archivo cargado como borrador.} other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                    borrador.
+                  }}</source>
+        <target state="final">{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> of 1 file uploaded as a draft.} other {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">225,229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.partialDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. 1 falló.
+                    } other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. <x id="INTERPOLATION_2"/> fallaron.
+                    }}</source>
+        <target state="final">{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts. 1 failed.} other {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts. <x id="INTERPOLATION_2"/> failed.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">253,260</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.one" datatype="html">
+        <source>1 de 1 archivo cargado como borrador.</source>
+        <target state="final">1 of 1 file uploaded as a draft.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">378</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.other" datatype="html">
+        <source><x id="success" equiv-text="body.totalSuccessful"/> de <x id="total" equiv-text="body.totalReceived"/> archivos cargados como borrador.</source>
+        <target state="final"><x id="success" equiv-text="body.totalSuccessful"/> of <x id="total" equiv-text="body.totalReceived"/> files uploaded as drafts.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">379</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

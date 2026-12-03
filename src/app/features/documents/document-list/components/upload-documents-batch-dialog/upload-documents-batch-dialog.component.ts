@@ -35,10 +35,12 @@ import {
   RESPONSIBLE_AREAS,
 } from '@core/models/upload-document.model';
 import { SensitivityLevel } from '@core/models/sensitivity-level.model';
+import { WORKFLOW_STATUS_LABELS } from '@core/models/workflow-status.model';
 import { SensitivityLockBannerComponent } from '@shared/sensitivity/sensitivity-lock-banner.component';
 import { SensitivityInheritedBannerComponent } from '@shared/sensitivity/sensitivity-inherited-banner.component';
 import { SensitivityRadioComponent } from '@shared/sensitivity/sensitivity-radio.component';
 import { SensitivityMobileFieldComponent } from '@shared/sensitivity/sensitivity-mobile-field.component';
+import { ApprovalRequiredBannerComponent } from '@shared/workflow/approval-required-banner.component';
 import { formatFileSize } from '@shared/utils/file-size';
 import { BatchFileItem, BatchFileStatus } from './batch-file-item.model';
 import { v4 as uuidv4 } from 'uuid';
@@ -76,6 +78,7 @@ type Phase = 'compose' | 'uploading' | 'done';
     SensitivityInheritedBannerComponent,
     SensitivityRadioComponent,
     SensitivityMobileFieldComponent,
+    ApprovalRequiredBannerComponent,
   ],
   templateUrl: './upload-documents-batch-dialog.component.html',
   styleUrl: './upload-documents-batch-dialog.component.scss',
@@ -105,6 +108,7 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
 
   protected readonly areas = RESPONSIBLE_AREAS;
   protected readonly maxBatchFiles = MAX_BATCH_FILES;
+  protected readonly draftLabel = WORKFLOW_STATUS_LABELS.DRAFT;
   protected readonly maxTitleLength = MAX_TITLE_LENGTH;
 
   protected readonly messages = DOCUMENT_FORM_MESSAGES;
@@ -130,6 +134,10 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
     () => this.selectedCategory()?.defaultSensitivityLevel ?? 'INTERNAL',
   );
   protected readonly sensitivityLocked = computed(() => this.categoryDefault() !== 'INTERNAL');
+  /** La categoría elegida requiere aprobación: el documento quedará en Borrador (HU-33). */
+  protected readonly approvalRequired = computed(
+    () => this.selectedCategory()?.requiresApproval === true,
+  );
   protected readonly editorRole = computed(() => isEditor(this.auth.currentUser()?.role));
 
   constructor() {
@@ -138,10 +146,13 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
 
   protected readonly summary = computed(() => {
     const items = this.files();
+    const succeeded = items.filter((f) => f.status === 'success');
     return {
-      success: items.filter((f) => f.status === 'success').length,
+      success: succeeded.length,
       failed: items.filter((f) => f.status === 'error').length,
       total: items.length,
+      /** Todos los archivos cargados quedaron en Borrador (HU-33, R5). */
+      allDraft: succeeded.length > 0 && succeeded.every((f) => f.workflowStatus === 'DRAFT'),
     };
   });
 
@@ -211,6 +222,7 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
         status: 'pending',
         errorMessage: null,
         documentId: null,
+        workflowStatus: null,
       });
     }
 
@@ -332,6 +344,7 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
           return {
             ...item,
             status: 'error' as BatchFileStatus,
+            workflowStatus: null,
             errorMessage: $localize`:@@documents.batch.error.noResponse:Sin respuesta del servidor.`,
           };
         }
@@ -339,6 +352,7 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
           ...item,
           status: (result.success ? 'success' : 'error') as BatchFileStatus,
           documentId: result.documentId,
+          workflowStatus: result.workflowStatus ?? null,
           errorMessage: result.errorMessage,
         };
       }),
@@ -348,10 +362,21 @@ export class UploadDocumentsBatchDialogComponent implements OnInit {
     if (body.totalSuccessful > 0) {
       this.notifications.success(
         $localize`:@@documents.batch.toast.title:Carga finalizada`,
-        $localize`:@@documents.batch.toast.description:${body.totalSuccessful}:success: de ${body.totalReceived}:total: archivos cargados correctamente.`,
+        this.batchToastDescription(body),
       );
     }
     this.phase.set('done');
+  }
+
+  /** Descripción del toast del lote: menciona el borrador si todos los cargados quedaron así (R5/R6). */
+  private batchToastDescription(body: BatchUploadDocumentResponse): string {
+    if (!this.summary().allDraft) {
+      return $localize`:@@documents.batch.toast.description:${body.totalSuccessful}:success: de ${body.totalReceived}:total: archivos cargados correctamente.`;
+    }
+    // `$localize` no admite ICU: el singular se elige aquí, no en un binding (CAL-02).
+    return body.totalReceived === 1
+      ? $localize`:@@documents.batch.toast.draftDescription.one:1 de 1 archivo cargado como borrador.`
+      : $localize`:@@documents.batch.toast.draftDescription.other:${body.totalSuccessful}:success: de ${body.totalReceived}:total: archivos cargados como borrador.`;
   }
 
   /** Deja el formulario editable tras un error (la sensibilidad sigue bloqueada si procede). */
