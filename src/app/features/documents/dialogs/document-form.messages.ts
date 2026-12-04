@@ -1,4 +1,8 @@
 import { MAX_DESCRIPTION_LENGTH, MAX_TITLE_LENGTH } from '@core/models/upload-document.model';
+import {
+  MAX_CHANGE_REASON_LENGTH,
+  MIN_CHANGE_REASON_LENGTH,
+} from '@core/models/update-document.model';
 import { FieldErrorMessages } from '@shared/forms/field-error';
 
 /**
@@ -24,6 +28,12 @@ export const DOCUMENT_FORM_MESSAGES = {
   },
   sensitivityLevel: {
     required: $localize`:@@documents.form.sensitivity.required:Debe seleccionar el nivel de sensibilidad del documento.`,
+  },
+  // Motivo del cambio de un documento Aprobado (HU-40). `required` va antes de `minlength`.
+  changeReason: {
+    required: $localize`:@@documents.form.changeReason.required:Debe indicar el motivo del cambio.`,
+    minlength: $localize`:@@documents.form.changeReason.minLength:El motivo del cambio debe tener al menos ${MIN_CHANGE_REASON_LENGTH}:min: caracteres.`,
+    maxlength: $localize`:@@documents.form.changeReason.maxLength:El motivo del cambio no puede superar los ${MAX_CHANGE_REASON_LENGTH}:max: caracteres.`,
   },
 } satisfies Record<string, FieldErrorMessages>;
 

@@ -746,3 +746,232 @@ describe('DocumentDetailComponent: devolución con observaciones (HU-38)', () =>
     });
   });
 });
+
+describe('DocumentDetailComponent: restricciones por estado (HU-40)', () => {
+  const originalCreate = URL.createObjectURL;
+  const originalRevoke = URL.revokeObjectURL;
+
+  let getById: ReturnType<typeof vi.fn>;
+  let getViewBlob: ReturnType<typeof vi.fn>;
+  let open: ReturnType<typeof vi.fn>;
+
+  beforeEach(() => {
+    URL.createObjectURL = vi.fn(() => 'blob:preview');
+    URL.revokeObjectURL = vi.fn();
+    getViewBlob = vi.fn(() => of(new Blob(['x'])));
+    open = vi.fn(() => ({ afterClosed: () => of(undefined) }));
+  });
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreate;
+    URL.revokeObjectURL = originalRevoke;
+  });
+
+  const admin = { id: 1, fullName: 'Ana Pérez', role: 'ADMIN' as const };
+  const author = { id: 1, fullName: 'Ana Pérez', role: 'EDITOR' as const };
+  const reader = { id: 3, fullName: 'Rosa Díaz', role: 'READER' as const };
+
+  async function render(
+    doc: DocumentDetailResponse,
+    currentUser: { id: number; fullName: string; role: Role } = admin,
+  ) {
+    getById = vi.fn(() => of(doc));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        { provide: DocumentsService, useValue: { getById, getViewBlob } },
+        { provide: AuthService, useValue: { currentUser: signal(currentUser) } },
+        {
+          provide: NotificationService,
+          useValue: { error: vi.fn(), success: vi.fn(), httpError: vi.fn() },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } },
+        },
+      ],
+    });
+    TestBed.overrideComponent(DocumentDetailComponent, {
+      add: { providers: [{ provide: MatDialog, useValue: { open } }] },
+    });
+    const fixture = TestBed.createComponent(DocumentDetailComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const headerButtons = () =>
+      Array.from(el.querySelectorAll<HTMLButtonElement>('app-page-header .header-actions button'));
+    const button = (text: string) => headerButtons().find((b) => b.textContent?.includes(text));
+    const editButton = () => button('Editar metadatos');
+    const notice = () => el.querySelector('app-alert.doc-detail__lock');
+    return { fixture, el, button, editButton, notice };
+  }
+
+  describe('"Editar metadatos" según el estado (US1)', () => {
+    it.each([
+      ['NOT_REQUIRED', true],
+      ['DRAFT', true],
+      ['IN_REVIEW', false],
+      ['APPROVED', true],
+      ['ARCHIVED', false],
+    ] as const)('ADMIN en %s: %s', async (status, visible) => {
+      const { editButton } = await render(detail(status));
+      expect(editButton() !== undefined).toBe(visible);
+    });
+
+    it.each([
+      ['NOT_REQUIRED', true],
+      ['DRAFT', true],
+      ['IN_REVIEW', false],
+      ['APPROVED', false],
+      ['ARCHIVED', false],
+    ] as const)('EDITOR autor en %s: %s', async (status, visible) => {
+      const { editButton } = await render(detail(status), author);
+      expect(editButton() !== undefined).toBe(visible);
+    });
+
+    it('tras enviar a revisión deja de ofrecerse, sin recargar', async () => {
+      open = vi.fn(() => ({
+        afterClosed: () =>
+          of({
+            kind: 'submitted',
+            response: {
+              id: 5,
+              workflowStatus: 'IN_REVIEW',
+              cycleNumber: 1,
+              submittedAt: '2026-11-29T10:15:30',
+              message: 'Documento enviado a revisión',
+            },
+          } satisfies SubmitForReviewDialogResult),
+      }));
+      const { fixture, button, editButton } = await render(detail('DRAFT'), author);
+      expect(editButton()).toBeDefined();
+
+      button('Enviar a revisión')!.click();
+      await fixture.whenStable();
+
+      expect(editButton()).toBeUndefined();
+      expect(getById).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('aviso de bloqueo (US2)', () => {
+    it.each(['NOT_REQUIRED', 'DRAFT'] as const)('sin aviso en %s', async (status) => {
+      const { notice } = await render(detail(status));
+      expect(notice()).toBeNull();
+    });
+
+    it.each([
+      ['IN_REVIEW', 'El documento está en revisión y no puede modificarse.'],
+      [
+        'APPROVED',
+        'El documento está aprobado y no puede modificarse. Solo un administrador puede corregir sus metadatos indicando un motivo.',
+      ],
+      ['ARCHIVED', 'El documento está archivado y no puede modificarse.'],
+    ] as const)('EDITOR en %s ve "Bloqueado" y el motivo', async (status, message) => {
+      const { notice } = await render(detail(status), author);
+      expect(notice()?.querySelector('.alert__title')?.textContent).toBe('Bloqueado');
+      expect(notice()?.textContent).toContain(message);
+      expect(notice()?.querySelector('.alert__icon')?.textContent?.trim()).toBe('lock');
+    });
+
+    it('un READER también ve el aviso', async () => {
+      const { notice } = await render(detail('ARCHIVED'), reader);
+      expect(notice()?.textContent).toContain('Bloqueado');
+    });
+
+    it('ADMIN en Aprobado ve el texto adaptado, sin "Bloqueado"', async () => {
+      const { notice, editButton } = await render(detail('APPROVED'));
+      expect(notice()?.querySelector('.alert__title')?.textContent).toBe('Documento aprobado');
+      expect(notice()?.textContent).toContain(
+        'El archivo no puede modificarse. Puede corregir sus metadatos indicando un motivo del cambio.',
+      );
+      expect(notice()?.textContent).not.toContain('Bloqueado');
+      expect(editButton()).toBeDefined();
+    });
+
+    it('ADMIN en revisión ve "Bloqueado"', async () => {
+      const { notice } = await render(detail('IN_REVIEW'));
+      expect(notice()?.querySelector('.alert__title')?.textContent).toBe('Bloqueado');
+    });
+
+    it('el aviso aparece tras enviar y cambia tras aprobar, sin recargar (US2-7)', async () => {
+      const results: unknown[] = [
+        {
+          kind: 'submitted',
+          response: {
+            id: 5,
+            workflowStatus: 'IN_REVIEW',
+            cycleNumber: 1,
+            submittedAt: '2026-11-29T10:15:30',
+            message: 'Documento enviado a revisión',
+          },
+        } satisfies SubmitForReviewDialogResult,
+      ];
+      open = vi.fn(() => ({ afterClosed: () => of(results.shift()) }));
+      const { fixture, notice, button } = await render(detail('DRAFT'), author);
+      expect(notice()).toBeNull();
+
+      button('Enviar a revisión')!.click();
+      await fixture.whenStable();
+      expect(notice()?.textContent).toContain('en revisión');
+
+      // Un aprobador (otra sesión) lo aprueba: la ficha recibe el estado por la respuesta del diálogo.
+      fixture.componentInstance['metadata'].update(
+        (m) => m && { ...m, workflowStatus: 'APPROVED' as const },
+      );
+      await fixture.whenStable();
+      expect(notice()?.textContent).toContain('aprobado');
+      expect(getById).toHaveBeenCalledTimes(1);
+    });
+  });
+});
+
+describe('DocumentDetailComponent: conflicto al editar (HU-40)', () => {
+  const originalCreate = URL.createObjectURL;
+  const originalRevoke = URL.revokeObjectURL;
+
+  afterEach(() => {
+    URL.createObjectURL = originalCreate;
+    URL.revokeObjectURL = originalRevoke;
+  });
+
+  it('si la edición se rechaza por el estado, recarga la ficha con su estado real', async () => {
+    URL.createObjectURL = vi.fn(() => 'blob:preview');
+    URL.revokeObjectURL = vi.fn();
+    const getById = vi.fn(() => of(detail('DRAFT')));
+    const open = vi.fn(() => ({ afterClosed: () => of({ kind: 'conflict' }) }));
+    TestBed.configureTestingModule({
+      providers: [
+        provideRouter([]),
+        {
+          provide: DocumentsService,
+          useValue: { getById, getViewBlob: () => of(new Blob(['x'])) },
+        },
+        { provide: AuthService, useValue: { currentUser: signal(user) } },
+        {
+          provide: NotificationService,
+          useValue: { error: vi.fn(), success: vi.fn(), httpError: vi.fn() },
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: { snapshot: { paramMap: convertToParamMap({ id: '5' }) } },
+        },
+      ],
+    });
+    TestBed.overrideComponent(DocumentDetailComponent, {
+      add: { providers: [{ provide: MatDialog, useValue: { open } }] },
+    });
+    const fixture = TestBed.createComponent(DocumentDetailComponent);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    getById.mockReturnValue(of(detail('IN_REVIEW')));
+
+    Array.from(el.querySelectorAll<HTMLButtonElement>('.header-actions button'))
+      .find((b) => b.textContent?.includes('Editar metadatos'))!
+      .click();
+    await fixture.whenStable();
+
+    expect(getById).toHaveBeenCalledTimes(2);
+    expect(el.querySelector('app-alert.doc-detail__lock')?.textContent).toContain('en revisión');
+    expect(el.textContent).not.toContain('Editar metadatos');
+  });
+});

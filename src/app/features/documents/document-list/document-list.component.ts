@@ -39,7 +39,7 @@ import { FilterOptionsResponse } from '@core/models/filter-options.model';
 import { WORKFLOW_STATUS_LABELS } from '@core/models/workflow-status.model';
 import {
   canDeleteDocument,
-  canEditDocument,
+  canEditDocumentMetadata,
   canSeeUploadedByFilter,
   canSubmitForReview,
   canUploadDocument,
@@ -227,7 +227,6 @@ export class DocumentListComponent implements OnInit {
 
   protected readonly canUpload = computed(() => canUploadDocument(this.role()));
   protected readonly canSeeUploadedByFilter = computed(() => canSeeUploadedByFilter(this.role()));
-  protected readonly canDelete = computed(() => canDeleteDocument(this.role()));
   protected readonly dateFormat = DATE_FORMAT;
   protected readonly dateTimeFormat = DATE_TIME_FORMAT;
   protected readonly userInitials = userInitials;
@@ -563,7 +562,8 @@ export class DocumentListComponent implements OnInit {
             .afterClosed()
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe((result) => {
-              if (result?.kind === 'updated') {
+              // Tras guardar, o si el estado ya no permitía la edición (HU-40), se recarga.
+              if (result?.kind === 'updated' || result?.kind === 'conflict') {
                 this.loadDocuments();
               }
             });
@@ -599,12 +599,16 @@ export class DocumentListComponent implements OnInit {
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
-        if (!result?.success) return;
-        this.notifications.success(
-          $localize`:@@documents.delete.toast.title:Documento eliminado`,
-          result.message,
-        );
-        this.reloadAfterRemoval();
+        if (result?.kind === 'deleted') {
+          this.notifications.success(
+            $localize`:@@documents.delete.toast.title:Documento eliminado`,
+            result.message,
+          );
+          this.reloadAfterRemoval();
+        } else if (result?.kind === 'conflict') {
+          // El documento sigue existiendo con otro estado (HU-40): se recarga sin retroceder página.
+          this.loadDocuments();
+        }
       });
   }
 
@@ -682,8 +686,19 @@ export class DocumentListComponent implements OnInit {
       });
   }
 
+  /** Regla de HU-13 más el estado del flujo (HU-40). */
   protected canEdit(doc: Document): boolean {
-    return canEditDocument(this.role(), this.currentUser()?.id, doc.uploadedById);
+    return canEditDocumentMetadata(
+      this.role(),
+      this.currentUser()?.id,
+      doc.uploadedById,
+      doc.workflowStatus,
+    );
+  }
+
+  /** Solo ADMIN, y solo en Borrador o Sin flujo (HU-40). */
+  protected canDelete(doc: Document): boolean {
+    return canDeleteDocument(this.role(), doc.workflowStatus);
   }
 
   protected canSubmit(doc: Document): boolean {

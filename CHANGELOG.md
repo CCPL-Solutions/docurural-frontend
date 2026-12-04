@@ -49,6 +49,20 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   diálogo, que conserva las observaciones para reintentar.
 - Añadido el validador `trimmedRequired` (`shared/forms/validators.ts`): obligatorio sobre el valor
   recortado, para que un texto de solo espacios no cuente como respuesta.
+- Añadidas las **restricciones de edición y eliminación según el estado del flujo** (HU-40): la ficha
+  y el listado (filas y tarjetas) solo ofrecen "Editar metadatos" en Sin flujo y Borrador (regla de
+  HU-13) y, en Aprobado, solo al ADMIN; nunca en revisión ni archivado. "Eliminar" solo aparece para
+  el ADMIN en Borrador y Sin flujo. Las reglas viven en `canEditDocumentMetadata` y
+  `canDeleteDocument(role, workflowStatus)` (`core/auth/permissions.ts`). La ficha de un documento
+  En revisión, Aprobado o Archivado muestra un aviso "Bloqueado" con el motivo; el ADMIN, en
+  Aprobado, ve que puede corregir los metadatos indicando un motivo. Al editar un documento
+  Aprobado, el diálogo advierte que el cambio quedará registrado y pide el "Motivo del cambio"
+  (10 a 500 caracteres, sin contar espacios externos, validado como las observaciones de HU-38).
+  Si otro usuario cambió el estado con la ventana abierta, la edición o la eliminación avisan y la
+  ficha o el listado se recargan con el estado real. Requiere el backend con los rechazos del motivo
+  en `fieldErrors.changeReason`.
+- `<app-alert>` admite un icono propio (`icon`) y el tamaño de cuerpo de texto (`body`), usados por
+  el aviso de bloqueo de la ficha.
 
 ### Changed
 
@@ -56,6 +70,8 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
   una plantilla inline (CMP-08).
 - La tarjeta del documento de los diálogos del flujo de aprobación se extrae a
   `app-dialog-document-card`, compartida por "Enviar a revisión" y "Aprobar" (HU-37).
+- `DeleteDocumentDialogResult` y `EditDocumentMetadataDialogResult` distinguen el resultado con
+  `kind` y añaden `conflict` (HU-40).
 
 ## [1.1.0] - 2026-11-30
 

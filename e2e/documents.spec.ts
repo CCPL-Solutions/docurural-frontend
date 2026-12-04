@@ -506,3 +506,169 @@ test.describe('Documentos: devolución con observaciones (HU-38)', () => {
     await expect(returnButton(page)).toHaveCount(0);
   });
 });
+
+test.describe('Documentos: restricciones por estado (HU-40)', () => {
+  const doc = DOCUMENTS[2];
+  const detailBody = (workflowStatus: string) => ({
+    ...doc,
+    workflowStatus,
+    description: 'Documento de prueba',
+    category: { id: 1, name: doc.category },
+    originalFileName: `${doc.title}.png`,
+    uploadedBy: { id: doc.uploadedById, fullName: doc.uploadedBy },
+  });
+  const REASON = 'Se corrige el título digitado mal.';
+  const lockNotice = (page: Page) => page.locator('app-alert.doc-detail__lock');
+  const editButton = (page: Page) => page.getByRole('button', { name: 'Editar metadatos' });
+
+  /** Listado con un único documento en el estado que devuelva `status()`. */
+  const routeList = (page: Page, status: () => string) =>
+    page.route(
+      (url) => url.pathname.endsWith('/api/documents'),
+      (route) =>
+        route.fulfill({
+          json: {
+            totalDocuments: 1,
+            totalPages: 1,
+            currentPage: 1,
+            pageSize: 10,
+            searchTerm: null,
+            activeFilters: null,
+            documents: [{ ...doc, workflowStatus: status() }],
+          },
+        }),
+    );
+
+  test.beforeEach(async ({ loginAs }) => {
+    await loginAs('ADMIN');
+  });
+
+  test('un documento en revisión no ofrece editar ni eliminar y explica el bloqueo', async ({
+    page,
+  }) => {
+    await page.route(`**/api/documents/${doc.id}`, (route) =>
+      route.fulfill({ json: detailBody('IN_REVIEW') }),
+    );
+    await page.goto(`/documents/${doc.id}`);
+
+    await expect(lockNotice(page).getByText('Bloqueado')).toBeVisible();
+    await expect(
+      lockNotice(page).getByText('El documento está en revisión y no puede modificarse.'),
+    ).toBeVisible();
+    await expect(editButton(page)).toHaveCount(0);
+
+    await routeList(page, () => 'IN_REVIEW');
+    await page.goto('/documents');
+    const row = page.locator('table tbody tr').first();
+    await expect(row.getByText('En revisión')).toBeVisible();
+    await expect(row.getByRole('button', { name: 'Editar documento' })).toHaveCount(0);
+    await expect(row.getByRole('button', { name: 'Eliminar documento' })).toHaveCount(0);
+  });
+
+  test('el ADMIN corrige un documento aprobado indicando el motivo', async ({ page }) => {
+    const bodies: Record<string, unknown>[] = [];
+    await page.route(`**/api/documents/${doc.id}`, (route) => {
+      if (route.request().method() === 'PUT') {
+        bodies.push(route.request().postDataJSON());
+        return route.fulfill({
+          json: {
+            id: doc.id,
+            title: 'Acta de consejo directivo revisada',
+            category: doc.category,
+            responsibleArea: doc.responsibleArea,
+            documentDate: doc.documentDate,
+            description: 'Documento de prueba',
+            sensitivityLevel: 'INTERNAL',
+            workflowStatus: 'APPROVED',
+            message: 'Documento actualizado exitosamente',
+          },
+        });
+      }
+      return route.fulfill({ json: detailBody('APPROVED') });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await expect(lockNotice(page).getByText('Documento aprobado')).toBeVisible();
+    await editButton(page).click();
+    const dialog = page.getByRole('dialog');
+    await expect(
+      dialog.getByText('Este documento está aprobado. El cambio quedará registrado', {
+        exact: false,
+      }),
+    ).toBeVisible();
+    await dialog.getByLabel('Título del documento').fill('Acta de consejo directivo revisada');
+    const save = dialog.getByRole('button', { name: 'Guardar cambios' });
+
+    await save.click();
+    await expect(dialog.getByText('Debe indicar el motivo del cambio.')).toBeVisible();
+    expect(bodies).toHaveLength(0);
+
+    await dialog.getByLabel(/Motivo del cambio/).fill(`  ${REASON}  `);
+    await save.click();
+
+    await expect(page.locator('app-toast').getByText('Metadatos actualizados')).toBeVisible();
+    expect(bodies).toHaveLength(1);
+    expect(bodies[0].changeReason).toBe(REASON);
+    expect(bodies[0].title).toBe('Acta de consejo directivo revisada');
+  });
+
+  test('recarga la ficha si el documento cambió de estado al editar', async ({ page }) => {
+    let status = 'DRAFT';
+    await page.route(`**/api/documents/${doc.id}`, (route) => {
+      if (route.request().method() === 'PUT') {
+        status = 'IN_REVIEW';
+        return route.fulfill({
+          status: 409,
+          json: { message: 'El documento está en revisión y no puede modificarse' },
+        });
+      }
+      return route.fulfill({ json: detailBody(status) });
+    });
+    await page.goto(`/documents/${doc.id}`);
+
+    await editButton(page).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Guardar cambios' }).click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudieron guardar los cambios')).toBeVisible();
+    await expect(
+      toast.getByText(
+        'El documento cambió de estado y ya no puede modificarse. La pantalla se actualizó con su estado actual.',
+      ),
+    ).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(page.locator('app-page-header').getByText('En revisión')).toBeVisible();
+    await expect(lockNotice(page).getByText('Bloqueado')).toBeVisible();
+    await expect(editButton(page)).toHaveCount(0);
+  });
+
+  test('recarga el listado si el documento ya no se puede eliminar', async ({ page }) => {
+    let status = 'DRAFT';
+    await routeList(page, () => status);
+    await page.route(`**/api/documents/${doc.id}`, (route) => {
+      if (route.request().method() === 'DELETE') {
+        status = 'IN_REVIEW';
+        return route.fulfill({
+          status: 409,
+          json: {
+            message: 'Solo se pueden eliminar documentos en borrador o sin flujo de aprobación',
+          },
+        });
+      }
+      return route.fallback();
+    });
+    await page.goto('/documents');
+
+    const row = page.locator('table tbody tr').first();
+    await row.getByRole('button', { name: 'Eliminar documento' }).click();
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('#delete-confirmation-input').fill('ELIMINAR');
+    await dialog.getByRole('button', { name: 'Sí, eliminar documento' }).click();
+
+    const toast = page.locator('app-toast');
+    await expect(toast.getByText('No se pudo eliminar el documento')).toBeVisible();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(row.getByText('En revisión')).toBeVisible();
+    await expect(row.getByRole('button', { name: 'Eliminar documento' })).toHaveCount(0);
+  });
+});

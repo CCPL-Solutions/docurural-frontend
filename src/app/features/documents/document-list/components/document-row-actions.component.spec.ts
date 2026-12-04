@@ -95,4 +95,33 @@ describe('DocumentRowActionsComponent', () => {
       expect(host.querySelector(label)).toBeNull();
     });
   });
+
+  describe('Editar y Eliminar según el estado (HU-40)', () => {
+    const edit = '[aria-label="Editar documento"]';
+    const del = '[aria-label="Eliminar documento"]';
+
+    it.each([
+      ['NOT_REQUIRED', true, true],
+      ['DRAFT', true, true],
+      ['IN_REVIEW', false, false],
+      ['APPROVED', true, false],
+      ['ARCHIVED', false, false],
+    ] as const)('ADMIN en %s: Editar %s, Eliminar %s', async (status, canEdit, canDelete) => {
+      const host = await render('ADMIN', 1, { ...doc, workflowStatus: status });
+      expect(host.querySelector(edit) !== null).toBe(canEdit);
+      expect(host.querySelector(del) !== null).toBe(canDelete);
+    });
+
+    it.each([
+      ['NOT_REQUIRED', true],
+      ['DRAFT', true],
+      ['IN_REVIEW', false],
+      ['APPROVED', false],
+      ['ARCHIVED', false],
+    ] as const)('EDITOR autor en %s: Editar %s, nunca Eliminar', async (status, canEdit) => {
+      const host = await render('EDITOR', 2, { ...doc, workflowStatus: status });
+      expect(host.querySelector(edit) !== null).toBe(canEdit);
+      expect(host.querySelector(del)).toBeNull();
+    });
+  });
 });

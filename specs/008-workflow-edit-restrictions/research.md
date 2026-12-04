@@ -36,7 +36,9 @@ validaron en las Clarifications de la spec. Aquí se registran las decisiones de
   salen de un `computed` `lockNotice()` en la ficha que devuelve `{ title, message } | null` a
   partir de `isEditLockedStatus` e `isAdmin` (vía `permissions.ts`).
 - `app-alert` gana un input opcional `icon` (por defecto, el de la variante) para mostrar el
-  candado. Es un cambio aditivo en `shared/components/alert/` con su spec.
+  candado, y un input `body` (por defecto `false`) que sube el texto a `--text-base`: las alertas
+  usan `--text-md` (14 px), por debajo del mínimo de cuerpo (UI-08), y el aviso es texto de página.
+  Ambos son aditivos en `shared/components/alert/`, con su spec; las alertas existentes no cambian.
 - **Razón**: reutiliza el componente de avisos existente (tokens, contraste y `role="alert"`
   anunciable, FR-016) en lugar de crear uno nuevo; el texto es visible siempre (FR-005). Al derivar
   de `metadata()`, el aviso se actualiza solo tras enviar, aprobar o devolver (US2-7).

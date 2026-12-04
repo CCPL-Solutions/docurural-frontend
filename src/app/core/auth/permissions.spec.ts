@@ -3,6 +3,7 @@ import {
   canDeleteDocument,
   canHoldApprovalPermission,
   canEditDocument,
+  canEditDocumentMetadata,
   canSeeUploadedByFilter,
   canSubmitForReview,
   canUploadDocument,
@@ -11,6 +12,7 @@ import {
   isEditor,
 } from './permissions';
 import { User } from '@core/models/user.model';
+import { WORKFLOW_STATUSES, WorkflowStatus } from '@core/models/workflow-status.model';
 
 const user = (overrides: Partial<User> = {}): User => ({
   id: 7,
@@ -104,10 +106,81 @@ describe('permissions', () => {
     });
   });
 
-  it('canDeleteDocument: solo ADMIN', () => {
-    expect(canDeleteDocument('ADMIN')).toBe(true);
-    expect(canDeleteDocument('EDITOR')).toBe(false);
-    expect(canDeleteDocument('READER')).toBe(false);
+  describe('canDeleteDocument (HU-14, HU-40)', () => {
+    it('ADMIN elimina solo Sin flujo y Borrador', () => {
+      const expected: Record<WorkflowStatus, boolean> = {
+        NOT_REQUIRED: true,
+        DRAFT: true,
+        IN_REVIEW: false,
+        APPROVED: false,
+        ARCHIVED: false,
+      };
+      for (const status of WORKFLOW_STATUSES) {
+        expect(canDeleteDocument('ADMIN', status)).toBe(expected[status]);
+      }
+    });
+
+    it('EDITOR y READER nunca eliminan', () => {
+      for (const status of WORKFLOW_STATUSES) {
+        expect(canDeleteDocument('EDITOR', status)).toBe(false);
+        expect(canDeleteDocument('READER', status)).toBe(false);
+      }
+    });
+
+    it('un estado ausente o desconocido se trata como Sin flujo', () => {
+      expect(canDeleteDocument('ADMIN', undefined)).toBe(true);
+      expect(canDeleteDocument('ADMIN', 'FOO' as WorkflowStatus)).toBe(true);
+    });
+  });
+
+  describe('canEditDocumentMetadata (HU-13, HU-40)', () => {
+    const AUTHOR = 1;
+    const OTHER = 2;
+    const matrix = (
+      role: 'ADMIN' | 'EDITOR' | 'READER',
+      userId: number | null,
+    ): Record<WorkflowStatus, boolean> =>
+      Object.fromEntries(
+        WORKFLOW_STATUSES.map((status) => [
+          status,
+          canEditDocumentMetadata(role, userId, AUTHOR, status),
+        ]),
+      ) as Record<WorkflowStatus, boolean>;
+
+    it('ADMIN: Sin flujo, Borrador y Aprobado; nunca En revisión ni Archivado', () => {
+      expect(matrix('ADMIN', OTHER)).toEqual({
+        NOT_REQUIRED: true,
+        DRAFT: true,
+        IN_REVIEW: false,
+        APPROVED: true,
+        ARCHIVED: false,
+      });
+    });
+
+    it('EDITOR autor: solo Sin flujo y Borrador', () => {
+      expect(matrix('EDITOR', AUTHOR)).toEqual({
+        NOT_REQUIRED: true,
+        DRAFT: true,
+        IN_REVIEW: false,
+        APPROVED: false,
+        ARCHIVED: false,
+      });
+    });
+
+    it('EDITOR no autor, READER y sesión sin id: nunca', () => {
+      for (const result of [
+        matrix('EDITOR', OTHER),
+        matrix('READER', AUTHOR),
+        matrix('EDITOR', null),
+      ]) {
+        expect(Object.values(result).every((v) => v === false)).toBe(true);
+      }
+    });
+
+    it('un estado ausente o desconocido se trata como Sin flujo', () => {
+      expect(canEditDocumentMetadata('EDITOR', AUTHOR, AUTHOR, undefined)).toBe(true);
+      expect(canEditDocumentMetadata('EDITOR', AUTHOR, AUTHOR, 'FOO' as WorkflowStatus)).toBe(true);
+    });
   });
 
   it('canUploadDocument: ADMIN y EDITOR', () => {

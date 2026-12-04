@@ -63,6 +63,7 @@ export type DeleteDocumentDialogResult =
 ### `shared/components/alert/alert.component.ts` (modificado)
 
 - Input opcional `icon = input<string | null>(null)`; si es `null`, el icono de la variante.
+- Input `body = input(false)`; con `true`, clase `alert--body` y texto `--text-base` (UI-08).
 
 ### Aviso de la ficha (derivado, no se guarda)
 
