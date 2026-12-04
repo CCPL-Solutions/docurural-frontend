@@ -14,7 +14,7 @@
       }
       <app-button
         class="header-actions-buttons"
-        variant="primary"
+        [variant]="downloadVariant()"
         [loading]="downloading()"
         (click)="onDownload()"
       >
@@ -25,6 +25,22 @@
           <span i18n="@@download.button.download">Descargar</span>
         }
       </app-button>
+      @if (canSubmit()) {
+        <app-button class="header-actions-buttons" variant="primary" (click)="onSendToReview()">
+          <mat-icon>send</mat-icon>
+          <span i18n="@@documents.submit.action">Enviar a revisión</span>
+        </app-button>
+      }
+      @if (canApprove()) {
+        <app-button class="header-actions-buttons" variant="secondary" (click)="onReturn()">
+          <mat-icon>undo</mat-icon>
+          <span i18n="@@documents.return.action">Devolver con observaciones</span>
+        </app-button>
+        <app-button class="header-actions-buttons" variant="primary" (click)="onApprove()">
+          <mat-icon>task_alt</mat-icon>
+          <span i18n="@@documents.approve.action">Aprobar</span>
+        </app-button>
+      }
     }
   </div>
 </app-page-header>
@@ -82,6 +98,18 @@
 
   <!-- Vista principal: metadatos cargados -->
 } @else if (metadata()) {
+  <!-- Aviso de bloqueo por el estado del flujo (HU-40) -->
+  @if (lockNotice(); as notice) {
+    <app-alert
+      class="doc-detail__lock"
+      variant="info"
+      icon="lock"
+      [body]="true"
+      [title]="notice.title"
+    >
+      {{ notice.message }}
+    </app-alert>
+  }
   <section class="doc-detail">
     <!-- Área del visor -->
     <div class="doc-detail__viewer">
@@ -237,6 +265,12 @@
           <dt i18n="@@document.field.uploadDate">Fecha de carga</dt>
           <dd>{{ metadata()!.createdAt | date: dateTimeFormat }}</dd>
         </div>
+        @if (submittedAt(); as submittedAt) {
+          <div class="meta-list__item">
+            <dt i18n="@@document.field.submittedAt">Enviado a revisión</dt>
+            <dd>{{ submittedAt | date: dateTimeFormat }}</dd>
+          </div>
+        }
       </dl>
     </aside>
   </section>

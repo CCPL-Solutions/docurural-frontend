@@ -7,6 +7,72 @@ y este proyecto sigue [Semantic Versioning](https://semver.org/lang/es/).
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-10
+
+### Added
+
+- Añadida la **carga de documentos en estado Borrador** (HU-33): al elegir una categoría que
+  requiere aprobación, los formularios de carga individual y múltiple muestran bajo la fila
+  Categoría / Área un aviso de que el documento se guardará como borrador y deberá enviarse a
+  revisión (componente `app-approval-required-banner`). La confirmación sigue el estado que devuelve
+  el servidor: "Documento cargado como borrador" en la carga individual y, en la múltiple, el estado
+  "Borrador" en cada fila y un resumen "cargados como borrador" cuando todos los archivos cargados
+  quedaron así. Las cargas en categorías sin aprobación no cambian.
+- Añadido el **envío de documentos a revisión** (HU-35): el autor de un documento en Borrador (ADMIN
+  o EDITOR) o cualquier ADMIN ven la acción "Enviar a revisión" en la cabecera de la ficha (como
+  acción principal; Descargar pasa a secundaria) y como icono en las filas y tarjetas del listado.
+  Un diálogo de confirmación (`app-submit-for-review-dialog`) permite dejar una nota opcional para el
+  revisor de hasta 500 caracteres. Tras el envío, la ficha muestra el estado "En revisión" y la fecha
+  "Enviado a revisión" sin recargar el visor, y el listado se actualiza conservando la página, la
+  búsqueda y los filtros. Si otro usuario ya lo envió, se avisa y la pantalla se recarga sola con el
+  estado real; los errores de permisos, documento inexistente o red se explican en el diálogo, que
+  conserva la nota para reintentar. La regla de quién puede enviar vive en `canSubmitForReview`
+  (`core/auth/permissions.ts`).
+- Añadida la **aprobación de documentos con visto bueno digital** (HU-37): la ficha de un documento
+  En revisión muestra la acción "Aprobar" en la cabecera (como acción principal; Descargar pasa a
+  secundaria) solo cuando el servidor indica que el usuario actual puede aprobarlo (campo
+  `canApprove` de la ficha, regla en `canApproveDocument`); la interfaz no lo deduce del rol. Un
+  diálogo de confirmación (`app-approve-document-dialog`) avisa de que el documento quedará
+  bloqueado y permite un comentario opcional de hasta 1000 caracteres. Tras aprobar, la ficha
+  muestra "Aprobado" sin recargar el visor; si otro usuario ya lo aprobó o lo devolvió, se avisa y
+  la ficha se recarga sola con el estado real. Los errores de permisos, documento inexistente o red
+  se explican en el diálogo, que conserva el comentario para reintentar. Requiere el backend con el
+  campo `canApprove` en `GET /documents/{id}`.
+- Añadida la **devolución de documentos con observaciones** (HU-38): la ficha de un documento En
+  revisión muestra "Devolver con observaciones" (acción secundaria, antes de "Aprobar") exactamente
+  cuando muestra "Aprobar", según el campo `canApprove` del servidor. Un diálogo
+  (`app-return-document-dialog`) pide observaciones obligatorias de 10 a 1000 caracteres, sin contar
+  los espacios al inicio y al final; si faltan o son cortas, el mensaje aparece bajo el campo al
+  salir de él o al confirmar, y no se envía nada. Tras devolver, la ficha muestra "Borrador" sin
+  recargar el visor; si otro usuario ya lo aprobó o lo devolvió, se avisa y la ficha se recarga sola
+  con el estado real. Los errores de permisos, documento inexistente o red se explican en el
+  diálogo, que conserva las observaciones para reintentar.
+- Añadido el validador `trimmedRequired` (`shared/forms/validators.ts`): obligatorio sobre el valor
+  recortado, para que un texto de solo espacios no cuente como respuesta.
+- Añadidas las **restricciones de edición y eliminación según el estado del flujo** (HU-40): la ficha
+  y el listado (filas y tarjetas) solo ofrecen "Editar metadatos" en Sin flujo y Borrador (regla de
+  HU-13) y, en Aprobado, solo al ADMIN; nunca en revisión ni archivado. "Eliminar" solo aparece para
+  el ADMIN en Borrador y Sin flujo. Las reglas viven en `canEditDocumentMetadata` y
+  `canDeleteDocument(role, workflowStatus)` (`core/auth/permissions.ts`). La ficha de un documento
+  En revisión, Aprobado o Archivado muestra un aviso "Bloqueado" con el motivo; el ADMIN, en
+  Aprobado, ve que puede corregir los metadatos indicando un motivo. Al editar un documento
+  Aprobado, el diálogo advierte que el cambio quedará registrado y pide el "Motivo del cambio"
+  (10 a 500 caracteres, sin contar espacios externos, validado como las observaciones de HU-38).
+  Si otro usuario cambió el estado con la ventana abierta, la edición o la eliminación avisan y la
+  ficha o el listado se recargan con el estado real. Requiere el backend con los rechazos del motivo
+  en `fieldErrors.changeReason`.
+- `<app-alert>` admite un icono propio (`icon`) y el tamaño de cuerpo de texto (`body`), usados por
+  el aviso de bloqueo de la ficha.
+
+### Changed
+
+- `DocumentRowActionsComponent` pasa su plantilla a `templateUrl`: superaba las 40 líneas que admite
+  una plantilla inline (CMP-08).
+- La tarjeta del documento de los diálogos del flujo de aprobación se extrae a
+  `app-dialog-document-card`, compartida por "Enviar a revisión" y "Aprobar" (HU-37).
+- `DeleteDocumentDialogResult` y `EditDocumentMetadataDialogResult` distinguen el resultado con
+  `kind` y añaden `conflict` (HU-40).
+
 ## [1.1.0] - 2026-11-30
 
 ### Added

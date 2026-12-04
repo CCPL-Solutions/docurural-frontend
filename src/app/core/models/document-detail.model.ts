@@ -26,6 +26,16 @@ export interface DocumentDetailResponse {
   createdAt: string;
   sensitivityLevel: SensitivityLevel;
   workflowStatus: WorkflowStatus;
+  /**
+   * Fecha y hora del envío del ciclo en curso; solo informada si `workflowStatus = 'IN_REVIEW'`.
+   * Ausente con un servidor anterior a HU-35 (HU-35).
+   */
+  submittedAt?: string | null;
+  /**
+   * El servidor indica si el usuario actual puede aprobar o devolver el documento ahora; se calcula
+   * en cada consulta. Ausente con un servidor anterior: equivale a `false` (HU-37).
+   */
+  canApprove?: boolean;
 }
 
 export function isPreviewableFormat(fmt: DocumentFormat): boolean {

@@ -4605,6 +4605,540 @@
           <context context-type="linenumber">73,75</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="workflow.approvalRequired.banner" datatype="html">
+        <source> Los documentos de esta categoría requieren aprobación. Se guardará como borrador y deberá enviarlo a revisión. </source>
+        <target state="final">Documents in this category require approval. It will be saved as a draft and you will need to submit it for review.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/workflow/approval-required-banner.component.ts</context>
+          <context context-type="linenumber">17,22</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftTitle" datatype="html">
+        <source>Documento cargado como borrador</source>
+        <target state="final">Document uploaded as a draft</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">273</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.upload.toast.draftDescription" datatype="html">
+        <source>&quot;<x id="title" equiv-text="res.title"/>&quot; quedó como borrador. Envíelo a revisión cuando esté listo.</source>
+        <target state="final">&quot;<x id="title" equiv-text="res.title"/>&quot; was saved as a draft. Submit it for review when it is ready.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/upload-document-dialog/upload-document-dialog.component.ts</context>
+          <context context-type="linenumber">274</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.allOkDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de 1 archivo cargado como borrador.} other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                    borrador.
+                  }}</source>
+        <target state="final">{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> of 1 file uploaded as a draft.} other {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">225,229</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.summary.partialDraft" datatype="html">
+        <source>{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. 1 falló.
+                    } other {<x id="INTERPOLATION"/> de <x id="INTERPOLATION_1"/> archivos cargados como
+                      borrador. <x id="INTERPOLATION_2"/> fallaron.
+                    }}</source>
+        <target state="final">{VAR_PLURAL, plural, =1 {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts. 1 failed.} other {<x id="INTERPOLATION"/> of <x id="INTERPOLATION_1"/> files uploaded as drafts. <x id="INTERPOLATION_2"/> failed.}}</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.html</context>
+          <context context-type="linenumber">253,260</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.one" datatype="html">
+        <source>1 de 1 archivo cargado como borrador.</source>
+        <target state="final">1 of 1 file uploaded as a draft.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">378</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.batch.toast.draftDescription.other" datatype="html">
+        <source><x id="success" equiv-text="body.totalSuccessful"/> de <x id="total" equiv-text="body.totalReceived"/> archivos cargados como borrador.</source>
+        <target state="final"><x id="success" equiv-text="body.totalSuccessful"/> of <x id="total" equiv-text="body.totalReceived"/> files uploaded as drafts.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/upload-documents-batch-dialog/upload-documents-batch-dialog.component.ts</context>
+          <context context-type="linenumber">379</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.action" datatype="html">
+        <source>Enviar a revisión</source>
+        <target state="final">Submit for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">70,72</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">31,34</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/document-row-actions.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/document-list.component.html</context>
+          <context context-type="linenumber">247,248</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.actionAriaLabel" datatype="html">
+        <source>Enviar a revisión: <x id="title" equiv-text="title"/></source>
+        <target state="final">Submit for review: <x id="title" equiv-text="title"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-labels.ts</context>
+          <context context-type="linenumber">7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.title" datatype="html">
+        <source> ¿Enviar a revisión? </source>
+        <target state="final">Submit for review?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.message" datatype="html">
+        <source> ¿Enviar el documento ‘<x id="INTERPOLATION" equiv-text="{{ data.document.title }}"/>’ a revisión? Mientras esté en revisión no podrá modificarlo. </source>
+        <target state="final">Submit the document ‘<x id="INTERPOLATION" equiv-text="{{ data.document.title }}"/>’ for review? While it is in review you will not be able to modify it.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">15,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.dialog.noteLabel" datatype="html">
+        <source>Nota para el revisor</source>
+        <target state="final">Note for the reviewer</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.html</context>
+          <context context-type="linenumber">38,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.successTitle" datatype="html">
+        <source>Documento enviado a revisión</source>
+        <target state="final">Document submitted for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">100</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” quedó en revisión.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is now in review.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.conflictTitle" datatype="html">
+        <source>No se pudo enviar a revisión</source>
+        <target state="final">Could not submit for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">122</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.toast.conflictDescription" datatype="html">
+        <source>El documento ya no está en borrador. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document is no longer a draft. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">123</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.forbidden" datatype="html">
+        <source>No tiene permisos para enviar este documento.</source>
+        <target state="final">You do not have permission to submit this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">129</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">135</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.submit.error.generic" datatype="html">
+        <source>No fue posible enviar el documento a revisión. Intente nuevamente.</source>
+        <target state="final">The document could not be submitted for review. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/submit-for-review-dialog/submit-for-review-dialog.component.ts</context>
+          <context context-type="linenumber">144</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="document.field.submittedAt" datatype="html">
+        <source>Enviado a revisión</source>
+        <target state="final">Submitted for review</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">248,249</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.action" datatype="html">
+        <source>Aprobar</source>
+        <target state="final">Approve</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">60,62</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">37,40</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.title" datatype="html">
+        <source> ¿Aprobar el documento? </source>
+        <target state="final">Approve the document?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.message" datatype="html">
+        <source> Al aprobar, el documento quedará bloqueado y no podrá modificarse. </source>
+        <target state="final">Once approved, the document will be locked and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">15,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.dialog.commentLabel" datatype="html">
+        <source>Comentario</source>
+        <target state="final">Comment</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.successTitle" datatype="html">
+        <source>Documento aprobado</source>
+        <target state="final">Document approved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” quedó aprobado.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is now approved.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">95</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.conflictTitle" datatype="html">
+        <source>No se pudo aprobar el documento</source>
+        <target state="final">Could not approve the document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">116</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.toast.conflictDescription" datatype="html">
+        <source>El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document was already processed by another user. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.forbidden" datatype="html">
+        <source>No tiene permisos para aprobar este documento.</source>
+        <target state="final">You do not have permission to approve this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">124</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.approve.error.generic" datatype="html">
+        <source>No fue posible aprobar el documento. Intente nuevamente.</source>
+        <target state="final">The document could not be approved. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/approve-document-dialog/approve-document-dialog.component.ts</context>
+          <context context-type="linenumber">139</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.dialog.docMeta" datatype="html">
+        <source> <x id="INTERPOLATION" equiv-text="{{ document().fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ size() }}"/> · subido por <x id="INTERPOLATION_2" equiv-text="{{ document().uploadedByName }}"/> </source>
+        <target state="final"><x id="INTERPOLATION" equiv-text="{{ document().fileFormat }}"/> · <x id="INTERPOLATION_1" equiv-text="{{ size() }}"/> · uploaded by <x id="INTERPOLATION_2" equiv-text="{{ document().uploadedByName }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/dialog-document-card/dialog-document-card.component.ts</context>
+          <context context-type="linenumber">32,34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.action" datatype="html">
+        <source>Devolver con observaciones</source>
+        <target state="final">Return with comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.html</context>
+          <context context-type="linenumber">37,39</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.title" datatype="html">
+        <source> ¿Devolver el documento? </source>
+        <target state="final">Return the document?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">12,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.message" datatype="html">
+        <source> El documento volverá a borrador para que su autor lo corrija y lo envíe de nuevo. </source>
+        <target state="final">The document will go back to draft so its author can correct it and submit it again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">15,20</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.commentLabel" datatype="html">
+        <source>Observaciones</source>
+        <target state="final">Comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.commentHint" datatype="html">
+        <source>Indique qué debe corregir el autor (mínimo 10 caracteres).</source>
+        <target state="final">Describe what the author must correct (at least 10 characters).</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">56,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.dialog.confirm" datatype="html">
+        <source>Devolver</source>
+        <target state="final">Return</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.html</context>
+          <context context-type="linenumber">72,75</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.required" datatype="html">
+        <source>Debe indicar el motivo de la devolución.</source>
+        <target state="final">You must state the reason for returning the document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.minLength" datatype="html">
+        <source>Las observaciones deben tener al menos <x id="min" equiv-text="MIN_RETURN_COMMENT_LENGTH"/> caracteres.</source>
+        <target state="final">Comments must be at least <x id="min" equiv-text="MIN_RETURN_COMMENT_LENGTH"/> characters long.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.form.comment.maxLength" datatype="html">
+        <source>Las observaciones no pueden superar los <x id="max" equiv-text="MAX_RETURN_COMMENT_LENGTH"/> caracteres.</source>
+        <target state="final">Comments cannot exceed <x id="max" equiv-text="MAX_RETURN_COMMENT_LENGTH"/> characters.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document.messages.ts</context>
+          <context context-type="linenumber">15</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.successTitle" datatype="html">
+        <source>Documento devuelto al autor con sus observaciones</source>
+        <target state="final">Document returned to the author with your comments</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">117</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.successDescription" datatype="html">
+        <source>“<x id="title" equiv-text="title"/>” volvió a borrador.</source>
+        <target state="final">“<x id="title" equiv-text="title"/>” is back in draft.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">118</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.conflictTitle" datatype="html">
+        <source>No se pudo devolver el documento</source>
+        <target state="final">Could not return the document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">140</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.toast.conflictDescription" datatype="html">
+        <source>El documento ya fue procesado por otro usuario. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document was already processed by another user. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">141</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.forbidden" datatype="html">
+        <source>No tiene permisos para devolver este documento.</source>
+        <target state="final">You do not have permission to return this document.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">153</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.notFound" datatype="html">
+        <source>El documento ya no existe o fue eliminado. Cierre este diálogo y actualice la pantalla.</source>
+        <target state="final">The document no longer exists or was deleted. Close this dialog and refresh the screen.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">159</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.return.error.generic" datatype="html">
+        <source>No fue posible devolver el documento. Intente nuevamente.</source>
+        <target state="final">The document could not be returned. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/return-document-dialog/return-document-dialog.component.ts</context>
+          <context context-type="linenumber">173</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.title" datatype="html">
+        <source>Bloqueado</source>
+        <target state="final">Locked</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">208</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.inReview" datatype="html">
+        <source>El documento está en revisión y no puede modificarse.</source>
+        <target state="final">The document is under review and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approved" datatype="html">
+        <source>El documento está aprobado y no puede modificarse. Solo un administrador puede corregir sus metadatos indicando un motivo.</source>
+        <target state="final">The document is approved and cannot be modified. Only an administrator can correct its metadata by stating a reason.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.archived" datatype="html">
+        <source>El documento está archivado y no puede modificarse.</source>
+        <target state="final">The document is archived and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approvedAdmin.title" datatype="html">
+        <source>Documento aprobado</source>
+        <target state="final">Approved document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approvedAdmin" datatype="html">
+        <source>El archivo no puede modificarse. Puede corregir sus metadatos indicando un motivo del cambio.</source>
+        <target state="final">The file cannot be modified. You can correct its metadata by stating a reason for the change.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.approvedWarning" datatype="html">
+        <source>Este documento está aprobado. El cambio quedará registrado en su historial con el motivo.</source>
+        <target state="final">This document is approved. The change will be recorded in its history along with the reason.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">22,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.label" datatype="html">
+        <source>Motivo del cambio</source>
+        <target state="final">Reason for the change</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">305,307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.placeholder" datatype="html">
+        <source>Explique por qué corrige el documento aprobado</source>
+        <target state="final">Explain why you are correcting the approved document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">329,330</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.required" datatype="html">
+        <source>Debe indicar el motivo del cambio.</source>
+        <target state="final">You must state the reason for the change.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.minLength" datatype="html">
+        <source>El motivo del cambio debe tener al menos <x id="min" equiv-text="MIN_CHANGE_REASON_LENGTH"/> caracteres.</source>
+        <target state="final">The reason for the change must be at least <x id="min" equiv-text="MIN_CHANGE_REASON_LENGTH"/> characters long.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.maxLength" datatype="html">
+        <source>El motivo del cambio no puede superar los <x id="max" equiv-text="MAX_CHANGE_REASON_LENGTH"/> caracteres.</source>
+        <target state="final">The reason for the change cannot exceed <x id="max" equiv-text="MAX_CHANGE_REASON_LENGTH"/> characters.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.toast.conflictTitle" datatype="html">
+        <source>No se pudieron guardar los cambios</source>
+        <target state="final">The changes could not be saved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
+          <context context-type="linenumber">277</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.toast.conflictDescription" datatype="html">
+        <source>El documento cambió de estado y ya no puede modificarse. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document changed status and can no longer be modified. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
+          <context context-type="linenumber">278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.delete.toast.conflictTitle" datatype="html">
+        <source>No se pudo eliminar el documento</source>
+        <target state="final">The document could not be deleted</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/delete-document-dialog/delete-document-dialog.component.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.delete.toast.conflictDescription" datatype="html">
+        <source>Solo se pueden eliminar documentos en borrador o sin flujo de aprobación. El listado se actualizó con su estado actual.</source>
+        <target state="final">Only draft documents or documents without an approval workflow can be deleted. The list was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/delete-document-dialog/delete-document-dialog.component.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

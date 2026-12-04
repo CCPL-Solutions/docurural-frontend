@@ -1,0 +1,29 @@
+@use 'icons' as icon;
+
+// Mismo aspecto que el banner de sensibilidad heredada, incluido el texto en --text-sm, para que no
+// se note la diferencia cuando ambos aparecen en el formulario. Excepción a UI-08 decidida por el
+// usuario (plan de la HU-33); se retira junto con la deuda UI-08 de los banners de sensibilidad.
+.approval-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3-5);
+  background: var(--color-primary-light);
+  border: 1px solid var(--color-primary-border);
+  border-radius: var(--radius-md);
+
+  &__icon {
+    @include icon.size(16px);
+    color: var(--color-primary-dark);
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  &__text {
+    flex: 1;
+    font-size: var(--text-sm);
+    color: var(--color-primary-dark);
+    line-height: var(--lh-normal);
+    margin: 0;
+  }
+}

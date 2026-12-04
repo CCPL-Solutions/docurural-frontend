@@ -3,7 +3,9 @@ import {
   WORKFLOW_STATUS_ICONS,
   WORKFLOW_STATUS_LABELS,
   hasWorkflowBadge,
+  isEditLockedStatus,
   isWorkflowStatus,
+  requiresChangeReason,
 } from './workflow-status.model';
 
 describe('workflow-status.model', () => {
@@ -42,5 +44,21 @@ describe('workflow-status.model', () => {
       'APPROVED',
       'ARCHIVED',
     ]);
+  });
+
+  it('isEditLockedStatus: solo En revisión, Aprobado y Archivado (HU-40)', () => {
+    expect(isEditLockedStatus('IN_REVIEW')).toBe(true);
+    expect(isEditLockedStatus('APPROVED')).toBe(true);
+    expect(isEditLockedStatus('ARCHIVED')).toBe(true);
+    for (const value of ['NOT_REQUIRED', 'DRAFT', 'FOO', null, undefined]) {
+      expect(isEditLockedStatus(value)).toBe(false);
+    }
+  });
+
+  it('requiresChangeReason: solo Aprobado (HU-40)', () => {
+    expect(requiresChangeReason('APPROVED')).toBe(true);
+    for (const value of ['NOT_REQUIRED', 'DRAFT', 'IN_REVIEW', 'ARCHIVED', 'FOO', undefined]) {
+      expect(requiresChangeReason(value)).toBe(false);
+    }
   });
 });

@@ -12,6 +12,12 @@
   }
 }
 
+// Aviso de bloqueo por estado del flujo (HU-40): sobre el visor y el panel.
+.doc-detail__lock {
+  display: block;
+  margin-top: var(--space-5);
+}
+
 .doc-detail {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;

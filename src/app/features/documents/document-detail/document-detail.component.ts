@@ -24,7 +24,14 @@ import { NotificationService } from '@core/services/notification.service';
 import { DocumentDetailResponse, isPreviewableFormat } from '@core/models/document-detail.model';
 import { DOCUMENT_FORMAT_LABELS } from '@core/models/document-format.model';
 import { formatFileSize } from '@shared/utils/file-size';
-import { canEditDocument } from '@core/auth/permissions';
+import {
+  canApproveDocument,
+  canEditDocumentMetadata,
+  canSubmitForReview,
+  isAdmin,
+} from '@core/auth/permissions';
+import { isEditLockedStatus } from '@core/models/workflow-status.model';
+import { ButtonVariant } from '@shared/components/button/button.component';
 import { DATE_FORMAT, DATE_TIME_FORMAT } from '@shared/utils/date-formats';
 import { userInitials } from '@shared/utils/user-initials';
 import {
@@ -32,7 +39,24 @@ import {
   EditDocumentMetadataDialogData,
   EditDocumentMetadataDialogResult,
 } from '../dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component';
+import {
+  SubmitForReviewDialogComponent,
+  SubmitForReviewDialogData,
+  SubmitForReviewDialogResult,
+} from '../dialogs/submit-for-review-dialog/submit-for-review-dialog.component';
+import {
+  ApproveDocumentDialogComponent,
+  ApproveDocumentDialogData,
+  ApproveDocumentDialogResult,
+} from '../dialogs/approve-document-dialog/approve-document-dialog.component';
+import {
+  ReturnDocumentDialogComponent,
+  ReturnDocumentDialogData,
+  ReturnDocumentDialogResult,
+} from '../dialogs/return-document-dialog/return-document-dialog.component';
+import { DialogDocumentSummary } from '../dialogs/dialog-document-card/dialog-document-card.component';
 import { PageHeaderComponent } from '@shared/components/page-header/page-header.component';
+import { AlertComponent } from '@shared/components/alert/alert.component';
 import { EmptyStateComponent } from '@shared/components/empty-state/empty-state.component';
 import { ButtonComponent } from '@shared/components/button/button.component';
 import { IconButtonComponent } from '@shared/components/icon-button/icon-button.component';
@@ -41,9 +65,15 @@ import { CategoryPillComponent } from '@shared/components/category-pill/category
 import { SensitivityBadgeComponent } from '@shared/sensitivity/sensitivity-badge.component';
 import { WorkflowStatusBadgeComponent } from '@shared/workflow/workflow-status-badge.component';
 import { DatePipe } from '@angular/common';
-import { DIALOG_LG } from '@shared/ui/dialog-sizes';
+import { DIALOG_LG, DIALOG_MD } from '@shared/ui/dialog-sizes';
 
 type ErrorKind = 'not-found' | 'forbidden' | 'file-missing' | 'network';
+
+/** Aviso de la ficha cuando el estado del flujo bloquea la edición (HU-40). */
+interface LockNotice {
+  title: string;
+  message: string;
+}
 
 @Component({
   selector: 'app-document-detail',
@@ -54,6 +84,7 @@ type ErrorKind = 'not-found' | 'forbidden' | 'file-missing' | 'network';
     MatIconModule,
     MatProgressSpinnerModule,
     PageHeaderComponent,
+    AlertComponent,
     EmptyStateComponent,
     ButtonComponent,
     IconButtonComponent,
@@ -127,11 +158,77 @@ export class DocumentDetailComponent implements OnInit {
 
   protected readonly zoomPercent = computed(() => Math.round(this.zoomLevel() * 100));
 
+  /** Regla de HU-13 más el estado del flujo: nadie en revisión ni archivado, solo ADMIN aprobado (HU-40). */
   protected readonly canEdit = computed(() => {
     const meta = this.metadata();
     const user = this.auth.currentUser();
     if (!meta || !user) return false;
-    return canEditDocument(user.role, user.id, meta.uploadedBy.id);
+    return canEditDocumentMetadata(user.role, user.id, meta.uploadedBy.id, meta.workflowStatus);
+  });
+
+  /** El autor (ADMIN o EDITOR) o un ADMIN envían el borrador a revisión (HU-35). */
+  protected readonly canSubmit = computed(() => {
+    const meta = this.metadata();
+    const user = this.auth.currentUser();
+    if (!meta || !user) return false;
+    return canSubmitForReview(user.role, user.id, meta.uploadedBy.id, meta.workflowStatus);
+  });
+
+  /**
+   * Lo decide el servidor (`canApprove`); la ficha solo lo obedece. Controla "Aprobar" (HU-37) y
+   * "Devolver con observaciones" (HU-38): una sola condición para que nunca aparezca una sin la otra.
+   */
+  protected readonly canApprove = computed(() => {
+    const meta = this.metadata();
+    return meta !== null && canApproveDocument(meta);
+  });
+
+  /**
+   * Mientras se ofrece enviar o aprobar (nunca a la vez), esa es la acción principal y Descargar
+   * pasa a secundario.
+   */
+  protected readonly downloadVariant = computed<ButtonVariant>(() =>
+    this.canSubmit() || this.canApprove() ? 'secondary' : 'primary',
+  );
+
+  /**
+   * Aviso "Bloqueado" con el motivo según el estado (HU-40, criterio 9). En Aprobado, el ADMIN ve
+   * en cambio que puede corregir los metadatos con un motivo. Sin flujo y Borrador: sin aviso. Al
+   * derivar de `metadata()`, cambia solo tras enviar, aprobar o devolver.
+   */
+  protected readonly lockNotice = computed<LockNotice | null>(() => {
+    const status = this.metadata()?.workflowStatus;
+    if (!isEditLockedStatus(status)) return null;
+    if (status === 'APPROVED' && isAdmin(this.auth.currentUser()?.role)) {
+      return {
+        title: $localize`:@@documents.lock.approvedAdmin.title:Documento aprobado`,
+        message: $localize`:@@documents.lock.approvedAdmin:El archivo no puede modificarse. Puede corregir sus metadatos indicando un motivo del cambio.`,
+      };
+    }
+    const title = $localize`:@@documents.lock.title:Bloqueado`;
+    switch (status) {
+      case 'IN_REVIEW':
+        return {
+          title,
+          message: $localize`:@@documents.lock.inReview:El documento está en revisión y no puede modificarse.`,
+        };
+      case 'APPROVED':
+        return {
+          title,
+          message: $localize`:@@documents.lock.approved:El documento está aprobado y no puede modificarse. Solo un administrador puede corregir sus metadatos indicando un motivo.`,
+        };
+      default:
+        return {
+          title,
+          message: $localize`:@@documents.lock.archived:El documento está archivado y no puede modificarse.`,
+        };
+    }
+  });
+
+  /** Fecha del envío del ciclo en curso; solo En revisión y si el servidor la informa (FR-006). */
+  protected readonly submittedAt = computed(() => {
+    const meta = this.metadata();
+    return meta?.workflowStatus === 'IN_REVIEW' ? (meta.submittedAt ?? null) : null;
   });
 
   protected readonly formatFileSize = formatFileSize;
@@ -191,7 +288,95 @@ export class DocumentDetailComponent implements OnInit {
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((result) => {
-        if (result?.kind === 'updated') {
+        // Tras guardar, o si el estado ya no permitía la edición (HU-40), se recarga la ficha.
+        if (result?.kind === 'updated' || result?.kind === 'conflict') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras el envío, la ficha toma el estado y la fecha de la respuesta sin volver a pedir el archivo
+   * (el visor no parpadea). Ante el conflicto se recarga entera: el documento pudo cambiar de
+   * estado, dejar de ser visible o eliminarse (HU-35, research R6).
+   */
+  protected onSendToReview(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      SubmitForReviewDialogComponent,
+      SubmitForReviewDialogData,
+      SubmitForReviewDialogResult
+    >(SubmitForReviewDialogComponent, {
+      ...DIALOG_MD,
+      data: { document: this.dialogSummary(meta) },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'submitted') {
+          const { workflowStatus, submittedAt } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, submittedAt });
+        } else if (result?.kind === 'conflict') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras aprobar, la ficha toma el estado de la respuesta y apaga `canApprove` (la regla del
+   * servidor ya no puede cumplirse fuera de En revisión) sin volver a pedir el archivo. Ante el
+   * conflicto se recarga entera: otro usuario lo aprobó o lo devolvió (HU-37, research R6).
+   */
+  protected onApprove(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      ApproveDocumentDialogComponent,
+      ApproveDocumentDialogData,
+      ApproveDocumentDialogResult
+    >(ApproveDocumentDialogComponent, {
+      ...DIALOG_MD,
+      data: { document: this.dialogSummary(meta) },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'approved') {
+          const { workflowStatus } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, canApprove: false });
+        } else if (result?.kind === 'conflict') {
+          this.load$.next(this.docId);
+        }
+      });
+  }
+
+  /**
+   * Tras devolver, la ficha toma el estado de la respuesta (Borrador) y apaga `canApprove` sin
+   * volver a pedir el archivo. Ante el conflicto se recarga entera: otro usuario lo aprobó o lo
+   * devolvió (HU-38, research R6).
+   */
+  protected onReturn(): void {
+    const meta = this.metadata();
+    if (!meta) return;
+    const ref = this.dialog.open<
+      ReturnDocumentDialogComponent,
+      ReturnDocumentDialogData,
+      ReturnDocumentDialogResult
+    >(ReturnDocumentDialogComponent, {
+      ...DIALOG_MD,
+      data: { document: this.dialogSummary(meta) },
+    });
+    ref
+      .afterClosed()
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((result) => {
+        if (result?.kind === 'returned') {
+          const { workflowStatus } = result.response;
+          this.metadata.update((m) => m && { ...m, workflowStatus, canApprove: false });
+        } else if (result?.kind === 'conflict') {
           this.load$.next(this.docId);
         }
       });
@@ -214,6 +399,17 @@ export class DocumentDetailComponent implements OnInit {
     const el = this.imageContainer()?.nativeElement;
     if (!el) return;
     el.requestFullscreen?.().catch(() => {});
+  }
+
+  /** Datos mínimos que muestran los diálogos del flujo (tarjeta del documento). */
+  private dialogSummary(meta: DocumentDetailResponse): DialogDocumentSummary {
+    return {
+      id: meta.id,
+      title: meta.title,
+      fileFormat: meta.fileFormat,
+      fileSizeBytes: meta.fileSizeBytes,
+      uploadedByName: meta.uploadedBy.fullName,
+    };
   }
 
   private fetchMetadata(id: number): Observable<DocumentDetailResponse> {

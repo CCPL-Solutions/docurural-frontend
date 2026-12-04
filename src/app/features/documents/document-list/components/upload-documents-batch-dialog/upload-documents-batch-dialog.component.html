@@ -173,7 +173,11 @@
                     }
                     @case ('success') {
                       <mat-icon aria-hidden="true">check_circle</mat-icon>
-                      <ng-container i18n="@@documents.batch.status.success">Cargado</ng-container>
+                      @if (file.workflowStatus === 'DRAFT') {
+                        {{ draftLabel }}
+                      } @else {
+                        <ng-container i18n="@@documents.batch.status.success">Cargado</ng-container>
+                      }
                     }
                     @case ('error') {
                       <mat-icon aria-hidden="true">error</mat-icon>
@@ -216,9 +220,21 @@
             <mat-icon class="summary-card__icon summary-card__icon--success" aria-hidden="true"
               >check_circle</mat-icon
             >
-            <p class="summary-card__text" i18n="@@documents.batch.summary.allOk">
-              {{ summary().success }} de {{ summary().total }} archivos cargados correctamente.
-            </p>
+            @if (summary().allDraft) {
+              <p class="summary-card__text">
+                <ng-container i18n="@@documents.batch.summary.allOkDraft">{summary().total, plural,
+                  =1 {{{ summary().success }} de 1 archivo cargado como borrador.}
+                  other {
+                    {{ summary().success }} de {{ summary().total }} archivos cargados como
+                    borrador.
+                  }
+                }</ng-container>
+              </p>
+            } @else {
+              <p class="summary-card__text" i18n="@@documents.batch.summary.allOk">
+                {{ summary().success }} de {{ summary().total }} archivos cargados correctamente.
+              </p>
+            }
           } @else if (summary().success === 0) {
             <mat-icon class="summary-card__icon summary-card__icon--error" aria-hidden="true"
               >cancel</mat-icon
@@ -230,15 +246,33 @@
             <mat-icon class="summary-card__icon summary-card__icon--warning" aria-hidden="true"
               >warning</mat-icon
             >
-            <p class="summary-card__text">
-              <ng-container i18n="@@documents.batch.summary.partial">{summary().failed, plural,
-                =1 {{{ summary().success }} de {{ summary().total }} archivos cargados. 1 falló.}
-                other {
-                  {{ summary().success }} de {{ summary().total }} archivos cargados. {{
-                  summary().failed }} fallaron.
-                }
-              }</ng-container>
-            </p>
+            @if (summary().allDraft) {
+              <p class="summary-card__text">
+                <ng-container
+                  i18n="@@documents.batch.summary.partialDraft"
+                  >{summary().failed, plural,
+                    =1 {
+                      {{ summary().success }} de {{ summary().total }} archivos cargados como
+                      borrador. 1 falló.
+                    }
+                    other {
+                      {{ summary().success }} de {{ summary().total }} archivos cargados como
+                      borrador. {{ summary().failed }} fallaron.
+                    }
+                  }</ng-container
+                >
+              </p>
+            } @else {
+              <p class="summary-card__text">
+                <ng-container i18n="@@documents.batch.summary.partial">{summary().failed, plural,
+                  =1 {{{ summary().success }} de {{ summary().total }} archivos cargados. 1 falló.}
+                  other {
+                    {{ summary().success }} de {{ summary().total }} archivos cargados. {{
+                    summary().failed }} fallaron.
+                  }
+                }</ng-container>
+              </p>
+            }
           }
         </div>
       }
@@ -322,6 +356,10 @@
             />
           </div>
         </div>
+
+        @if (approvalRequired()) {
+          <app-approval-required-banner />
+        }
 
         <!-- Nivel de sensibilidad (aplica a todo el lote) -->
         <div class="field">

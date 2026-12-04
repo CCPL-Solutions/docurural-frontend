@@ -13,3 +13,12 @@ export function trimmedMinLength(min: number): ValidatorFn {
       : { minlength: { requiredLength: min, actualLength: value.length } };
   };
 }
+
+/**
+ * Obligatorio sobre el valor recortado: `Validators.required` acepta un texto de solo espacios.
+ * Devuelve el mismo error (`required`), así que los mensajes no cambian (FRM-04, HU-38).
+ */
+export function trimmedRequired(): ValidatorFn {
+  return (control) =>
+    ((control.value as string | null) ?? '').trim().length > 0 ? null : { required: true };
+}

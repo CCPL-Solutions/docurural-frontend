@@ -16,6 +16,14 @@
     <app-alert variant="error" class="dialog-alert">{{ submitError() }}</app-alert>
   }
 
+  <!-- Documento Aprobado: la corrección queda registrada con su motivo (HU-40) -->
+  @if (requiresReason) {
+    <app-alert variant="warning" class="dialog-alert" i18n="@@documents.edit.approvedWarning"
+      >Este documento está aprobado. El cambio quedará registrado en su historial con el
+      motivo.</app-alert
+    >
+  }
+
   <!-- Bloque informativo: campos inmutables del archivo -->
   <div class="readonly-block">
     <div class="readonly-block__file">
@@ -287,6 +295,53 @@
           errorId="edit-desc-error"
         />
       </div>
+
+      <!-- Motivo del cambio: solo en documentos Aprobados (HU-40) -->
+      @if (requiresReason) {
+        <div class="field">
+          <div class="field__label-row">
+            <label class="field__label" for="edit-changeReason">
+              <ng-container i18n="@@documents.form.changeReason.label"
+                >Motivo del cambio</ng-container
+              >
+              <strong class="field__required" aria-hidden="true">*</strong>
+            </label>
+            <span
+              class="field__counter"
+              [class.field__counter--over]="changeReasonLen() > maxChangeReasonLength"
+              aria-hidden="true"
+              >{{ changeReasonLen() }}/{{ maxChangeReasonLength }}</span
+            >
+          </div>
+          <div
+            class="field__control"
+            [class.field__control--error]="
+              form.controls.changeReason.invalid && form.controls.changeReason.touched
+            "
+          >
+            <textarea
+              class="field__textarea"
+              id="edit-changeReason"
+              formControlName="changeReason"
+              rows="3"
+              [maxlength]="maxChangeReasonLength"
+              autocomplete="off"
+              placeholder="Explique por qué corrige el documento aprobado"
+              i18n-placeholder="@@documents.form.changeReason.placeholder"
+              [attr.aria-required]="true"
+              [attr.aria-invalid]="
+                (form.controls.changeReason.invalid && form.controls.changeReason.touched) || null
+              "
+              aria-describedby="edit-changeReason-error"
+            ></textarea>
+          </div>
+          <app-field-error
+            [control]="form.controls.changeReason"
+            [messages]="messages.changeReason"
+            errorId="edit-changeReason-error"
+          />
+        </div>
+      }
     </div>
     <!-- /dialog-fields -->
 

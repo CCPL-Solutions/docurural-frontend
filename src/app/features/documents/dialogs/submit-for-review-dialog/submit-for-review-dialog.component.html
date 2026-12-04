@@ -1,0 +1,61 @@
+<div class="dialog">
+  @if (errorMessage()) {
+    <app-alert variant="error" class="dialog__alert">{{ errorMessage() }}</app-alert>
+  }
+
+  <div class="dialog__header">
+    <div class="dialog__icon dialog__icon--primary" aria-hidden="true">
+      <mat-icon>send</mat-icon>
+    </div>
+    <div class="dialog__copy">
+      <h2 class="dialog__title" mat-dialog-title i18n="@@documents.submit.dialog.title">
+        ¿Enviar a revisión?
+      </h2>
+      <p class="dialog__message" i18n="@@documents.submit.dialog.message">
+        ¿Enviar el documento ‘{{ data.document.title }}’ a revisión? Mientras esté en revisión no
+        podrá modificarlo.
+      </p>
+    </div>
+  </div>
+
+  <app-dialog-document-card [document]="data.document" />
+
+  <div class="field dialog__note">
+    <div class="field__label-row">
+      <label class="field__label" for="submit-review-note">
+        <ng-container i18n="@@documents.submit.dialog.noteLabel">Nota para el revisor</ng-container>
+        <span class="field__optional" i18n="@@common.optional">(opcional)</span>
+      </label>
+      <span class="field__counter" [class.field__counter--over]="noteTooLong()" aria-hidden="true"
+        >{{ noteLength() }}/{{ maxNoteLength }}</span
+      >
+    </div>
+    <div class="field__control">
+      <textarea
+        class="field__textarea"
+        id="submit-review-note"
+        rows="3"
+        [attr.maxlength]="maxNoteLength"
+        [value]="note()"
+        [disabled]="loading()"
+        (input)="onNoteInput($any($event.target).value)"
+        autocomplete="off"
+      ></textarea>
+    </div>
+  </div>
+
+  <div class="dialog__actions">
+    <app-button variant="secondary" [disabled]="loading()" (click)="cancel()">
+      <ng-container i18n="@@common.cancel">Cancelar</ng-container>
+    </app-button>
+    <app-button
+      variant="primary"
+      [loading]="loading()"
+      [disabled]="actionDisabled()"
+      (click)="confirm()"
+    >
+      <mat-icon aria-hidden="true">send</mat-icon>
+      <ng-container i18n="@@documents.submit.action">Enviar a revisión</ng-container>
+    </app-button>
+  </div>
+</div>

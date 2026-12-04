@@ -7,10 +7,11 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { HttpErrorResponse } from '@angular/common/http';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { DocumentsService } from '@core/services/documents.service';
+import { NotificationService } from '@core/services/notification.service';
 import { Document } from '@core/models/document.model';
 import { DeleteDocumentResponse } from '@core/models/document-list.model';
 import { AlertComponent } from '@shared/components/alert/alert.component';
@@ -21,11 +22,10 @@ export interface DeleteDocumentDialogData {
   document: Document;
 }
 
-export interface DeleteDocumentDialogResult {
-  success: true;
-  documentId: number;
-  message: string;
-}
+/** Con `conflict`, el estado ya no permite eliminar (HU-40) y el listado se recarga. */
+export type DeleteDocumentDialogResult =
+  | { kind: 'deleted'; documentId: number; message: string }
+  | { kind: 'conflict' };
 
 @Component({
   selector: 'app-delete-document-dialog',
@@ -44,6 +44,7 @@ export class DeleteDocumentDialogComponent {
       MatDialogRef,
     );
   private readonly documentsService = inject(DocumentsService);
+  private readonly notifications = inject(NotificationService);
   private readonly destroyRef = inject(DestroyRef);
 
   protected readonly loading = signal(false);
@@ -81,7 +82,7 @@ export class DeleteDocumentDialogComponent {
       .subscribe({
         next: (res: DeleteDocumentResponse) => {
           this.dialogRef.close({
-            success: true,
+            kind: 'deleted',
             documentId: res.id,
             message: res.message,
           });
@@ -100,6 +101,14 @@ export class DeleteDocumentDialogComponent {
 
   private handleError(err: HttpErrorResponse): void {
     switch (err.status) {
+      case HttpStatusCode.Conflict:
+        // Solo Borrador y Sin flujo se eliminan (HU-40): otro usuario cambió el estado.
+        this.notifications.error(
+          $localize`:@@documents.delete.toast.conflictTitle:No se pudo eliminar el documento`,
+          $localize`:@@documents.delete.toast.conflictDescription:Solo se pueden eliminar documentos en borrador o sin flujo de aprobación. El listado se actualizó con su estado actual.`,
+        );
+        this.dialogRef.close({ kind: 'conflict' });
+        break;
       case 403:
         this.errorMessage.set(
           $localize`:@@documents.delete.error.forbidden:No tiene permisos para eliminar documentos.`,

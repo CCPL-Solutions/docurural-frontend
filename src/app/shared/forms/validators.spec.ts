@@ -1,5 +1,5 @@
 import { FormControl } from '@angular/forms';
-import { trimmedMinLength } from './validators';
+import { trimmedMinLength, trimmedRequired } from './validators';
 
 describe('trimmedMinLength', () => {
   const validate = (value: string | null) => trimmedMinLength(3)(new FormControl(value));
@@ -17,5 +17,20 @@ describe('trimmedMinLength', () => {
 
   it('trata null como cadena vacía', () => {
     expect(validate(null)).toEqual({ minlength: { requiredLength: 3, actualLength: 0 } });
+  });
+});
+
+describe('trimmedRequired', () => {
+  const validate = (value: string | null) => trimmedRequired()(new FormControl(value));
+
+  it('rechaza vacío, solo espacios y null', () => {
+    expect(validate('')).toEqual({ required: true });
+    expect(validate('   ')).toEqual({ required: true });
+    expect(validate(null)).toEqual({ required: true });
+  });
+
+  it('acepta cualquier texto con contenido', () => {
+    expect(validate('a')).toBeNull();
+    expect(validate('  a  ')).toBeNull();
   });
 });
