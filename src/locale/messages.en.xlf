@@ -5011,6 +5011,134 @@
           <context context-type="linenumber">173</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="documents.lock.title" datatype="html">
+        <source>Bloqueado</source>
+        <target state="final">Locked</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">208</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.inReview" datatype="html">
+        <source>El documento está en revisión y no puede modificarse.</source>
+        <target state="final">The document is under review and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">213</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approved" datatype="html">
+        <source>El documento está aprobado y no puede modificarse. Solo un administrador puede corregir sus metadatos indicando un motivo.</source>
+        <target state="final">The document is approved and cannot be modified. Only an administrator can correct its metadata by stating a reason.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">218</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.archived" datatype="html">
+        <source>El documento está archivado y no puede modificarse.</source>
+        <target state="final">The document is archived and cannot be modified.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">223</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approvedAdmin.title" datatype="html">
+        <source>Documento aprobado</source>
+        <target state="final">Approved document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">204</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.lock.approvedAdmin" datatype="html">
+        <source>El archivo no puede modificarse. Puede corregir sus metadatos indicando un motivo del cambio.</source>
+        <target state="final">The file cannot be modified. You can correct its metadata by stating a reason for the change.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-detail/document-detail.component.ts</context>
+          <context context-type="linenumber">205</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.approvedWarning" datatype="html">
+        <source>Este documento está aprobado. El cambio quedará registrado en su historial con el motivo.</source>
+        <target state="final">This document is approved. The change will be recorded in its history along with the reason.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">22,27</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.label" datatype="html">
+        <source>Motivo del cambio</source>
+        <target state="final">Reason for the change</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">305,307</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.placeholder" datatype="html">
+        <source>Explique por qué corrige el documento aprobado</source>
+        <target state="final">Explain why you are correcting the approved document</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.html</context>
+          <context context-type="linenumber">329,330</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.required" datatype="html">
+        <source>Debe indicar el motivo del cambio.</source>
+        <target state="final">You must state the reason for the change.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">34</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.minLength" datatype="html">
+        <source>El motivo del cambio debe tener al menos <x id="min" equiv-text="MIN_CHANGE_REASON_LENGTH"/> caracteres.</source>
+        <target state="final">The reason for the change must be at least <x id="min" equiv-text="MIN_CHANGE_REASON_LENGTH"/> characters long.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.form.changeReason.maxLength" datatype="html">
+        <source>El motivo del cambio no puede superar los <x id="max" equiv-text="MAX_CHANGE_REASON_LENGTH"/> caracteres.</source>
+        <target state="final">The reason for the change cannot exceed <x id="max" equiv-text="MAX_CHANGE_REASON_LENGTH"/> characters.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/document-form.messages.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.toast.conflictTitle" datatype="html">
+        <source>No se pudieron guardar los cambios</source>
+        <target state="final">The changes could not be saved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
+          <context context-type="linenumber">277</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.edit.toast.conflictDescription" datatype="html">
+        <source>El documento cambió de estado y ya no puede modificarse. La pantalla se actualizó con su estado actual.</source>
+        <target state="final">The document changed status and can no longer be modified. The screen was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/dialogs/edit-document-metadata-dialog/edit-document-metadata-dialog.component.ts</context>
+          <context context-type="linenumber">278</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.delete.toast.conflictTitle" datatype="html">
+        <source>No se pudo eliminar el documento</source>
+        <target state="final">The document could not be deleted</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/delete-document-dialog/delete-document-dialog.component.ts</context>
+          <context context-type="linenumber">107</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="documents.delete.toast.conflictDescription" datatype="html">
+        <source>Solo se pueden eliminar documentos en borrador o sin flujo de aprobación. El listado se actualizó con su estado actual.</source>
+        <target state="final">Only draft documents or documents without an approval workflow can be deleted. The list was updated with its current status.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/documents/document-list/components/delete-document-dialog/delete-document-dialog.component.ts</context>
+          <context context-type="linenumber">108</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

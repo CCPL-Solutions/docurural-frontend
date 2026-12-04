@@ -38,3 +38,16 @@ export function isWorkflowStatus(value: unknown): value is WorkflowStatus {
 export function hasWorkflowBadge(value: unknown): value is BadgedWorkflowStatus {
   return isWorkflowStatus(value) && value !== 'NOT_REQUIRED';
 }
+
+/**
+ * Estados en los que la ficha muestra el aviso de bloqueo (HU-40): En revisión, Aprobado y
+ * Archivado. Sin flujo, Borrador y los valores desconocidos no se bloquean.
+ */
+export function isEditLockedStatus(value: unknown): boolean {
+  return value === 'IN_REVIEW' || value === 'APPROVED' || value === 'ARCHIVED';
+}
+
+/** Solo un documento Aprobado exige el motivo del cambio al editar sus metadatos (HU-40). */
+export function requiresChangeReason(value: unknown): boolean {
+  return value === 'APPROVED';
+}

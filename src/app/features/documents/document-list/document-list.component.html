@@ -252,7 +252,7 @@
               <mat-icon>send</mat-icon>
             </app-icon-button>
           }
-          @if (canEdit(doc)) {
+          @if (canEdit(doc) || canDelete(doc)) {
             <button
               type="button"
               class="more-btn"
@@ -263,11 +263,13 @@
               <mat-icon>more_horiz</mat-icon>
             </button>
             <mat-menu #moreMenu="matMenu">
-              <button mat-menu-item (click)="onEdit(doc)">
-                <mat-icon>edit</mat-icon>
-                <span i18n="@@common.edit">Editar</span>
-              </button>
-              @if (canDelete()) {
+              @if (canEdit(doc)) {
+                <button mat-menu-item (click)="onEdit(doc)">
+                  <mat-icon>edit</mat-icon>
+                  <span i18n="@@common.edit">Editar</span>
+                </button>
+              }
+              @if (canDelete(doc)) {
                 <button mat-menu-item class="menu-item--danger" (click)="onDelete(doc)">
                   <mat-icon>delete_outline</mat-icon>
                   <span i18n="@@common.delete">Eliminar</span>

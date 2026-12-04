@@ -98,6 +98,18 @@
 
   <!-- Vista principal: metadatos cargados -->
 } @else if (metadata()) {
+  <!-- Aviso de bloqueo por el estado del flujo (HU-40) -->
+  @if (lockNotice(); as notice) {
+    <app-alert
+      class="doc-detail__lock"
+      variant="info"
+      icon="lock"
+      [body]="true"
+      [title]="notice.title"
+    >
+      {{ notice.message }}
+    </app-alert>
+  }
   <section class="doc-detail">
     <!-- Área del visor -->
     <div class="doc-detail__viewer">

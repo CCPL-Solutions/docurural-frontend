@@ -4,6 +4,7 @@ import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { of, throwError } from 'rxjs';
 import { Document } from '@core/models/document.model';
 import { DocumentsService } from '@core/services/documents.service';
+import { NotificationService } from '@core/services/notification.service';
 import { DeleteDocumentDialogComponent } from './delete-document-dialog.component';
 
 const doc: Document = {
@@ -24,14 +25,17 @@ const doc: Document = {
 describe('DeleteDocumentDialogComponent', () => {
   let deleteLogical: ReturnType<typeof vi.fn>;
   let close: ReturnType<typeof vi.fn>;
+  const notifications = { error: vi.fn() };
 
   async function render() {
+    notifications.error.mockReset();
     close = vi.fn();
     TestBed.configureTestingModule({
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: { document: doc } },
         { provide: MatDialogRef, useValue: { close, disableClose: false } },
         { provide: DocumentsService, useValue: { deleteLogical } },
+        { provide: NotificationService, useValue: notifications },
       ],
     });
     const fixture = TestBed.createComponent(DeleteDocumentDialogComponent);
@@ -79,7 +83,7 @@ describe('DeleteDocumentDialogComponent', () => {
 
     expect(deleteLogical).toHaveBeenCalledWith(7);
     expect(close).toHaveBeenCalledWith({
-      success: true,
+      kind: 'deleted',
       documentId: 7,
       message: 'Documento eliminado',
     });
@@ -99,5 +103,30 @@ describe('DeleteDocumentDialogComponent', () => {
 
     expect(host.querySelector('app-alert')?.textContent).toContain(message);
     expect(confirmButton().disabled).toBe(blocks);
+  });
+
+  it('un 409 (el estado ya no permite eliminar, HU-40) avisa y cierra con conflicto', async () => {
+    deleteLogical = vi.fn(() =>
+      throwError(
+        () =>
+          new HttpErrorResponse({
+            status: 409,
+            error: {
+              message: 'Solo se pueden eliminar documentos en borrador o sin flujo de aprobación',
+            },
+          }),
+      ),
+    );
+    const { fixture, confirmButton, type } = await render();
+    await type('ELIMINAR');
+
+    confirmButton().click();
+    await fixture.whenStable();
+
+    expect(notifications.error).toHaveBeenCalledWith(
+      'No se pudo eliminar el documento',
+      'Solo se pueden eliminar documentos en borrador o sin flujo de aprobación. El listado se actualizó con su estado actual.',
+    );
+    expect(close).toHaveBeenCalledWith({ kind: 'conflict' });
   });
 });
